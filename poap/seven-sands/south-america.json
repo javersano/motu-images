@@ -1,0 +1,38 @@
+{
+  "description": "On February 15th, 2024 Justin arrived on the Peruvian side of Lake Titicaca to visit the Uru people on their floating islands. Later to step foot onto Taquile island beaches for a hike through the island from one side to the other where I gathered a small sample of sand at the end of the beginning of the Earth.\n\nTo honor the origins of the cradle of life according to the ancient Inca! Take this digital vial as a sacrament of the sun god Inti for joining to the MOTU podcast episode 314 on February 15th, 2026.",
+  "external_url": "https://api.poap.tech/metadata/226137/7565250",
+  "home_url": "https://app.poap.xyz/token/7565250",
+  "image_url": "https://assets.poap.xyz/170b188e-4e8e-4140-ba33-fd899fc34802.png",
+  "name": "South America - Seven Sands of Earth",
+  "year": 2026,
+  "tags": [
+    "poap",
+    "event"
+  ],
+  "attributes": [
+    {
+      "trait_type": "startDate",
+      "value": "15-Feb-2026"
+    },
+    {
+      "trait_type": "endDate",
+      "value": "17-Feb-2026"
+    },
+    {
+      "trait_type": "virtualEvent",
+      "value": "false"
+    },
+    {
+      "trait_type": "city",
+      "value": ""
+    },
+    {
+      "trait_type": "country",
+      "value": ""
+    },
+    {
+      "trait_type": "eventURL",
+      "value": "https://www.momentsoftheunknown.com"
+    }
+  ]
+}

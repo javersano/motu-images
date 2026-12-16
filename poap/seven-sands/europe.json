@@ -1,0 +1,38 @@
+{
+  "description": "On April 18th, 2023 I was gifted 7 vials to collect sand from each continent. Beginning with the black sand of Iceland to represent the European geology. \n\n2 years later, we collected all the diverse sands. Now, This journey begins with us, and this digital vial is my gift to you who was listening to the MOTU podcast episode 11, on April 18th, 2025.",
+  "external_url": "https://api.poap.tech/metadata/189040/7339678",
+  "home_url": "https://app.poap.xyz/token/7339678",
+  "image_url": "https://assets.poap.xyz/f143abb7-08b2-423f-afc3-797afd0d0444.png",
+  "name": "Europe - Seven Sands of Earth",
+  "year": 2025,
+  "tags": [
+    "poap",
+    "event"
+  ],
+  "attributes": [
+    {
+      "trait_type": "startDate",
+      "value": "18-Apr-2025"
+    },
+    {
+      "trait_type": "endDate",
+      "value": "20-Apr-2025"
+    },
+    {
+      "trait_type": "virtualEvent",
+      "value": "true"
+    },
+    {
+      "trait_type": "city",
+      "value": ""
+    },
+    {
+      "trait_type": "country",
+      "value": ""
+    },
+    {
+      "trait_type": "eventURL",
+      "value": "https://momentsoftheunknown.com"
+    }
+  ]
+}

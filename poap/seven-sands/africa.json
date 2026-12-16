@@ -1,0 +1,38 @@
+{
+  "description": "On March 18th, 2024, Justin celebrated an early quiet sunrise to collect a small dust particles of the African plateau for the final sacred sand from the Sahara desert in Morocco at the sand dunes after a long and purple sleepless Arabian night with the full moon. \n\nWe now complete the set of the sacred sands with this golden gift as we draw close to the end of the Moments of the Unknown journey. Enjoy the finale with a  digital vial as a testament to the long year of traveling to all the corners of the Earth with Justin on this psychedelic and scientific adventure as you listen to the MOTU podcast episode 345 on March 18th, 2026.",
+  "external_url": "https://api.poap.tech/metadata/226881/7575706",
+  "home_url": "https://app.poap.xyz/token/7575706",
+  "image_url": "https://assets.poap.xyz/821a5a1e-51e8-45e6-b453-80676de1f509.png",
+  "name": "Africa - Seven Sands of Earth",
+  "year": 2026,
+  "tags": [
+    "poap",
+    "event"
+  ],
+  "attributes": [
+    {
+      "trait_type": "startDate",
+      "value": "18-Mar-2026"
+    },
+    {
+      "trait_type": "endDate",
+      "value": "20-Mar-2026"
+    },
+    {
+      "trait_type": "virtualEvent",
+      "value": "false"
+    },
+    {
+      "trait_type": "city",
+      "value": ""
+    },
+    {
+      "trait_type": "country",
+      "value": ""
+    },
+    {
+      "trait_type": "eventURL",
+      "value": "https://www.momentsoftheunknown.com"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "description": "On June 15th, 2023 Ethan, Justin, and Sandy arrived at sunrise to White Sands National Park in New Mexico. Sandy the cat was the portrait of the day. Embodying the desert; The holy trinity site.\n\n2 years later, we collected all the diverse sands. Now, This journey begins with us, and this digital vial is my gift to you who was listening to the MOTU podcast episode 69, on June 15th, 2025.",
+  "external_url": "https://api.poap.tech/metadata/190964/7371587",
+  "home_url": "https://app.poap.xyz/token/7371587",
+  "image_url": "https://assets.poap.xyz/7fe13ff8-8b14-4b92-94a6-3e96306db995.png",
+  "name": "North America - Seven Sands of Earth",
+  "year": 2025,
+  "tags": [
+    "poap",
+    "event"
+  ],
+  "attributes": [
+    {
+      "trait_type": "startDate",
+      "value": "15-Jun-2025"
+    },
+    {
+      "trait_type": "endDate",
+      "value": "16-Jun-2025"
+    },
+    {
+      "trait_type": "virtualEvent",
+      "value": "false"
+    },
+    {
+      "trait_type": "city",
+      "value": ""
+    },
+    {
+      "trait_type": "country",
+      "value": ""
+    },
+    {
+      "trait_type": "eventURL",
+      "value": "https://momentsoftheunknown.com"
+    }
+  ]
+}

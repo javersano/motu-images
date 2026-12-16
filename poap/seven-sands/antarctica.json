@@ -1,0 +1,38 @@
+{
+  "description": "On January 21st, 2024 Justin arrived at Half Moon Island to visit the penguins nesting their newborns and step foot onto Antarctic beaches for a hike up the mountain. Who would've thought there were beaches in the south pole with pink granite sand?!\n\nThe first sacred sand of the New Year! Take this digital vial as a gesture of gratitude for listening to the MOTU podcast episode 289, on January 21st, 2026.",
+  "external_url": "https://api.poap.tech/metadata/223711/7554477",
+  "home_url": "https://app.poap.xyz/token/7554477",
+  "image_url": "https://assets.poap.xyz/9b285c55-5221-4169-9dc6-88706b01d421.png",
+  "name": "Antarctica - Seven Sands of Earth",
+  "year": 2026,
+  "tags": [
+    "poap",
+    "event"
+  ],
+  "attributes": [
+    {
+      "trait_type": "startDate",
+      "value": "21-Jan-2026"
+    },
+    {
+      "trait_type": "endDate",
+      "value": "23-Jan-2026"
+    },
+    {
+      "trait_type": "virtualEvent",
+      "value": "false"
+    },
+    {
+      "trait_type": "city",
+      "value": ""
+    },
+    {
+      "trait_type": "country",
+      "value": ""
+    },
+    {
+      "trait_type": "eventURL",
+      "value": "https://www.momentsoftheunknown.com"
+    }
+  ]
+}

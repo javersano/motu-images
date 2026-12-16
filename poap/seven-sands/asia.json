@@ -1,0 +1,38 @@
+{
+  "description": "On May 20th, 2023 we landed on Taketomi island to discover fossilized plankton which makes up the star sand of Japan to represent the Asian geology.\r\n\r\n2 years later, we collected all the diverse sands. Now, This journey begins with us, and this digital vial is my gift to you who was listening to the MOTU podcast episode 43, on May 20th, 2025.",
+  "external_url": "https://api.poap.tech/metadata/190170/7354674",
+  "home_url": "https://app.poap.xyz/token/7354674",
+  "image_url": "https://assets.poap.xyz/991496d6-46d9-4b7d-9cc3-b11fb229a94d.png",
+  "name": "Asia - Seven Sands of Earth",
+  "year": 2025,
+  "tags": [
+    "poap",
+    "event"
+  ],
+  "attributes": [
+    {
+      "trait_type": "startDate",
+      "value": "20-May-2025"
+    },
+    {
+      "trait_type": "endDate",
+      "value": "21-May-2025"
+    },
+    {
+      "trait_type": "virtualEvent",
+      "value": "false"
+    },
+    {
+      "trait_type": "city",
+      "value": ""
+    },
+    {
+      "trait_type": "country",
+      "value": ""
+    },
+    {
+      "trait_type": "eventURL",
+      "value": "https://momentsoftheunknown.com"
+    }
+  ]
+}

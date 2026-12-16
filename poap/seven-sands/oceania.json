@@ -1,0 +1,38 @@
+{
+  "description": "On December 25th, 2023 Justin arrived at sunrise to the sacred landmass with a local Aboriginal family to Uluru National Park in Australia.\n\nMerry Christmas! This digital vial is my gift to you who was listening to the MOTU podcast episode 262, on December 25th, 2025.",
+  "external_url": "https://api.poap.tech/metadata/219502/7543527",
+  "home_url": "https://app.poap.xyz/token/7543527",
+  "image_url": "https://assets.poap.xyz/eb2b3db7-3173-414e-a9ae-0291ab860713.png",
+  "name": "Oceania - Seven Sands of Earth",
+  "year": 2025,
+  "tags": [
+    "poap",
+    "event"
+  ],
+  "attributes": [
+    {
+      "trait_type": "startDate",
+      "value": "25-Dec-2025"
+    },
+    {
+      "trait_type": "endDate",
+      "value": "27-Dec-2025"
+    },
+    {
+      "trait_type": "virtualEvent",
+      "value": "false"
+    },
+    {
+      "trait_type": "city",
+      "value": ""
+    },
+    {
+      "trait_type": "country",
+      "value": ""
+    },
+    {
+      "trait_type": "eventURL",
+      "value": "https://www.momentsoftheunknown.com"
+    }
+  ]
+}
