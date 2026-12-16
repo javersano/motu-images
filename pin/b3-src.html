@@ -1,0 +1,117 @@
+<section class="pinnet" id="pin" aria-labelledby="pinnet-h">
+<style>
+#pin{margin:-58px 0 3.4em;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:1em 2.4em}
+#pin .pinnet-web{position:relative;order:2}
+#pin canvas{display:block;width:100%;aspect-ratio:1/1;max-width:520px;margin:0 auto;touch-action:pan-y}
+#pin .pinnet-cap{min-height:1.4em;margin:.2em 0 0!important;text-align:center;font-size:.9em;opacity:.8}
+#pin .pinnet-t{order:1}
+#pin h3.pinnet-h{font-size:clamp(28px,3.6vw,40px)!important;line-height:1.1;margin:0 0 .3em!important;font-weight:inherit}
+#pin .pinnet-sub{font-size:1.15em;margin:0 0 1.1em!important;max-width:22em}
+#pin .pinnet-do{display:flex;flex-wrap:wrap;align-items:center;gap:.7em 1.2em}
+#pin .pinnet-do button{all:unset;box-sizing:border-box;font:inherit;color:inherit;border:1.5px solid currentColor;border-radius:999px;padding:.5em 1.15em;line-height:1.2;cursor:pointer;transition:background .2s}
+#pin .pinnet-do button:hover{background:rgba(255,255,255,.28)}
+#pin .pinnet-do button:focus-visible,#pin .pinnet-do a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#pin .pinnet-do a{color:inherit!important;text-decoration:underline!important;text-underline-offset:.2em;font-size:.92em}
+#pin .pinnet-cmd{display:block;margin:1em 0 0;padding:.6em .8em;border:1px dashed currentColor;border-radius:8px;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;user-select:all}
+#pin .pinnet-cmd[hidden]{display:none}
+html[data-gm=color] #pin#pin#pin#pin#pin#pin#pin#pin,html[data-gm=color] #pin#pin#pin#pin#pin#pin#pin#pin *{cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='32'%20height='32'%20viewBox='0%200%2032%2032'%3E%3Ctext%20x='1'%20y='27'%20font-size='26'%3E%F0%9F%93%8D%3C/text%3E%3C/svg%3E") 13 29,pointer!important}
+@media (max-width:760px){#pin{grid-template-columns:1fr;margin-top:-30px}#pin .pinnet-web{order:1}#pin .pinnet-t{order:2;text-align:center}#pin .pinnet-sub{margin-left:auto!important;margin-right:auto!important}#pin .pinnet-do{justify-content:center}#pin canvas{max-width:400px}}
+</style>
+<div class="pinnet-web"><canvas aria-hidden="true"></canvas><p class="pinnet-cap" aria-live="polite"></p></div>
+<div class="pinnet-t">
+<h3 class="pinnet-h" id="pinnet-h">Pin Art on IPFS 📍</h3>
+<p class="pinnet-sub">Become part of the network, preserving humanity on the blockchain.</p>
+<div class="pinnet-do">
+<button type="button" class="pinnet-copy">Copy the pin command</button>
+<a href="https://docs.ipfs.tech/install/ipfs-desktop/" target="_blank" rel="noopener">Get IPFS Desktop</a>
+<a href="https://images.justinaversano.com/pin/justin-aversano.txt" target="_blank" rel="noopener">2,446 addresses</a>
+</div>
+<code class="pinnet-cmd" hidden>curl -s https://images.justinaversano.com/pin/justin-aversano.txt | grep -v '^#' | cut -f1 | xargs -n 20 ipfs pin add</code>
+</div>
+<script>
+/* Pin Art on IPFS: my pinned artworks as the points of a turning web. Light runs along the threads from work to work;
+   whoever copies the pin command joins the web as a 📍 of their own. Drag to turn it; point at a work to read its name. */
+(function(){
+var root=document.getElementById('pin');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+var cv=root.querySelector('canvas'),cx=cv.getContext('2d'),cap=root.querySelector('.pinnet-cap'),btn=root.querySelector('.pinnet-copy'),cmd=root.querySelector('.pinnet-cmd');
+var SHEET='https://images.justinaversano.com/pin/nodes.jpg',T=96,COLS=8,
+NAMES=["November 2nd", "Japan", "October 7th", "June 8th - 18:18", "Voyage Leader", "August 8th - 01:00", "Two of Cups", "Every Day is a Gift", "Bangladesh", "Every Day is a Gift", "April 8th", "July 21st", "Smoke and Mirrors", "November 28th", "Every Day is a Gift", "May 30th", "Death", "Burundi", "June 25th", "Quantum Gems", "August 16th", "December 24th", "Jai Ganesha", "May 4th", "January 19th", "October 8th - 12:18", "The Fool", "The Sacred Women of the Sacred River", "Serbia", "April 8th - 14:14", "Be Here Now", "Heart of the Mission", "Live and Let Live", "Micronesia (Federated States of)", "Year of the Horse", "Electrified Sky", "Ace of Cups", "Afghanistan", "Scorpio", "Do Humans Howl at the Sun?", "Niger", "Pet Rock Kiwi", "A Person Behind the Counter", "September 11th", "Quantum Gems", "Stairway to Heaven", "Every Day is a Gift", "The Emperor", "The Sun", "Guyana", "monkey business", "My Mother’s Angels", "Standing Up and Speaking Out", "Aquarius", "Smoke and Mirrors", "Liechtenstein", "Doppelgänger", "Ethiopia", "December 8th - 12:57", "Every Day is a Gift", "Portugal", "Quantum Gems", "Cyprus"];
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var you=false;try{you=localStorage.getItem('pinnet-you')==='1'}catch(e){}
+var sheet=new Image(),ready=false,S=0,R=0,N=[],E=[],P=[],yaw=.6,tilt=.32,spin=RM?0:.11,vel=0,drag=null,hover=-1,run=false,raf=0,last=0,next=0,ink='0,0,0',youN=null;
+sheet.crossOrigin='anonymous';sheet.onload=function(){ready=true;draw0()};sheet.src=SHEET;
+/* the glow: one soft dot in the site's teal, drawn once and stamped */
+var GL=document.createElement('canvas');GL.width=GL.height=64;(function(){var g=GL.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(222,252,252,1)');r.addColorStop(.35,'rgba(160,230,232,.55)');r.addColorStop(1,'rgba(133,206,209,0)');g.fillStyle=r;g.fillRect(0,0,64,64)})();
+function sph(i,n){var y=1-(i+.5)/n*2,r=Math.sqrt(1-y*y),t=i*2.39996323;return[Math.cos(t)*r,y,Math.sin(t)*r]}
+function build(){
+ N=[];for(var i=0;i<NAMES.length;i++)N.push({p:sph(i,NAMES.length),i:i,g:0,name:NAMES[i]});
+ if(you)addYou([0,.15,1],true);
+ links()}
+function links(){
+ E=[];var seen={};
+ N.forEach(function(a,ai){var d=N.map(function(b,bi){return[bi,(a.p[0]-b.p[0])**2+(a.p[1]-b.p[1])**2+(a.p[2]-b.p[2])**2]}).sort(function(x,y){return x[1]-y[1]});
+  for(var k=1;k<=3;k++){var bi=d[k][0],key=Math.min(ai,bi)+'-'+Math.max(ai,bi);if(!seen[key]){seen[key]=1;E.push([ai,bi,1.07])}}});
+ for(var k=0;k<7;k++){var a=(k*17+3)%NAMES.length,b=(k*29+31)%NAMES.length;if(a!==b)E.push([a,b,1.32])}   /* a few long threads across the world */
+}
+function addYou(p,quiet){var l=Math.hypot(p[0],p[1],p[2]);youN={p:[p[0]/l,p[1]/l,p[2]/l],i:-9,g:quiet?0:1,name:'You',you:true};N.push(youN);links()}
+function size(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);S=r.width;cv.width=Math.round(S*d);cv.height=Math.round(S*d);cx.setTransform(d,0,0,d,0,0);R=S*.36;
+ var c=getComputedStyle(root).color.match(/\d+(\.\d+)?/g);ink=c?c.slice(0,3).join(','):'0,0,0'}
+/* turn, tilt and project a point of the sphere; z toward the viewer */
+function pr(p,lift){var cy=Math.cos(yaw),sy=Math.sin(yaw),x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,ct=Math.cos(tilt),st=Math.sin(tilt),y=p[1]*ct-z*st;z=p[1]*st+z*ct;
+ lift=lift||1;var D=3.4,k=D/(D-z*lift);return{x:S/2+x*R*lift*k,y:S/2-y*R*lift*k,z:z,k:k}}
+function mid(a,b){var m=[a[0]+b[0],a[1]+b[1],a[2]+b[2]],l=Math.hypot(m[0],m[1],m[2])||1;return[m[0]/l,m[1]/l,m[2]/l]}
+function bez(A,C,B,t){var u=1-t;return{x:u*u*A.x+2*u*t*C.x+t*t*B.x,y:u*u*A.y+2*u*t*C.y+t*t*B.y}}
+function edge(e){var a=N[e[0]],b=N[e[1]],A=pr(a.p),B=pr(b.p),M=pr(mid(a.p,b.p),e[2]);return{A:A,B:B,C:{x:2*M.x-(A.x+B.x)/2,y:2*M.y-(A.y+B.y)/2},z:(A.z+B.z)/2}}
+function frame(now){
+ var dt=Math.min(.05,(now-last)/1000||0);last=now;
+ if(!drag){yaw+=(spin+vel)*dt;vel*=Math.pow(.25,dt)}
+ cx.clearRect(0,0,S,S);
+ var Q=N.map(function(n){var q=pr(n.p);q.n=n;return q});
+ /* threads behind, then works back to front, threads in front over the back works */
+ E.forEach(function(e){var g=edge(e),f=(g.z+1)/2;cx.lineWidth=.6+.8*f;cx.strokeStyle='rgba('+ink+','+(.07+.33*f*f).toFixed(3)+')';cx.beginPath();cx.moveTo(g.A.x,g.A.y);cx.quadraticCurveTo(g.C.x,g.C.y,g.B.x,g.B.y);cx.stroke()});
+ if(!RM&&now>next&&E.length){next=now+180+Math.random()*260;var e=E[Math.floor(Math.random()*E.length)];P.push(Math.random()<.5?{e:e,t:0,r:0}:{e:e,t:0,r:1})}
+ Q.sort(function(a,b){return a.z-b.z});
+ var tile=S*.066;
+ Q.forEach(function(q){var n=q.n,f=(q.z+1)/2,h=n.you?hover===-2:n.i===hover,s=tile*q.k*(.5+.5*f)*(h?1.9:1),a=.18+.82*Math.pow(f,1.4);
+  n.g=Math.max(0,n.g-dt*1.4);
+  var gl=(.25*f+.9*n.g+(h?.6:0));if(gl>.02){cx.globalAlpha=Math.min(1,gl);var gs=s*(2.1+n.g*1.2);cx.drawImage(GL,q.x-gs/2,q.y-gs/2,gs,gs)}
+  cx.globalAlpha=h?1:a;
+  if(n.you){cx.font=Math.round(s*1.05)+'px serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('📍',q.x,q.y)}
+  else if(ready){var sx=(n.i%COLS)*T,sy=Math.floor(n.i/COLS)*T;cx.drawImage(sheet,sx,sy,T,T,q.x-s/2,q.y-s/2,s,s)}
+  else{cx.fillStyle='rgba('+ink+',.35)';cx.fillRect(q.x-s/6,q.y-s/6,s/3,s/3)}
+  cx.globalAlpha=1;n.q=q;n.s=s});
+ /* light travelling along the threads; the work it reaches lights up */
+ P=P.filter(function(p){p.t+=dt*.85;var e=p.e,g=edge(e),t=p.r?1-p.t:p.t;if(p.t>=1){N[p.r?e[0]:e[1]].g=1;return false}
+  var b=bez(g.A,g.C,g.B,t),f=(g.z+1)/2,s=(5+9*f)*(S/460);cx.globalAlpha=.35+.65*f;cx.drawImage(GL,b.x-s,b.y-s,s*2,s*2);cx.fillStyle='rgba(255,255,255,'+(.5+.5*f)+')';cx.beginPath();cx.arc(b.x,b.y,1.1+1.1*f,0,6.29);cx.fill();cx.globalAlpha=1;return true});
+ if(run&&(!RM||drag))raf=requestAnimationFrame(frame)}
+function draw0(){if(!run){last=performance.now();frame(last)}}
+function start(){if(run)return;run=true;last=performance.now();raf=requestAnimationFrame(frame)}
+function stop(){run=false;cancelAnimationFrame(raf)}
+/* pointing and turning */
+function at(e){var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,best=null,bd=1e9;
+ N.forEach(function(n){if(!n.q||n.q.z<-.1)return;var d=Math.hypot(n.q.x-x,n.q.y-y);if(d<Math.max(10,n.s*.6)&&(!best||n.q.z>best.q.z))best=n});return best}
+cv.addEventListener('pointermove',function(e){
+ if(drag){var dx=e.clientX-drag.x;yaw+=dx*.008;vel=dx*.008/Math.max(.016,(e.timeStamp-drag.t)/1000)*.4;drag.x=e.clientX;drag.t=e.timeStamp;if(RM)draw0();return}
+ if(e.pointerType==='touch')return;var n=at(e);hover=n?(n.you?-2:n.i):-1;cap.textContent=n?n.name:'';if(RM)draw0()});
+cv.addEventListener('pointerleave',function(){if(!drag){hover=-1;cap.textContent='';if(RM)draw0()}});
+cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,t:e.timeStamp};vel=0;try{cv.setPointerCapture(e.pointerId)}catch(x){}
+ var n=at(e);if(n){hover=n.you?-2:n.i;cap.textContent=n.name}});
+function up(){drag=null}cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+/* run only while on screen */
+size();build();draw0();
+if('IntersectionObserver'in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting&&!document.hidden&&!RM?start():stop()})}).observe(cv);else if(!RM)start();
+document.addEventListener('visibilitychange',function(){if(document.hidden)stop()});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){size();draw0()},150)});
+/* the site's day, night and colour modes change the ink of the threads */
+new MutationObserver(function(){size();draw0()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-gm','class','style']});
+/* copying the command adds you to the web, facing the viewer, and sends light your way */
+function join(){if(you)return;you=true;try{localStorage.setItem('pinnet-you','1')}catch(e){}
+ var cy=Math.cos(-yaw),sy=Math.sin(-yaw);addYou([.35*cy+1*sy,.2,-.35*sy+1*cy]);youN.g=1;
+ E.filter(function(e){return N[e[0]]===youN||N[e[1]]===youN}).forEach(function(e,k){P.push({e:e,t:-k*.15,r:N[e[0]]===youN?1:0})});draw0()}
+btn.addEventListener('click',function(){var t=cmd.textContent;
+ function ok(){btn.textContent='Copied. Run it with IPFS open';join();setTimeout(function(){btn.textContent='Copy the pin command'},3500)}
+ function fail(){cmd.hidden=false;btn.textContent='Copy the command below';try{var r=document.createRange();r.selectNodeContents(cmd);var g=getSelection();g.removeAllRanges();g.addRange(r)}catch(e){}join()}
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fail);else fail()});
+})();
+</script>
+</section>
