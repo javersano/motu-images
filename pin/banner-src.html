@@ -1,0 +1,87 @@
+<section class="pinnet" id="pin" aria-labelledby="pinnet-h">
+<style>
+#pin{--bg:#0d1a1c;--ink:#f2eee4;margin:3em 0 3.4em;position:relative;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 78% 30%,#173338 0%,#0d1a1c 55%,#081113 100%);color:var(--ink);min-height:380px}
+#pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+#pin .pinnet-t{position:relative;z-index:1;max-width:30em;padding:2.4em 2.2em 2.2em;background:linear-gradient(90deg,rgba(13,26,28,.92) 0%,rgba(13,26,28,.78) 70%,rgba(13,26,28,0) 100%)}
+#pin h3.pinnet-h{font-size:clamp(26px,3.4vw,36px)!important;line-height:1.1;margin:0 0 .25em!important;color:var(--ink)!important;font-weight:inherit}
+#pin p{color:var(--ink)!important;margin:0 0 .8em}
+#pin .pinnet-sub{font-size:1.08em;opacity:.95}
+#pin .pinnet-do{display:flex;flex-wrap:wrap;align-items:center;gap:.7em 1.3em;margin:1.3em 0 .3em}
+#pin .pinnet-do button{all:unset;box-sizing:border-box;font:inherit;color:#0d1a1c;background:var(--ink);border-radius:999px;padding:.55em 1.2em;cursor:pointer;line-height:1.2}
+#pin .pinnet-do button:hover{background:#fff}
+#pin .pinnet-do button:focus-visible,#pin .pinnet-do a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#pin .pinnet-do a{color:var(--ink)!important;text-decoration:underline!important;text-underline-offset:.2em}
+#pin .pinnet-cmd{display:block;margin:1em 0 0;padding:.7em .9em;border:1px dashed rgba(242,238,228,.6);border-radius:8px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere;user-select:all}
+#pin .pinnet-cmd[hidden]{display:none}
+#pin .pinnet-how{font-size:.84em;opacity:.75;margin-top:1em}
+@media (max-width:700px){#pin{min-height:0}#pin canvas{position:relative;height:230px}#pin .pinnet-t{max-width:none;padding:.4em 1.3em 1.6em;background:none}}
+</style>
+<canvas aria-hidden="true"></canvas>
+<div class="pinnet-t">
+<h3 class="pinnet-h" id="pinnet-h">Pin Art on IPFS 📍</h3>
+<p class="pinnet-sub">Become part of the network, preserving humanity on the blockchain.</p>
+<p>My collections live on IPFS, a network where a file stays online for as long as someone keeps a copy. Pin them on your computer and you hold a piece of the archive.</p>
+<div class="pinnet-do">
+<button type="button" class="pinnet-copy">Copy the pin command</button>
+<a href="https://images.justinaversano.com/pin/justin-aversano.txt" target="_blank" rel="noopener">The list of 2,446 addresses</a>
+<a href="https://docs.ipfs.tech/install/ipfs-desktop/" target="_blank" rel="noopener">Get IPFS Desktop</a>
+</div>
+<code class="pinnet-cmd" hidden>curl -s https://images.justinaversano.com/pin/justin-aversano.txt | grep -v '^#' | cut -f1 | xargs -n 20 ipfs pin add</code>
+<p class="pinnet-how">The command runs in a terminal on a computer with IPFS installed. In IPFS Desktop, open Files, choose Import, then From IPFS, and paste any address from the list. A pinning service can pin an address for you too: look for pin by CID.</p>
+</div>
+<script>
+(function(){
+var root=document.getElementById('pin');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+var cv=root.querySelector('canvas'),cx=cv.getContext('2d'),btn=root.querySelector('.pinnet-copy'),cmd=root.querySelector('.pinnet-cmd');
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var you=false;try{you=localStorage.getItem('pinnet-you')==='1'}catch(e){}
+var W,H,mob,N=[],pins=[],drops=[],rings=[],links=[],pulses=[],pc,youN=null,run=false,raf=0,last=0,spawn=.3,flash=0;
+var PIN=['..rrr..','.rrrrr.','rrwrrrr','rrrrrrr','.rrrrr.','..rrr..','...k...','...k...'];
+var PC=['.kkkkkkkkkkkkkkkkkk.','kccccccccccccccccccck'.slice(0,20),'kcssssssssssssssssck','kcssssssssssssssssck','kcssssssssssssssssck','kcssssssssssssssssck','kcssssssssssssssssck','kcssssssssssssssssck','kcssssssssssssssssck','kcssssssssssssssssck','kcssssssssssssssssck','kccccccccccccccccck'.padEnd(19,'c')+'k','kcccccccccccddddcck','kccccccccccccccccck'.padEnd(19,'c')+'k','.kkkkkkkkkkkkkkkkkk.','...kcccccccccccck...','..kkkkkkkkkkkkkkkk..'];
+PC=PC.map(function(r){return (r+'                    ').slice(0,20)});
+var COL={r:'#e5484d',w:'#ffd3d0',k:'#0a1214',c:'#e9e1cf',d:'#9c927d'};
+function rnd(a,b){return a+Math.random()*(b-a)}
+function sprite(rows,x,y,p,map){for(var j=0;j<rows.length;j++)for(var i=0;i<rows[j].length;i++){var ch=rows[j][i];var c=map[ch];if(!c)continue;cx.fillStyle=c;cx.fillRect(Math.round(x+i*p),Math.round(y+j*p),Math.ceil(p),Math.ceil(p))}}
+function proj(gx,gz){var hz=H*(mob?.30:.40),vx=W*(mob?.5:.66),f=W*(mob?.55:.42);var s=1/gz;return{x:vx+gx*f*s*.14,y:hz+(H-hz)*1.05*s*1.2,s:s}}
+function build(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;mob=W<700;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);cx.imageSmoothingEnabled=false;
+N=[];pins=[];drops=[];rings=[];links=[];pulses=[];
+var span=mob?7:11;for(var z=1.25;z<=9;z+=.62)for(var gx=-span;gx<=span;gx++){var p=proj(gx+(z*7%1-.5)*.2,z);if(p.x<-10||p.x>W+10)continue;N.push({gx:gx,z:z,x:p.x,y:p.y,s:p.s,ph:rnd(0,6.3),pin:0})}
+var px=mob?3:4;pc={p:px,w:20*px,h:17*px};pc.x=(mob?W*.5:W*.66)-pc.w/2;pc.y=H*(mob?.30:.40)-pc.h-px*3;
+youN=N.reduce(function(b,n){var sc=Math.abs(n.gx-(mob?-3:-1))+Math.abs(n.z-1.9)*3;return !b||sc<b.sc?{n:n,sc:sc}:b},null).n;
+var seed=RM?28:10;for(var k=0;k<seed;k++){var n=N[Math.floor(Math.random()*N.length)];if(!n.pin)land(n,true)}
+if(you)land(youN,true);}
+function nearestPinned(n){var b=null,bd=1e9;pins.forEach(function(m){if(m===n)return;var d=Math.hypot(m.x-n.x,m.y-n.y);if(d<bd){bd=d;b=m}});return b}
+function land(n,quiet){n.pin=1;n.t=0;pins.push(n);var m=nearestPinned(n);if(m)links.push({a:n,b:m,t:quiet?1:0});if(!quiet)rings.push({x:n.x,y:n.y,r:0,s:n.s});if(pins.length>70){var old=pins.find(function(p){return p!==youN});if(old){old.pin=0;pins.splice(pins.indexOf(old),1);links=links.filter(function(l){return l.a!==old&&l.b!==old})}}}
+function drop(n){drops.push({n:n,y:-20,v:0})}
+function cable(i,t){var a={x:pc.x+pc.w*(.3+.2*i),y:pc.y+pc.h},e=proj((i-1)*2.2,1.6),u=1-t;var c1={x:a.x,y:a.y+60},c2={x:e.x,y:e.y-50};return{x:u*u*u*a.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*e.x,y:u*u*u*a.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*e.y}}
+function frame(now){var dt=Math.min(.05,(now-last)/1000||0);last=now;var T=now/1000;cx.clearRect(0,0,W,H);
+var hz=H*(mob?.30:.40);var g=cx.createLinearGradient(0,hz-20,0,hz+40);g.addColorStop(0,'rgba(133,206,209,0)');g.addColorStop(1,'rgba(133,206,209,.10)');cx.fillStyle=g;cx.fillRect(0,hz-20,W,60);
+cx.lineWidth=1;cx.strokeStyle='rgba(133,206,209,.13)';cx.beginPath();var span=mob?7:11;for(var gx=-span;gx<=span;gx++){var a=proj(gx,1.1),b=proj(gx,40);cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y)}for(var z=1.25;z<=9;z+=.62){var l=proj(-span,z),r=proj(span,z);cx.moveTo(l.x,l.y);cx.lineTo(r.x,r.y)}cx.stroke();
+links.forEach(function(k){k.t=Math.min(1,k.t+dt*1.5);cx.strokeStyle='rgba(255,214,120,'+(.45*k.t)+')';cx.beginPath();cx.moveTo(k.a.x,k.a.y);cx.lineTo(k.a.x+(k.b.x-k.a.x)*k.t,k.a.y+(k.b.y-k.a.y)*k.t);cx.stroke()});
+N.forEach(function(n){var tw=RM?.6:.35+.35*Math.sin(T*1.7+n.ph);var rr=Math.max(.8,2.4*n.s*1.6);cx.fillStyle='rgba(190,240,238,'+(tw*Math.min(1,n.s*1.8))+')';cx.fillRect(n.x-rr/2,n.y-rr/2,rr,rr)});
+for(var i=0;i<3;i++){cx.strokeStyle='rgba(233,225,207,.55)';cx.lineWidth=1.5;cx.beginPath();for(var s=0;s<=20;s++){var q=cable(i,s/20);s?cx.lineTo(q.x,q.y):cx.moveTo(q.x,q.y)}cx.stroke()}
+if(!RM){pulses=pulses.filter(function(p){p.t+=dt*.9;if(p.t>=1){flash=1;return false}var q=cable(p.i,1-p.t);cx.shadowColor='#ffd678';cx.shadowBlur=12;cx.fillStyle='#ffe9a8';cx.fillRect(q.x-2,q.y-2,4,4);cx.shadowBlur=0;return true})}
+rings=rings.filter(function(o){o.r+=dt*60;var al=1-o.r/(40*o.s+10);if(al<=0)return false;cx.strokeStyle='rgba(229,72,77,'+al+')';cx.lineWidth=1.5;cx.beginPath();cx.ellipse(o.x,o.y,o.r,o.r*.35,0,0,6.29);cx.stroke();return true});
+pins.slice().sort(function(a,b){return a.y-b.y}).forEach(function(n){n.t=(n.t||0)+dt;var p=Math.max(1,Math.round(n.s*5*(n===youN?1.4:1)));var bob=RM?0:Math.sin(T*2+n.ph)*.6;cx.shadowColor='rgba(229,72,77,.9)';cx.shadowBlur=n===youN?18:8;sprite(PIN,n.x-3.5*p,n.y-8*p+bob,p,COL);cx.shadowBlur=0;if(n===youN){cx.fillStyle='#f2eee4';cx.font=(mob?11:12)+'px sans-serif';cx.fillText('you',n.x+5*p,n.y-3*p)}});
+drops=drops.filter(function(o){o.v+=dt*900;o.y+=o.v*dt;var p=Math.max(1,Math.round(o.n.s*5));if(o.y>=o.n.y-8*p){land(o.n);return false}sprite(PIN,o.n.x-3.5*p,o.y,p,COL);return true});
+flash=Math.max(0,flash-dt*1.8);var P=pc.p;cx.shadowColor='rgba(133,230,220,'+(.6+.4*flash)+')';cx.shadowBlur=18+22*flash;sprite(PC,pc.x,pc.y,P,COL);cx.shadowBlur=0;
+cx.fillStyle='rgba(70,190,180,'+(.55+.35*flash)+')';cx.fillRect(pc.x+3*P,pc.y+2*P,14*P,9*P);
+cx.fillStyle='rgba(10,30,32,.25)';for(var y=0;y<9;y+=2)cx.fillRect(pc.x+3*P,pc.y+(2+y)*P,14*P,Math.max(1,P*.5));
+sprite(PIN,pc.x+10*P-3.5*(P*.75),pc.y+3*P+(RM?0:Math.round(Math.sin(T*3)*1)),P*.75,COL);
+if(!RM){spawn-=dt;if(spawn<=0){spawn=rnd(.5,1.1);var cand=N.filter(function(n){return !n.pin});if(cand.length){var n=cand[Math.floor(Math.random()*cand.length)];drop(n);pulses.push({i:Math.floor(Math.random()*3),t:0})}}}
+if(run&&!RM)raf=requestAnimationFrame(frame)}
+function start(){if(run)return;run=true;last=performance.now();raf=requestAnimationFrame(frame)}
+function stop(){run=false;cancelAnimationFrame(raf)}
+build();frame(performance.now());
+if('IntersectionObserver'in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting&&!document.hidden?start():stop()})}).observe(cv);else start();
+document.addEventListener('visibilitychange',function(){if(document.hidden)stop()});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();if(!run)frame(performance.now())},150)});
+function lit(){if(you)return;you=true;try{localStorage.setItem('pinnet-you','1')}catch(e){}drop(youN);for(var k=0;k<3;k++)pulses.push({i:k,t:-k*.2});if(!run)frame(performance.now())}
+btn.addEventListener('click',function(){var t=cmd.textContent;cmd.hidden=false;
+function ok(){btn.textContent='Copied. Paste it into a terminal';lit();setTimeout(function(){btn.textContent='Copy the pin command'},3200)}
+function fail(){btn.textContent='Select the command below to copy it';try{var r=document.createRange();r.selectNodeContents(cmd);var g=getSelection();g.removeAllRanges();g.addRange(r)}catch(e){}lit()}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fail);else fail()});
+root.querySelectorAll('.pinnet-do a').forEach(function(a){a.addEventListener('click',lit)});
+})();
+</script>
+</section>
