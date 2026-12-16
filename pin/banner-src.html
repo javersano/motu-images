@@ -1,0 +1,89 @@
+<section class="pinnet" id="pin" aria-labelledby="pinnet-h">
+<style>
+.pinnet{margin:3.4em 0 3em;position:relative}
+.pinnet-c{display:block;width:100%;height:220px}
+.pinnet h3.pinnet-h{font-size:clamp(24px,3.2vw,32px)!important;line-height:1.15;margin:.5em 0 .15em!important;font-weight:inherit}
+.pinnet-sub{font-size:1.05em;margin:0 0 .9em!important}
+.pinnet-t p{max-width:40em}
+.pinnet-do{display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.4em;margin:1.2em 0 .2em}
+.pinnet-do button{all:unset;box-sizing:border-box;font:inherit;color:inherit;border:1.5px solid currentColor;border-radius:999px;padding:.5em 1.15em;cursor:pointer;line-height:1.2}
+.pinnet-do button:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.pinnet-do button:focus-visible,.pinnet-do a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.pinnet-do a{color:inherit!important;text-decoration:underline!important;text-underline-offset:.2em}
+.pinnet-cmd{display:block;margin:.9em 0 0;padding:.7em .9em;border:1px dashed currentColor;border-radius:8px;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere;user-select:all;max-width:46em}
+.pinnet-cmd[hidden]{display:none}
+.pinnet-how{font-size:.86em;opacity:.8;margin-top:1em!important}
+@media (max-width:640px){.pinnet-c{height:170px}}
+</style>
+<canvas class="pinnet-c" aria-hidden="true"></canvas>
+<div class="pinnet-t">
+<h3 class="pinnet-h" id="pinnet-h">Pin Art on IPFS 📍</h3>
+<p class="pinnet-sub">Become part of the network, preserving humanity on the blockchain.</p>
+<p>My collections live on IPFS, a network where a file stays online for as long as someone keeps a copy. Pin them on your computer and you hold a piece of the archive.</p>
+<div class="pinnet-do">
+<button type="button" class="pinnet-copy"><span>Copy the pin command</span></button>
+<a href="https://images.justinaversano.com/pin/justin-aversano.txt" target="_blank" rel="noopener">Get the list of 2,446 addresses</a>
+<a href="https://docs.ipfs.tech/install/ipfs-desktop/" target="_blank" rel="noopener">Get IPFS Desktop</a>
+</div>
+<code class="pinnet-cmd" hidden>curl -s https://images.justinaversano.com/pin/justin-aversano.txt | grep -v '^#' | cut -f1 | xargs -n 20 ipfs pin add</code>
+<p class="pinnet-how">The command runs in a terminal on a computer with IPFS installed. In IPFS Desktop, open Files, choose Import, then From IPFS, and paste any address from the list. A pinning service can pin an address for you too: look for pin by CID.</p>
+</div>
+<script>
+(function(){
+var root=document.getElementById('pin');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+var cv=root.querySelector('canvas'),cx=cv.getContext('2d'),btn=root.querySelector('.pinnet-copy'),cmd=root.querySelector('.pinnet-cmd');
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var you=false;try{you=localStorage.getItem('pinnet-you')==='1'}catch(e){}
+var W=0,H=0,N=[],E=[],P=[],pc={x:0,y:0},flash=0,youN=null,run=false,raf=0,last=0,spawn=0;
+function mode(){return document.documentElement.getAttribute('data-gm')||'color'}
+function glow(){var m=mode();return m==='day'?'226,150,0':m==='night'?'255,236,150':'255,246,176'}
+function ink(){var c=getComputedStyle(root).color.match(/\d+/g)||[74,74,74];return c.slice(0,3).join(',')}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function build(){
+var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cx.setTransform(d,0,0,d,0,0);
+N=[];E=[];P=[];
+var cw=Math.max(110,W*0.2);pc={x:W-cw/2-6,y:H/2};
+var gx=W-cw-30,step=W<640?30:36,cols=Math.max(4,Math.floor(gx/step)),rows=Math.max(3,Math.floor((H-24)/step)),ox=12,oy=(H-(rows-1)*step)/2;
+for(var j=0;j<rows;j++)for(var i=0;i<cols;i++){N.push({x:ox+i*step+rnd(-5,5),y:oy+j*step+rnd(-5,5),i:i,j:j,ph:rnd(0,6.28),sp:rnd(.6,1.4),last:i===cols-1})}
+var at=function(i,j){return N[j*cols+i]};
+for(j=0;j<rows;j++)for(i=0;i<cols;i++){if(i<cols-1)E.push([at(i,j),at(i+1,j)]);if(j<rows-1&&Math.random()<.55)E.push([at(i,j),at(i,j+1)])}
+youN=at(0,rows-1);youN.you=true;
+root._g={cols:cols,rows:rows,at:at};
+}
+function path(n){var g=root._g,pts=[n],c=n;while(c.i<g.cols-1){c=g.at(c.i+1,c.j);pts.push(c)}return pts}
+function wire(n,t){var x0=n.x,y0=n.y,x3=pc.x-30,y3=pc.y+4,x1=x0+(x3-x0)*.55,y1=y0,x2=x0+(x3-x0)*.45,y2=y3;var u=1-t;return{x:u*u*u*x0+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x3,y:u*u*u*y0+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y3}}
+function addPulse(n){P.push({pts:path(n),k:0,t:0,w:0,s:rnd(70,120)})}
+function draw(now){
+var dt=Math.min(.05,(now-last)/1000||0);last=now;var G=glow(),I=ink(),T=now/1000;
+cx.clearRect(0,0,W,H);cx.lineWidth=1;
+cx.strokeStyle='rgba('+I+',.28)';cx.beginPath();E.forEach(function(e){cx.moveTo(e[0].x,e[0].y);cx.lineTo(e[1].x,e[1].y)});cx.stroke();
+cx.strokeStyle='rgba('+I+',.38)';cx.beginPath();N.forEach(function(n){if(!n.last)return;var p=wire(n,0);cx.moveTo(p.x,p.y);for(var s=1;s<=16;s++){p=wire(n,s/16);cx.lineTo(p.x,p.y)}});cx.stroke();
+N.forEach(function(n){var a=RM?.8:.45+.4*Math.sin(T*n.sp*1.6+n.ph);var r=2.6;if(n.you){if(!you){cx.strokeStyle='rgba('+I+',.7)';cx.beginPath();cx.arc(n.x,n.y,3.4,0,6.29);cx.stroke();cx.fillStyle='rgba('+I+',.8)';cx.font='11px sans-serif';cx.fillText('you',n.x+7,n.y+4);return}a=1;r=3.2}
+cx.shadowColor='rgba('+G+',.95)';cx.shadowBlur=n.you?20:6+12*a;cx.fillStyle='rgba('+G+','+(.35+.65*a)+')';cx.beginPath();cx.arc(n.x,n.y,r,0,6.29);cx.fill();cx.shadowBlur=0;
+if(n.you){cx.fillStyle='rgba('+I+',.85)';cx.font='11px sans-serif';cx.fillText('you',n.x+8,n.y+4)}});
+if(!RM){spawn-=dt;if(spawn<=0){spawn=rnd(.18,.42);var n=you&&Math.random()<.25?youN:N[Math.floor(Math.random()*N.length)];addPulse(n)}
+for(var q=P.length-1;q>=0;q--){var p=P[q],pos;if(p.k<p.pts.length-1){var a0=p.pts[p.k],a1=p.pts[p.k+1],L=Math.hypot(a1.x-a0.x,a1.y-a0.y)||1;p.t+=p.s*dt/L;if(p.t>=1){p.k++;p.t=0}pos=p.k<p.pts.length-1?{x:a0.x+(a1.x-a0.x)*p.t,y:a0.y+(a1.y-a0.y)*p.t}:a1}else{p.w+=dt*p.s/140;if(p.w>=1){P.splice(q,1);flash=1;continue}pos=wire(p.pts[p.pts.length-1],p.w)}
+cx.shadowColor='rgba('+G+',1)';cx.shadowBlur=16;cx.fillStyle='rgba('+G+',1)';cx.beginPath();cx.arc(pos.x,pos.y,2.4,0,6.29);cx.fill();cx.shadowBlur=0}}
+flash=Math.max(0,flash-dt*2.2);
+var x=pc.x,y=pc.y,mw=Math.min(78,W*.13),mh=mw*.74;cx.lineWidth=1.6;cx.strokeStyle='rgba('+I+',.9)';
+cx.beginPath();if(cx.roundRect)cx.roundRect(x-mw/2,y-mh/2-8,mw,mh,6);else cx.rect(x-mw/2,y-mh/2-8,mw,mh);cx.stroke();
+cx.fillStyle='rgba('+G+','+(.18+.5*flash)+')';cx.shadowColor='rgba('+G+',1)';cx.shadowBlur=6+18*flash;cx.fillRect(x-mw/2+6,y-mh/2-2,mw-12,mh-14);cx.shadowBlur=0;
+cx.beginPath();cx.moveTo(x-9,y+mh/2-8);cx.lineTo(x-14,y+mh/2+6);cx.lineTo(x+14,y+mh/2+6);cx.lineTo(x+9,y+mh/2-8);cx.moveTo(x-24,y+mh/2+6);cx.lineTo(x+24,y+mh/2+6);cx.stroke();
+var py=y-8+(RM?0:Math.sin(T*2)*1.5);cx.fillStyle='rgba('+I+',.9)';cx.beginPath();cx.arc(x,py-4,4.2,Math.PI,0);cx.lineTo(x,py+6);cx.closePath();cx.fill();cx.fillStyle='rgba('+G+',1)';cx.beginPath();cx.arc(x,py-4.3,1.6,0,6.29);cx.fill();
+if(run&&!RM)raf=requestAnimationFrame(draw)}
+function start(){if(run)return;run=true;last=performance.now();raf=requestAnimationFrame(draw)}
+function stop(){run=false;cancelAnimationFrame(raf)}
+build();draw(performance.now());
+if('IntersectionObserver'in window){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting&&!document.hidden?start():stop()})}).observe(cv)}else start();
+document.addEventListener('visibilitychange',function(){if(document.hidden)stop()});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){build();if(!run)draw(performance.now())},150)});
+new MutationObserver(function(){if(!run)draw(performance.now())}).observe(document.documentElement,{attributes:true,attributeFilter:['data-gm']});
+function lit(){you=true;try{localStorage.setItem('pinnet-you','1')}catch(e){}for(var k=0;k<6;k++)setTimeout(function(){addPulse(youN)},k*140);if(!run)draw(performance.now())}
+btn.addEventListener('click',function(){var t=cmd.textContent,s=btn.querySelector('span');cmd.hidden=false;
+function ok(){s.textContent='Copied. Paste it into a terminal';lit();setTimeout(function(){s.textContent='Copy the pin command'},3200)}
+function fail(){s.textContent='Select the command below to copy it';try{var r=document.createRange();r.selectNodeContents(cmd);var g=getSelection();g.removeAllRanges();g.addRange(r)}catch(e){}lit()}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fail);else fail()});
+root.querySelectorAll('.pinnet-do a').forEach(function(a){a.addEventListener('click',lit)});
+})();
+</script>
+</section>
