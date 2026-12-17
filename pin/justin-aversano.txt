@@ -1,7 +1,7 @@
 # Justin Aversano: every IPFS address for my collections. Address, then what it is.
 # Keep a copy and you keep the art online. To pin them all with IPFS on the command line:
 #   curl -s https://images.justinaversano.com/pin/justin-aversano.txt | grep -v '^#' | cut -f1 | xargs -n 20 ipfs pin add
-# 2446 addresses. Updated 16 December 2026.
+# 2452 addresses. Updated 16 December 2026.
 # Not listed: Twin Flames and other pieces hosted by OpenSea, and works stored on Arweave, which keeps files permanently.
 bafybeih6zlqlqkstttzsirklqguy3ak4pohukwspla2igq67awhygldumy	Moments of the Unknown: Paintings #1, token file
 bafybeif3qc6fkuotflwicfo7gx6juz6q3ivsysytuca7p2un4h2a5jkxm4	Moments of the Unknown: Paintings #2, token file
@@ -402,6 +402,12 @@ bafybeid4uowtecrcjklbwfgoxz63xh3rkrubu2veoauldst2jirnugvsoi	Moments of the Unkno
 bafybeigirqbajl44kvarsbfppt4ynnrzt2fm3xzvusttsakorctw26p2ri	Moments of the Unknown: Film #4–#7, artwork
 bafybeic3imn3lifnqpagdg3lllk6vlpiucbrizrirr4sj62agwdbxnb3di	Moments of the Unknown: Film #5, artwork
 bafybeib6ik4onwq3rgxkd5375nplaeecgroqzz4nl6patdthbomrr6cuu4	Moments of the Unknown: Film #7, artwork
+QmWDGJp6jEUhBBwrrGdnCrSneDpZRBhUapmWHtrHXWbk3P	Moments of the Unknown: Film #1, Present, the 61-minute film stream
+QmaRhivFBDYo5cYLXKgFZPRC4vC2rrycqptGYDCYEcfp8L	Moments of the Unknown: Film #2, Past, the 24-hour film stream
+QmRA51qcx7B13Bf9cb6CXLpWMeoemRthAy3HJ4RFNWh64D	Moments of the Unknown: Film #4, Future, film version 1 of 4
+QmPonwrdMo9jQhaCfNHcfB3Nc9UXxztgjmP6DuNyoXsURz	Moments of the Unknown: Film #4, Future, film version 2 of 4
+Qmce5F8QUJeQ2qgPft7yGdDSirgeNcmThwacLpxZQcjGKx	Moments of the Unknown: Film #4, Future, film version 3 of 4
+QmWiqy1zJcUugQgxBA2ScKVDmPrDqyzscsQ6nnSqK85gQF	Moments of the Unknown: Film #4, Future, film version 4 of 4
 QmQZwC4PoKrugPqNDU23xSM3ykJ1zRisy4ZKFUVKUwWVrk	Moments of the Unknown #1, token file
 QmSGvNc7FYz8SNs2KW391onGS9Je4u2LaJqBizDxDmWrCJ	Moments of the Unknown #2, token file
 QmagZTBWa9GEtnHJyWZxfyU6NQRzCfkkpDhbDejscBh1FF	Moments of the Unknown #3, token file
