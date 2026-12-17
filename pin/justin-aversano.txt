@@ -1,7 +1,7 @@
 # Justin Aversano: every IPFS address for my collections. Address, then what it is.
 # Keep a copy and you keep the art online. To pin them all with IPFS on the command line:
 #   curl -s https://images.justinaversano.com/pin/justin-aversano.txt | grep -v '^#' | cut -f1 | xargs -n 20 ipfs pin add
-# 2452 addresses. Updated 16 December 2026.
+# 2821 addresses. Updated 17 December 2026.
 # Not listed: Twin Flames and other pieces hosted by OpenSea, and works stored on Arweave, which keeps files permanently.
 bafybeih6zlqlqkstttzsirklqguy3ak4pohukwspla2igq67awhygldumy	Moments of the Unknown: Paintings #1, token file
 bafybeif3qc6fkuotflwicfo7gx6juz6q3ivsysytuca7p2un4h2a5jkxm4	Moments of the Unknown: Paintings #2, token file
@@ -2455,3 +2455,372 @@ QmQuwxk9pVsB118qTvjnPEo1SUaPs5ZqANBpg2sKmGVUZ4	The Cactus Diaries: Quantum Gems,
 QmfD3xJG7LNGGbLKb8acNndH9pEwxoyp1akpuLjUnChZrQ	Doppelgänger, token files
 QmaYZdNv7WbxmGdkYE1Pdr4cM9mKBbYJoiNCDQXpzcH7ya	Doppelgänger, artwork
 QmXy3voLTFMr59T1r2ehLeUv6kadLpPokreA4dZo6Hfnjf	Every Day is a Gift, artwork
+QmPefbEZvGuoDoK1VtEXkP3C7XRUD8wg2WtbmxK2M449KW	Cognition, image folder
+Qmc9ZLSE4aapNC9VNTt1o3HHgWbXYtHaL8qkn6eu6MQDCr	Cognition #8. Introduction, image
+QmeLrejrpi59JDBhLS239817iCaECqju3ZhnepSmLAe3bU	Cognition #205. Glacial Bay, image
+QmZdwp1LhvLZdbFqmyJPRERgHAsrAd2dqjifsF9uqNFbHA	Cognition #289. Flashback, image
+QmW6Sp8ZwaiCFqFExJsY1sLpMRxTWetqLVesahUPQ111VZ	Cognition #321. Above And Beyond, image
+QmSMjrP7yryMWzgssEh9Gfhqdb9rD2B2wmNWTi5KmAvVSA	Cognition #1. Free Insight, artwork
+QmX34oekQLAuWLmCFcL8ngvc1cZSA8wVMDjhwqsBgHGHjX	Cognition #2. How Should I Frame My Shot?, artwork
+QmbUNG2dL8kEaDKhUtrntdChiHRoNkBr4gUqmDZQmuGD6Z	Cognition #3. Vibrational Harmony, artwork
+QmVqXv2bMuEhbLb8uvDcgN3n2DiYvR2RkzBCCEaxbcQ4vc	Cognition #4. Living In A Perfect World, artwork
+Qmf8BmewKSyjNvP246hVoue19MMEH86JLQkMkoDwjZet2E	Cognition #5. Speed Of Life, artwork
+QmasvrdFBVP7w9WnXx3KwvUmFhEzU2hk5qXsJ468B9N4A4	Cognition #6. Upgrade, artwork
+QmVdPi2pH5wvpEVeuhF25i9Loo3HJ7wPzooB2Kn9PvouUE	Cognition #7. Heal Thyself Happy, artwork
+QmdCMnMztwZo7p18pgYB7YpqQZe3ZXxF5Gv6kUVJ8oNzex	Cognition #8. Introduction, artwork
+QmNMw4o2hKgrHahzh8sd7GUXuttAv5oyuDRvzBrFGeAiRk	Cognition #9. This Is A Dream Man, artwork
+QmdFbfkztE6EcS8s1HVRZWiag7zVUBHsADsSDLRkK4gR1g	Cognition #10. Nature, artwork
+QmYruDAJnF6GoyMGoiZz1E885wRPwJZ7puetfYQeiBdMjF	Cognition #11. Enjoy..., artwork
+Qme5PUvhthHdxyQZ7diPE44dHm3gQBkwTkiGbvb9uueUz7	Cognition #12. The One, artwork
+Qmd3UeCnciNbxwqVCrkdetBywir6vH6GbU8aqYHDDqGsjq	Cognition #13. Who Is David?, artwork
+QmWtmasiwkeYSrGzyRqAe4npJf2pYi4vRPjss2abSHqTHe	Cognition #14. Rewards, artwork
+QmQw1dUjsv5Bn1sSSvWBsatiaKmoTYSy3dA1MTf4ZxdssD	Cognition #15. Bauh House Terror, artwork
+QmPUdmHECnki456Buuayr2iv932e79Crrc2oVfe4V755Q5	Cognition #16. For Everybody, artwork
+QmVtesGX6bxbr9gWLf3GVBpcwbGaV2iNZhqSSKsLLejMUQ	Cognition #17. Idee Di Pietra, artwork
+QmSy57brTnjJSKCeghm4TGx4hy4mc9VLg3VTHk67DpqArc	Cognition #18. New York Birthday, artwork
+QmfZwaeWWw5NCLLSmppJa1rYxj17ktTVc8DmMZp4Vqmp33	Cognition #19. Live Life Well Lit., artwork
+QmSTDEd7g2boqSziTo53Ju3J57mVK7Qnuhgd73no92QMxK	Cognition #20 Human World, artwork
+QmXszYoUi6u4yi8Bq9pidhCCqeGdDbk7fokDyejS5RJopW	Cognition #21. Masters At Work, artwork
+QmRW9MP3YbGkHZnEzndnhuHovjf6iyn9jAP2XSmzXtq1uC	Cognition #22. Fuck You, artwork
+QmR5TkXddgafHqwsyzqYcgLD4itY9RfUHUhwk6XKApLoBS	Cognition #23. Vegetarian Apocalypse Weirdo, artwork
+QmZHutgiqffrW1C6RgeajxmfthgSU72UBFN5HjkpaK4H6u	Cognition #24. World Envisioning The Future, artwork
+QmZnMnsfv6G4NZDsG5gUaRJWffX8ZeA3uz6hd2rZFg5hES	Cognition #25. And More, artwork
+QmNRhwBQJ61CNwXsShceWVfMgEmj8BTQHb91uLXJrx42ni	Cognition #26. How Genius Works, artwork
+QmZs5ZjdMu1ecMqvYTf31S97t2f7efRm8RfG4xzhrLeKbx	Cognition #27. Free Dumb, artwork
+Qmf99mC4AMxAfn4JphV7nnnTAdwJCPrqxij8BmM8nGPTNP	Cognition #28. Help, artwork
+QmRv2bePnaKkwPb9i2ZVHx56R9a9y66KZgdojTxipbm7ty	Cognition #29. The Dreamer Build A View, artwork
+QmTPGTVJhd7hSvUrHt49GH1MmtSFY5MSvqZuQjZ9x3EzoZ	Cognition #30. Act Natural, artwork
+QmdcepNxsap53qESyUhFxoaex8kwVUnN7y8M4ofUMrunDs	Cognition #31. Profound Visionary Spirit, artwork
+QmcnP9ETorzcfZ5iXmgYaLa8ASDff8QsCzKmTj9ztKdnuc	Cognition #32. Finish Strong., artwork
+QmRX2eSJizKxRVnQPFQ3nBaDMbp5Hir5JZ1KwMGmEhBbGV	Cognition #33. The Pseudonym And Autonym, artwork
+QmWgZVvYv3wwJRAdoydv78xR2FuA3zNzVrmWG2akrrNLmC	Cognition #34. Demand For Interpreters, artwork
+QmNNZUUhPoUZ2TCvvUMnB2pWciTo13UFXYWzepGvRZrc2u	Cognition #35. New Euphoric, artwork
+QmWM1FEsEuyq9yELzPcD9mPzumHGnsx2RsdvMMaA8UjgYJ	Cognition #36. Oof Back Pain, artwork
+QmUgLdeUnshN5rtN219UCLX5uCwWuM7ZHLJz1RiBWLTjdh	Cognition #37. South City Suicide Sale, artwork
+QmZmWRiGAay9rYspDcrLYPJvy1QGn4T7xSrgDCBCLJSDyJ	Cognition #38. American Face, artwork
+QmXRkkweKBZu1EjYYkvkxjSrQGYTJk3G8d7LgknumARJHW	Cognition #39. A Beautiful Day In The Neighborhood, artwork
+QmSz53WQVCJK1jPsp84hkZuJFaLYm6ahEtLTn63jibtgSW	Cognition #40. Got Cool Swagger Back Rhythm, artwork
+QmdGUYbtxTxmeHBfAqVia6MoQ4JkBr4rzC2b5yWt1N5Uo8	Cognition #41. Captain America, artwork
+QmYKf4Q4mkhHRWwHf5xm3pSmJhiRkfENvjXVwiy56vVzja	Cognition #42. Surprising Ways To Get Promoted, artwork
+QmUKgFq8HtFS7iqM9M5xev62KyRb6BqAFBiGFgoAWcPZX5	Cognition #43. Are We There Yet?, artwork
+QmPdhJC5qiLp83uZJgMbnZgge1mHuSV7K1mDwAZ1VkY82a	Cognition #44. Change For The Better., artwork
+QmXzoP4AuPorLMfBAHQG8ZHf3xeSzrntcV7BKCcMUom3MR	Cognition #45. Tis Better To Give Than Receive., artwork
+QmWka8C9b8tNW68SiWKoMFiEwjLFZkY3CrPiFrNHfbguwJ	Cognition #46. This Is Your Voice, artwork
+QmTf4S1rMaiYo8Utxw4fmV52yL6h1akJZKqBcAAZ9ca3ea	Cognition #47. Letting Go Of Stress, artwork
+QmUCNTRoHjEQYENM4igQYxHTQMGiZkUcfe2YkGniZrHXQ8	Cognition #48. Culture!, artwork
+Qman62WFmFSjpADbxc7sPaoCmxhcWnmMui1weHTm1avnjV	Cognition #49. A Breath Of Fresh Air, artwork
+QmfAKDvm9LPQ5DXrGCcb5gCrn78k2dhuexp5hxWpAwwuB4	Cognition #50. Fear Is Love, artwork
+Qma2DCq4cc6MbPGRGZypuSsUJKyP2hf9gBUqyAroZ6Rsjm	Cognition #51. Day & Night, artwork
+QmSmLrXEh29uDjBhDoksgcnmeLxVn6D9HA7vb7hXmt6No9	Cognition #52. Drugs Jobs, artwork
+Qme5LUR9ojVRKR3R4kpVs5opCsGBbsVWmM6JxY9PeY1PwY	Cognition #53. San Francisco Energy, artwork
+QmRik1rboWptiFWjWVrkejozoLWZkrYZFHqffzmsveq3qe	Cognition #54. Love This City, artwork
+QmSga1RgLARju96NzSuCthKnbwP3Je2vkMC9N99yduobNZ	Cognition #55. Leave A Wise Legacy., artwork
+QmYeQRsAT8DYW2RXozT3X9vNgqFX824N1zSzp155qC63wN	Cognition #56. Go Further, artwork
+Qmf6MXUwUBu7yUMPuA7wYQHww2txsvYXtGV4HBzxBFoHFf	Cognition #57. King Death, artwork
+QmevVCP33MaTsE1JfthbZdwtFfajSQwLnwLPKbYMVkTAKN	Cognition #58. Chess Master Boss Noir, artwork
+QmbMbjJsXPC1KWv3ApGdVYBu6nuGUuJTCBpbwTcLEdparj	Cognition #59. Dying For Help, artwork
+QmfNEXPvBdEMwcivNX7Rzdq3pqG5xaXguS4KgsNcKkoYPN	Cognition #60. The Big Island., artwork
+QmStWqQzmGWM3bM38Wfz9aHPbNHkqJ18h4fwPK5mFwETgL	Cognition #61. Imagine Life Pain Free, artwork
+QmTH283PRXrAEAN2cojWpfpghbXUNTcsZqbE9CWp8VyaTa	Cognition #62. Started, artwork
+QmSagW4ztmoNTMy9USJhf1K9EvaxgNou9BKrAd6w9At62b	Cognition #63. Dare Ya'., artwork
+QmNgNqRTkUrGVJdu1vRGn6asNDtpjbKqBxAjFusL9o9Fz9	Cognition #64. Aids, artwork
+QmPJY8dXKqSEj5KFD4PhR2vvVfqHEa4AjLMFd1q87rmtFn	Cognition #65. Lose Win, artwork
+QmbQFEWbixBfcVXSEntH4h3dc8PJ1kQ5jDEP7riEt7XQBr	Cognition #66. Cannot Afford Poor Work Value, artwork
+QmPqtojBCMmztnvLEvzMZGUNnKHiA38BaNDuZ8gHKMpEfd	Cognition #67. Art Fool, artwork
+QmUoNai1nkkJxNoBLFeptXu1tSSXskxKTzfoPsuCTxUtbb	Cognition #68. The Great Summer Cocktail, artwork
+QmQkvh75W8jz7H1upR9a2WLrbDqWzzNv2AjmsYFh1noNDD	Cognition #69. Justin?, artwork
+QmS7BBy3DiGUHNAhQiwncaM98prtvQhwgTjuTRqxTU4LYU	Cognition #70. Fleer Force, artwork
+QmTRYnc19qQEpVgMc6rwnutiUkJRyxRhnHxagmdQu2BnQN	Cognition #71. Summer Better Than Others, artwork
+QmUAD9921HNxqCaDVfUyuceDVdi1NSMERDz8jUj29M6nXx	Cognition #72. We're Going For "Less Is More", artwork
+QmTmbdoQswP2Z6QC5U1QvpQLEsHEL2fz5cvBjgF8cdHJEK	Cognition #73. People Effect Architektur, artwork
+QmZxQFVzj7pC23tfb2hxMnB8s9s4z6RFyZQgRPyoLB2huP	Cognition #74. Alone In An Empty Room, artwork
+QmSEXWBU8miSe3a9bvvXrZdsevTRQbE457T1dPA5UaVokg	Cognition #75. What The Flux, artwork
+Qmcq2jSHD5AYGn5oMGeH7ebaQoUrigBjPpk3uwCYYWe2Ys	Cognition #76. Please Handle With Care Thank You, artwork
+QmdEquqQLatf8adcPiGyHhC5D9KXYxqaR2TsU6w4jyNsFf	Cognition #77. Good Evil, artwork
+QmczMSppqnpUpHWhXE7bs17VfzEqDrdBSs27mu1HJQPZY7	Cognition #78. Gone, artwork
+QmemETJePSt2mXW6uWLxF4Chwejzis6CU3Lmko7GwZdJYG	Cognition #79. Og Kush Quadwap, artwork
+QmWe2SPsQS8vHnButyLpQwRxhGm3nPE13m6sTP4eF487fj	Cognition #80. Decisive Moments, artwork
+QmNwr3GDRqDmBgaHnogPdzrgh1ChCkG7gVja6gD8DWAN5s	Cognition #81. Pay, artwork
+QmZzYtrUfm6mmB6zWUZ5CzCUDaXYuJJyPk1NBe2mCN1888	Cognition #82. Sacred Americas, artwork
+QmPHFXNSSxRw1rapjkT39aVVpWd9SKiKNW8G5doXFeQM8u	Cognition #83. The Master And The Hysteric, artwork
+QmX2skeAEQbk3cH5fQBYTiArPNeRUoi1d3iXK4yaFnA8Xo	Cognition #84. Wait!, artwork
+QmPNUtHdBMhbBr7yz9u8tRJK1joejGrabXTHoSsQcioqT9	Cognition #85. Touch Wanted, artwork
+QmfB6zSux6g1BznVnvDK5bdHpaeck5e2ie3ssJ3uUZ5NHo	Cognition #86. Old Sounds, artwork
+QmVURo1nZr3huQX3Rx5VL2rrkxzd5hdHgCqvkwqJKPM8Hf	Cognition #87. Everyones Bonked Out, artwork
+QmVHZ7p2REbX5guHD2zZTfR7qGmKNAiEFqFM7eW9BM63Ut	Cognition #88. Perilous Journeys, artwork
+QmNZE1HjVvLPqtjsgYjiffGMWBSGVXnEfTctYG4ZRcHiZ1	Cognition #89. Lucky., artwork
+QmVsPW7cKwyh2HGmnSqSsQwUw9LZGKFoxsvsyr7KPGXPzK	Cognition #90. Disorder, artwork
+QmYiPEv4py6TjE8v3LEX4Cw4RpGyVSEgJLiTjohzwVUcdt	Cognition #91. Muddling Through, artwork
+QmZFbuVHqaakMVAKYobwweoxgg7LyAZCus6AG9Vrdn7Kds	Cognition #92. Luxuruy Yaa Know?, artwork
+QmRpPrUJS1o7d1LQ89B1hXSVoxfy5qZPajJ9gHxBSPnMAH	Cognition #93. One Moment At A Time, artwork
+QmYWd13gsgKLqoLDZohUn8EMsBbVjgNzbDqsGU5a2UhRRe	Cognition #94. The Powers Of The Mind, artwork
+QmSK3dmVxrgc9qenkDuzFskLxPGbfsd658weaB39YVPXdJ	Cognition #95. Today, artwork
+QmQD7TL1QfQ17d7NDmtBdTeZZbcN6x6wKYSikLmgM35oGo	Cognition #96. Your Next Drink Is On Me, artwork
+QmTmxJotuMbtXN6nKpJyuCNAQafP1KPR9KFQ6WsdhSpwVc	Cognition #97. Wilderness, artwork
+QmcvYWwTVYrryRp6H6ginzwSkb7hbPB29qpz2mhS86HrkS	Cognition #98. Purchasing Power, artwork
+QmY7EUzp8hJzgyCrXR1t6wMxMeJrVP1GSusKxEb3xbQ2kE	Cognition #99. OMG, artwork
+QmeMQ1Zq3kw7GvPHkTAxqCYGhXNMNta2Xxw6181QuBsgaS	Cognition #100. Photography Contest, artwork
+QmPZzcZ4JLN9rMR2pQfDMiv3QtdLj85o7XjB6fXUyhxL2V	Cognition #101. Amazing, artwork
+QmejdU8jP2bq4jxPwSN2KznhBPkWjspGX7XFff5F753AHR	Cognition #102. Because Sleep Is A Beautiful Thing, artwork
+QmPdzFVPZP2TbbFYZGyeoo2XzxkHdbkRkCvLnJuyhk8Q5A	Cognition #103. Shop & Dine!, artwork
+QmNi9o3Q7e33qq3GR7watiJW9Pc6uDF79LDG12HEr6Uxib	Cognition #104. No Loitering, artwork
+QmWVFrVtPk1i75JvtCVV1EVtuPc6NHjhZfre2rnPKTUH62	Cognition #105. Saturday Morning, artwork
+QmYxunSXsTTGM9Af5KCyaChUXHX3A9EkQtR3Cj73Bcb7XT	Cognition #106. Shattered Dreams, artwork
+QmY6XqkFpxNicwjNUQcB2eXWbRGHct1JC91b4H6aiUeqLH	Cognition #107. Even If I Live... I Die!, artwork
+QmWsr5GXRGzzCe5osa2mncQSuhEVdum2YDXBj4gT79LSUu	Cognition #108. Savage Is, artwork
+QmR6kNWxcZNSVJXASGJXBN8CMbPmqQVX76xuGpHUvubj9B	Cognition #109. Frank Miller's Among Us, artwork
+QmZBMRz8QKTo9pZF9nWu8uCY6zFzvHPfS6Mk9NUvQxjkgC	Cognition #110. Fast Easy, artwork
+QmYRdca4tQcwdhjxnU3fJGERgLuAEiA7VJyUxmEhyH4Gv6	Cognition #111. Fun For Everyone!, artwork
+QmYvLbKNx5hUZ3H9QQ19wfJqCGPyAJz1YJkYsPSV5Pvdsu	Cognition #112. It's Gone Insane., artwork
+QmVYMkHPAETwkirLeaodBpmrwnmmNKAkeoqBuNKYLDtscT	Cognition #113. It's Either Them Or You., artwork
+Qmd5XKCkjnsw7Nyavp1DQ8GfAZbNuaLKGsBGf5293TFkZz	Cognition #114. Structures Of Feeling, artwork
+Qmcz2LeDmZZiZp8Ankt23W8xS7jbroXjthF4oLUgyAXTzi	Cognition #115. Into Dreamtime, artwork
+QmTK63yYBcsu9XiAfUNjpvtY4hzXvvSHFSTG6rN2Efp2AY	Cognition #116. Lieve Home, artwork
+QmdJgW7MPwULgaEP32AewqNvM9jYTTf8rtRTqzh8sfd7sE	Cognition #117. Everyone Has A Moment, artwork
+QmdZVfrAiMsSoePw55BbLQeKeHPBDSbweSakc9zSyKaJ1D	Cognition #118. Sexual Rise, artwork
+QmXkAgHUoqdSvWXpnDt59kbjBhXJfXyCqCFXDaocYAx9GU	Cognition #119. Do Not Feed The Pigeons, artwork
+Qmb1MUV9TDGVZBzrUSB4Na1qmP6WAiEu7PqHcY2ut5k1Z7	Cognition #120. The Experts Enjoy Lunch With Friends., artwork
+QmXzqAZ1mEj5zyYNxkF5whG3U3dCfPrfgqv1VoHcsYTbEx	Cognition #121. The Happyness, artwork
+QmQYCuvV66s9pyJs7nHwLt87LtVrZ7TUG5XLog9uSoaD4V	Cognition #122. Dont Tell Your Mother! Elevate Your Tastes., artwork
+Qmf8KeobYGZtxSsPBYGi4DfRDnu81gnP6Xt9jopB4P7EEr	Cognition #123. Fine Art Has No Effects., artwork
+QmYE3mcYq64ERdpKDm2r45Vg24mK2fL5VmbpnkMbzX24aH	Cognition #124. Expect The Unexpect, artwork
+QmUvfucDRv6MsmbsaM3vRTLpG1c574oXEdTQSdtmEKizq2	Cognition #125. How A Real Hero Uses The Next Minute, artwork
+QmRNmniS7h8X6vm5V6HqjRUZ5MgpH5nfeMEACaGKa3khRP	Cognition #126. Reach For The Stars, artwork
+QmWFGoLmq5iNvaN3FJVRkp1HM7hydy84fiZNbar95ABigB	Cognition #127. Archival Handcrafted Contemporary, artwork
+QmRGNmWgcsXc3FzyThz8XdMp45rDafDNitXxTj72Q9aNgW	Cognition #128. Have A Awesome Birthday Super Year, artwork
+QmdyDJUrBzseQRP6N1QMzUKW9evBmo4YFKfAsLFR2JVTPd	Cognition #129. Surprse, artwork
+QmaehgNX7kvU4GQxyaCKwKq43Qg6jGdjveV5VAiLvuwEri	Cognition #130. Seeking Comfort, artwork
+QmVo8ECNShKU4Ljn6p4ekedAD8s4MUpVP4bc9pzrBjXRbY	Cognition #131. You Need A Laxative, artwork
+QmUnXiGqVMsCn4S4zxSNQNiZK36zTo5WQP8eSE7q5aSNGo	Cognition #132. From Rosh Hashonah To Yom Kippur, artwork
+QmVWe5jDUfezN7dcMHAgmjxe3AUXLX54dVuk8Cytpksbd2	Cognition #133. Mayonnaise., artwork
+QmawZRP543x1a4GpuyGsU9hzjinAN9gJijXy7V8D8kmZ4U	Cognition #134. Aboriginal Adventure, artwork
+QmS7ND389SFLN51Auq2kPCTBecoYZVwpCEoRJjukeb9TZZ	Cognition #135. When In Rome..., artwork
+QmR8udrzyXaEefoPXw86KzhCC9zsLdLd9SK6GxDMFHhQ97	Cognition #136. No Assuming, artwork
+QmTyuVSLW8xBHbqpxyTtTx1HQEkUVVkBCuLUMPFdK1HrVg	Cognition #137. Elegance Is An Attitude Overprepared But Never Underdressed, artwork
+Qmcy7Snh2hwr4Ax6aq832tdA3aFJBWh1NNHkwAQwoUwruG	Cognition #138. And Brains, artwork
+QmTsEQQbqsL6tkdXZm3pSXmaSJ7JmK6EJtQgSenqY4kBeF	Cognition #139. Flocking To New Sights Through The World Wide Web, artwork
+Qma9NWBUzyFSU1e7viKvnYJGpUjR9k61JjjGAyzBow42kb	Cognition #140. Fire Of Love, artwork
+QmYQG84UnA3kKMBHuv1Xx7UqLzfHtLXzupm4SWXoCnSwEC	Cognition #141. The Miracle Is This: Created Equal., artwork
+QmWA5Rv3BJGEgFsBSNsvpX3ABtTdEw83GAbQspP6dZXYq8	Cognition #142. Power, artwork
+QmYgSPFfQBjFLKT7TTzaukQ2LS2NrFDA1jLnLZKNYQ15kN	Cognition #143. What's Next, artwork
+QmUD3WZSA84EdAEdrUhnERn8C53S8FGFXsJtmDJUBJDb7E	Cognition #144. Seeking The Light Within, artwork
+QmfQGRcNH6c4y3ZyGW7cWaGNxhrtQ4c4ph3WrBBfJsfH5f	Cognition #145. Dream Tone, artwork
+QmTTEH7fYVhXdxULBVzZW7NHPipUTuqMxZxNYWKkSQAcg7	Cognition #146. Follow Your Heart, artwork
+QmNwky2VUz4p8xCcoaiZbmvqCdjUjj2W8zG2A91P6UXNZM	Cognition #147. Well, artwork
+QmQrMm7UfBEEzTEtSrBufAYb75cU2m6W842YJa9ypHBYCN	Cognition #148. Untitled., artwork
+Qmc5EQxyesXgModPERAb5VNDJhbgfcZ8eiqiKU6G1okCdU	Cognition #149. How I Meter Light, artwork
+QmXSAap2kFYgGmQ2cAUXrJc6gtXPQ3rCn1zXmj9daHaJ77	Cognition #150. Money Pit Recognize World Wide, artwork
+QmU4RYW3CMFhogG4wPMcndcHn17f7B9k9xWEmVdDsKU6YZ	Cognition #151. Banzai, artwork
+QmZi9aKSmsrRVj1Be75i5rsRimHXcjkN8dMs6iM9cYduga	Cognition #152. The Most Original Ego, artwork
+QmXpaCfi49kB3kQWjNc4QxAhj9gtfSRGp89wy2R5V52Dxh	Cognition #153. Heavy Isn't Healthy., artwork
+QmSTZUAZqQdTHdEFyNJ8UQrYoTN9Y9n5RVqwbDQRk76pmY	Cognition #154. A Wild Ride, artwork
+QmWTNchDqqarV13kX7ocRFWjCfpTg8PNgRVJBNeoT1UA4f	Cognition #155. A Body In Motion Tends To Stay In Motion., artwork
+QmYDcnof5aro9PRmTjGnqfxV6cjeomJtsXgHBkVX4rreW8	Cognition #156. Blue, artwork
+QmR7gCaaUeBuYxMEc3fEjosx6HvFrafLffckmAoK4xjgAh	Cognition #157. Prepare Thyself., artwork
+QmQgzmyqNaRASMfKfjco52UFSXENub8MD9VyvRAPx6qJGF	Cognition #158. My Destiny, artwork
+QmVT6Z9DNbxmWvGsKQAMRBKLJC6thAxEJbhmqTr9KNYbY3	Cognition #159. Form, artwork
+QmSWDLN41nNdsMuutDUyw6HhWVp2huhnsrw1kFCc5VzJ71	Cognition #160. The Paradox Of Geography., artwork
+QmeLYxzpSALX6hQ2qm9ke1kFiuHL6oMbEtaZam91z1WS2g	Cognition #161. Arch Angel Sandy, artwork
+QmXMVUQKG5SdNT1n5Aq3oiP9ejZLkD6yDEB8bSLm8huHhj	Cognition #162. The Bottom Line Is, artwork
+QmQPz2iRQPvddGUWbe1Hh6ctGbj3vrzWqaHkSjSvgS3pzB	Cognition #163. Picture It, artwork
+QmTMYfp3PyXnQrhGgt7oVitSxdoYXMJ2MGf4CVxQn72fnC	Cognition #164. Influenza: Past And Present Danger, artwork
+QmerDMhdXs7eWrAEF9bJv5uB2dsTBPDJA7hMJwDReTtDdk	Cognition #165. Finding Room For Improvement, artwork
+Qmf8baqztMxHvDUi3DTdT1utC4Yn6hUkfhodkPkxNVB7nN	Cognition #166. Fit For Life, artwork
+Qmaog8kqXopqU763akJku92Hay1iBbocVrpaecXrUjjgGT	Cognition #167. Back By Popular Demand, artwork
+QmNmALGx5rgszBreQyPjsq5xsoXcWTKpaYAXPdWzYCBi5a	Cognition #168. Its All Your Fault, artwork
+QmfEy1swppBkP8sqcnKThFwwotvHcQj15xMsKDzzNM1Ewx	Cognition #169. Exceeding Expectations..., artwork
+QmeKx18jkZTSFy4qfWxwKbNkjN1mXcychNb8JSgi8ByV5Y	Cognition #170. Simple Has A Life, artwork
+QmYDvVb9zdPCJMWQUvDMGTHa2uMYpQp3Mb3VDoiej5M7zh	Cognition #171. Be Present, artwork
+QmdqeazotLvHnX78onosgZagp42PW2i65oVPSX5MZhpkjz	Cognition #172. Carnivore With A Camera., artwork
+QmaYMT4RpfjQkJesqhAGCcpLidbXkGchPmwnFLjVCBck3f	Cognition #173. Introduce Your Kids to The Joy Of Public Humiliation., artwork
+QmceFnb8dfsT8TSK5m4qrgEzpwpmRxTys12DVRJXmDmcsE	Cognition #174. Neutral Territory, artwork
+QmNjYo1UeEk6V3i7FPHcbgMi5DgmGQfHdcVCuAS6EdzTNR	Cognition #175. I Am The New American, artwork
+QmS7AvEXCyPJyRZBNJJiWbHGvLSkBjzk3t4VfFkXE4cJe3	Cognition #176. The Power Of Photography, artwork
+QmQQkfpxmEuiJpnqDQvnPqH3dQdgiypUUoVXKiZCC6g1Yd	Cognition #177. Welcome To The 25th Century!, artwork
+QmbAUpGFoqsw9w6zh512gsFF79YK8vcWRgqDyFTskZ2GdY	Cognition #178. Lords Of Antiquity, artwork
+QmUGsMgZsteNy8c5qmgYbBXYrzrZ1GQQFurXpk8x4xWvaP	Cognition #179. The New Nude, artwork
+QmWMR5BmKbTihauYHTaWKH9EzmdoAUAg2VJSRRWmymMvV8	Cognition #180. Don't Mess With Moses, artwork
+QmPa3uPuTdJo411rnceZGXHiPLAojNV1jjwWSBAUDaZRE3	Cognition #181. The Realist, artwork
+QmaCATDfGWWFte8Yw53XSNRW2MSCNcpHv9DgArsFHjGDcF	Cognition #182. Think Before You Strike., artwork
+QmScJpreYSGBktgCo2mFHBnurFxaXESVrkYsoSZQTMAYPV	Cognition #183. Do You Have Questions For Me?, artwork
+QmTyxyaYnVkHrLJQ7JAdgtneFJ5CmiE9HPALJxqdkZq9mP	Cognition #184. Manh(a)ttan Making Sense, artwork
+QmeawuDeiqFZZosu2qrSSiN4qVi5wJxAcsEKj9JovFRgrf	Cognition #185. OUL, artwork
+QmPLHN8SeCeW2rTC1XXiDAHgDjtAFqthxJujdmR7RYJJqm	Cognition #186. Live In Poverty In America, artwork
+Qme74XYR6LByQCMavWscWn2erx1sDk76ttgGxBvLVB2zjw	Cognition #187. Never Be The Same., artwork
+Qmd7TdZPwM5XpcNHYQZ11gR6DtyUFdAkhyyNkb6GBsKWHB	Cognition #188. Coffee, artwork
+QmQErxeG7SoVzsyK6SM1TMMXhvEUKV4e7vyLX6J7UMEqKC	Cognition #189. Think, artwork
+QmNhsEDFA2ZRS7rzUuBm6vC9npDwb8cGCzQqyryg63fUQP	Cognition #190. Our Joy., artwork
+QmZBKc7763SnuK2yP9SugKNj8SMuQ2xvx37udaHeqjvtzp	Cognition #191. On The 3, artwork
+Qmazie9Pdfg1ThXVVHWu52ArBCiZEQCVdvC6gMJDXdYbZJ	Cognition #192. Treasure Tomorrow, artwork
+Qmatfq8p94W9jKVoDpdQeASpDAnz78v8wHKDiQzshuSCV3	Cognition #193. Pussy Riot, artwork
+QmeF1mkrMoYF8Zdgstogp7MQ76GCmLk7VR2mPkJ3GUtStu	Cognition #194. Happy Thanks Technolo, artwork
+QmRmRnXgo868jzMScgHFUccfdLnjKS5ZLffrgKcA1ic5yX	Cognition #195. The Trains Are Gone, artwork
+QmYzruK9FTFRM2dFXBnFoDdvK1ePqdVMjnvHaQw11ABBsM	Cognition #196. C'mon You Ugly Suckers, artwork
+QmSPNt5rRAKpeTEs9eaccJfJZkcqbLZ4RbZXgL6WARceck	Cognition #197. Fortune, artwork
+QmWsAaqjBrKdwtTzPTjD2V1DD1pF3EQWPSLnxdziHV4swd	Cognition #198. 2:31, artwork
+QmR2uz5dgSAt6EmGPQCvPHnEJuPketdNkfgz7hBxAdQgHg	Cognition #199. Bang, artwork
+QmUR58kjh5ars4D2ay16uuWheKeGmVxt8U2phSSaM1uM5q	Cognition #200. Win For Life, artwork
+QmPnUXy9bii47XcnYrVUZcpNtYyNawtvAC5wVnbY4hYCt7	Cognition #201. Make Our Past, artwork
+QmS9EyaRQg9p4PVBjcvVDmz9QLFGauGa6aFpZKtQboUwgq	Cognition #202. Ill Make You a Master, artwork
+QmWP1tvqXML5pkijU2HVorx4W3Cg6L6PR2zKSkb5GMCRvu	Cognition #203. Sometimes, artwork
+Qmb3J68VDfEa6yzCnAv3g2wqHvwhYEvMYWy7N5K41LuDVk	Cognition #204. Buckaroo Who?, artwork
+QmVficardbPxLmC7FmgPY8AyUFV6hhCQc4AwzMyQ3uKgmr	Cognition #205. Glacial Bay, artwork
+QmP98Lr3h3gk1acBRqXnYcYLMiuMCjk2xMxxrVi8XZxb28	Cognition #206. Driven By Desire, artwork
+QmTGu6BE8GshSPiQ9VMBcBYRpqJLpcBiyQ1gsDGMh2n3x7	Cognition #207. Im On Another Planet!, artwork
+QmTi32K6Wcf4n44i6FPhtBcMWToL9j6KKdiPc7r6XRLwaY	Cognition #208. Free? No!, artwork
+QmPH3EAxT4FmugZBgnJYEYdYJ1ebL1P15HNxFPBuu624hT	Cognition #209. 1992, artwork
+QmXLo2hLBJmBNWMkvVJs9iaSwm2zmrWKfQ6ahsBQnARdxQ	Cognition #210. RGB, artwork
+QmT4qnpYYDZJYRUMGcPZXgcrdxRg2SZAzq8GWhyCgCisDF	Cognition #211. Focus More Of What You Want, artwork
+QmYxdLBdooZwsy2xHVLQmeYhZoMtYHSNJ8zsEvB2o1rmVX	Cognition #212. Let No One Forget: Beans!, artwork
+QmVkPjHCtu62uaoSWv2VKRp5ZiCHByjXRFJPj4sQC1dyVT	Cognition #213. Do You See The Butterflies?, artwork
+QmdbBSqXMiXaXVR5u8PWH1xz93hb8X8Xm6d7WH4ABQvFh4	Cognition #214. Focused Luck., artwork
+QmQTnAfaabRDtfddoFxmtUmch3qXKJiy2XdCYpxwz2x3us	Cognition #215. Magical Mystery, artwork
+QmbqcTxZnVRtggy9jToXiz8Q4qyK4GGB777bDEEmwsiDyv	Cognition #216. Breathe, artwork
+QmQfuLBNmYqhsYpNze7tVqBp8BSqPYyptH3tMbQcMq1Cy2	Cognition #217. Take Out The Garbage, artwork
+QmSscrQr5xdh1ge9zofNrRfPZT9Yh6eHC3p1gX53VtZgGA	Cognition #218. Hero, artwork
+Qmdhrf9HkgJ2hevXjbbQKF7wtP8W1t9aoo21bukaNhs3Ui	Cognition #219. Millennium, artwork
+QmSvVWAini2r8kRyseQqXZcuQPr46yrKanEuwpmf4aqLXX	Cognition #220. No Game, artwork
+QmZnqYFRMBNqJt9FQMNvzUpec15p2gKH3n4W73Y5H5m3Mh	Cognition #221. Spread Love, artwork
+QmcArzsupSqT7J69qZsCn6iw4sLAJ8AwdL2eCKApi54fcp	Cognition #222. Human Culture, artwork
+QmSY1LVJU1W59JBi4BGQL6eyo5JSZ2c9LYhWGkbQmztkSw	Cognition #223. Give An Inspiring Gift Paradise, artwork
+QmYEruRVT22aHxS8LuNMZEuiHvLTX75o5HW7toHRA7XFPQ	Cognition #224. Assassins.. And Millions, artwork
+QmYu1J7PsVshtHPkgCPb7GH2UeStvdDW4JWNNuE9aL7Gga	Cognition #225. Everybody Who Read it, artwork
+QmXBbs6mRiMxV2RJwKMhnyvC8Ycz8cLirHh1rzo2ABk6n6	Cognition #226. It's Not Exactly The Tunnel Of Love., artwork
+Qmd6TFTJobc7nCKkFAfrwUx1iMX7K59ne8PihQCB9JXHZL	Cognition #227. United., artwork
+QmVogMtPZxxaU1USQWo2knSWwy7rjBhCpyBVDTSRQsk6iU	Cognition #228. Eventually, artwork
+QmNidnUJTefwJQ51a5XPph4YTHrBukvRDZjNothBbAn76E	Cognition #229. French Toast Forever, artwork
+QmP1xrd9H6LmzreEBW5LXSnaNr4QywyKzKwWCAyJqqGLEQ	Cognition #230. Talking Taffy, artwork
+QmQUhSnC5a1A3UaDxdJLXzmkiF5pSJmKSRTmDZZ4cXDrTV	Cognition #231. Play At Your Own Risk, artwork
+QmRK3rm4NCFjETko993AaP2Vj9p1b2wCSGKMRfAxESuyM6	Cognition #232. Out There, artwork
+Qmb6ohxUJFp9GTxLrf8nE9DdUzhZTk9BL7rnYmDroKnjdk	Cognition #233. Enjoy YesTRday, artwork
+QmfKDC9kF7oYqi1JDLnSyPyWj4qqkSm8hA2eP6Q8A7KSUb	Cognition #234. Goodbye, artwork
+QmWGHpHiZiJGvME2SfuEia1Rw8VVDNcWy15KEmbDm4cbnz	Cognition #235. Save The Farm, artwork
+QmV7G1D3w8SMKE7KFCqU81f2n1gtDs9Gzsb8UKYEsNdots	Cognition #236. Tia, artwork
+Qmd9wsjKonmTVAhb73eGjN2AtWtLyiT6BySQRNxAbEVAAt	Cognition #237. Real Heroes Don't Tweet, artwork
+QmXte1uuJyKaQpf6txh4RheNuQHxYswxF5s8Pj5G3Vxvb2	Cognition #238. Post The Medium The Message, artwork
+QmSCyg1ZiekBKSnpEwtd1D5Trf5ywEK73pNtkzfryXyq4s	Cognition #239. A Second Chance, artwork
+QmWwVv3fkTDoh31RRc6Cm6DMXqTMMfQt7XcJMnmBWkJtWa	Cognition #240. Little By Little I Was Out A Niche For Myself, artwork
+QmW7xh98ewhDAm5jGM75GioEwPrii11TCM86x2mQEtoqzR	Cognition #241. Who Gives A, artwork
+QmddXSRNJw7tR9e5ieKqvcEKpjR24SSy2nNtcyYpwUYE5Y	Cognition #242. To Come From A Place That Doesn't Exist., artwork
+QmRdgbFG6KzuRsEnnoFLLSinXTAhDrJTtrvjD1Ews8S3VJ	Cognition #243. Maria, artwork
+QmSbCG16k7m8PiuZrUrWHfZi4KFXanSWtXosqk9GV9bmxh	Cognition #244. All Our Focus Goes Into Finding, artwork
+QmdbbjcsZcAu3ksL8a1iZqpnhw1m1UuEBUuzQ6eYqJ5kTq	Cognition #245. Connect With Us Anytime, artwork
+QmcHJ8ye7rJDgdZKXWhCRmLxMQ7BJB2mjnC4VPPeUfqq2u	Cognition #246. Be Kind, artwork
+QmZQnNu6ZWFPnL2wamtD9Vwz3HUYPezy3HDS8v8ZSPjgta	Cognition #247. The Work Continues, artwork
+QmPP7SHXtVVLqemb5tbUxeF4fzDqY2sbDtkLgEVfB9Yonh	Cognition #248. Here's Like Home., artwork
+QmS812iUxhUu5zjaPXfqkkEMZKNDkxyZJBQsS9mETf1vju	Cognition #249. Eh?, artwork
+QmXgDoZaQJab8s91zJZiTdW39MbfZBqqmEKofo7FHX17Ly	Cognition #250. A Hidden Face. A Hidden Past. Both Will Be Revealed., artwork
+QmaxQnsrQHwLEeLn4Cd3uDH8F5MzAdwGyHXnFff4TtAs5u	Cognition #251. He Cheated The Artist Out Of His Fee-- And The Paintings Have Come To Collect!, artwork
+QmaoF7qfNCTHWHDgKQDmGwMM9LbRpUjckuEWJJLggVyNrC	Cognition #252. Provide THe Love., artwork
+QmeJ9zpREkJfQ4R9HsC8bo5KH8dpuU4kk7UjVyfFnGiiBE	Cognition #253. Quality., artwork
+QmcY9otBA6C2jQgBLbGm8g1VkoFgcDGMJH738zPZJ36jTU	Cognition #254. Good-Bye To The Stone Age, artwork
+QmSDi1fg1cKPKMBsEkqST83nkGMQ54QcacpkiLdspR2WxC	Cognition #255. Lost In Thought, artwork
+QmSq1GzjZcRRasayJLj6v9eDB82CgZDN1KTpS9GZmLyrCE	Cognition #256. Begin Again, artwork
+QmPGzCzB5kxdndWW5rz4MWp63gkE4bpPD9HjggEoZiPqyc	Cognition #257. Watch It, artwork
+QmdthP4DuA3GVUEnviYiwWJ1D7j4xqra24zTog7LJ2zBPD	Cognition #258. Artist Dying For The Art, artwork
+QmXJfq3B8vtqSBA4wosGVhfTQS2LpLcxWECsnQQeuwEpC2	Cognition #259. Cursin, artwork
+QmUSstkXujFT2bxn9CsKEZYpKRVGvuZGgAGK69BGeFX7GT	Cognition #260. End Of The Earth, artwork
+QmeNd2VSpToH7SggG6VAVyRSgVfLKkpAs8HNWUCekycQPe	Cognition #261. Soul Never Dies, artwork
+QmSpytirFQn4XxgehaJYanDEaCmdx7pJbn9uUCJU9hYv4f	Cognition #262. Gas Wars, artwork
+QmXACK51mAAegXYKmyHRj1NjnKFYfgJtH87CM3VB2QQEwP	Cognition #263. Inside. Cool, artwork
+QmZ8YbaVyfmgtDYGZ4VFz5fK8EGqffwVg9bA4nrJAM1TVQ	Cognition #264. Don't Go, artwork
+QmV3RLTRNTvA2d8pbuZBJKaCDFTApghb1Fg5y5AKRtkBz2	Cognition #265. Poems Of My Soul And Immortality., artwork
+QmSUiJkBx5SQidiNSco3yYEkRE1MDHoPy1eykxTnyEH9pJ	Cognition #266. The 1960s Or Peace., artwork
+QmP8XT2F4Yhu4Wo5mL7HpBhA1ZxewV7FXkAu3puVMDEiD3	Cognition #267. Artful With A Single Word, artwork
+QmcyaxrYs5hf9NwwC4vrnHVgd7bbv3VrL558qYPComm9YW	Cognition #268. Enigma In The Sky, artwork
+QmYDgCwhugfNKZvZGSiMCbaq2cJzpjb7EFCw9LNzCZ8c1Z	Cognition #269. Art For The People, artwork
+QmdZeFAg3xMLe2uHLyKgSjnwYyEkk6AMqu1hJaQBGh9aAn	Cognition #270. I Am Unlimited., artwork
+QmYjacpNjZtBHk8ZHrpnbwotdSTQyUGU9EmPA6nyhZ7UoU	Cognition #271. Art Is What You Can Get Away With. Now What?, artwork
+QmT4L2XUgpHJ1HWpGgxJvrZK1GCzCz5fRTxpi17FhMFkny	Cognition #272. Sink, artwork
+QmcALwQVnwd2Y1GtzhoffsVStRCwo2Kr7NdKbWbSJwxHbE	Cognition #273. Drawing A Crowd On The Phone, artwork
+QmSR9fNaX3Vw9x82DTfjTnvbaYBvGjxn97RJdhKPi6QBvu	Cognition #274. Plague Of Fire, artwork
+QmdS1Kps8CssGKuQxDsUBJjGkzMcAsdZuUGWFRxZwSd7dY	Cognition #275. I Am Stronger, artwork
+QmTNDh9fnm12T78bn6vHx9NGFfswi8E1NBWL7YpygxeTkt	Cognition #276. Travel To Destinations Out Of This World, artwork
+QmWvhQLkHHECkuKodY155oreHD4UPh6ze8WAvHLssMRzY3	Cognition #277. Thank You, artwork
+QmfZmpGK7cEvzZRVTGFQtSRJP9F18sGMQRvit1f43STW7d	Cognition #278. Build The Perfect Sandwhich, artwork
+QmNh95xbXvdij1AhSnP13WXuzuxgfByqTpoYJtvtVqmNSo	Cognition #279. The Search For Cosmic Dawn, artwork
+Qmbx8njJuW5rXU7fU2hgTZAnkGJzyLgFNLXZNuFyHaP4nc	Cognition #280. Lost For Words, artwork
+QmPWV8XSWSkpXPBEfwfG4C78UJQ5m69oFSmC4EsLR9ZJPt	Cognition #281. It's Finished!, artwork
+Qmb8irHeersFQi8NXwaQG24crVrqbrJyQ11rYDimmjs3aV	Cognition #282. Ventolin, artwork
+QmYcfrcqcp2dpua8M4miHztromPH7sDAy3J4hZAEkBquUy	Cognition #283. Contents, artwork
+QmNQLw9YY7Mpk3p9qi1XwYwwa4dLaGSQKADBGiQoJvNhQg	Cognition #284. Mine?, artwork
+QmUXj7GYDxrzYDrGFRSKpsdi1bMaf5TAxxGdBdfF4SVLQS	Cognition #285. The Call, artwork
+QmVD1HSsDB7gCo5DqiesM4FG8vn4epdhTZ6L97tucyR4uc	Cognition #286. The, artwork
+QmdWbn3wDsUUvSPBTabrncQXNHtfVawd2ouoZK1UT2HwGp	Cognition #287. Now You See IT..., artwork
+QmdbZkRiQLfsZ6BNZMNZwjQNn29zzYHCpEC3zcQX6kYN7e	Cognition #288. Photographs Paintings Drawings Sculptures, artwork
+QmWRDTfWXi2KBoK5nP64MiNHV9ty7Yr49KjmD1JbJj8mGo	Cognition #289. Flashback, artwork
+QmdVaakU59BMapdeKovkwsY9orXfUoZdPUjfj4RoK9fdfw	Cognition #290. Some Trips Are Just More Magical, artwork
+QmRT3n21Kyi6oQ3spdVs9799bebheQBQ6amHPwHuGomEM9	Cognition #291. Hardware Wants. Software, artwork
+QmUp9tFtPJSfAnYdiYqQoQraenQWx1xnWRkqxNckhSppTK	Cognition #292. Free Me!!, artwork
+QmdJ14TNUQzwaLAofxdxn6Pq9urAp6vu4LC1jMPG7UJLNx	Cognition #293. Science, artwork
+QmfA3PztgSE3G31Z3ChYLmdGvAWUwjgqe9oxa7QDN1c81s	Cognition #294. What Do You Want To Come Back As?, artwork
+QmVBSy5WW46Q4L7SDPb3YHtmot95a48K8TjWZde3sxUiMa	Cognition #295. Smart. Neandertals, artwork
+QmZgJF41qWjJskKyLEcbn2DRNvwCY43bCcGtdsyNDGJAja	Cognition #296. The Camera Doesn't Lie Wow!, artwork
+QmbkFq6vSkEJ5pBxa9cN7UKKNhvB1BLLcLqDvwZgSegv55	Cognition #297. A Game Of Hopscotch Some Things Never Change., artwork
+QmQoW69AVSSHQAGwn87d53BG6xmnNU1LJZpnfHmiDmybAJ	Cognition #298. His Students Have Already Written Their Acceptance Speeches For The Biggest Prize In Science., artwork
+QmbiuH1nRu77wsnSYgjR3VdikvpkkBtJzno2f6aaCU9fDU	Cognition #299. I Pray That We Can Find And Build The Government That We Deserve., artwork
+Qmen8WrU12pwrNkXJ5hcWcJFQiNEhEfgGdCSEEPpTioeTy	Cognition #300. Let's Coogether, artwork
+QmZRRFb3SoN473V2a1QnQQkocLVAtK1zDqm6bkQzHhnBeD	Cognition #301. Cosmic Chef, artwork
+Qmdon4h9qwv6Xg3Jr5atoHyNtJQjBfyAgMpLEFo5nyehhY	Cognition #302. Identity It Wants To Get Down, artwork
+QmeCJJekTPkF7pyi4Ng6K8MbX9KBF4L5JpHdYMbtaMsHo4	Cognition #303. Painting In The 70's, artwork
+QmSsSJXQ5MPtp3ARN6CEq2RcevYFXZzFSj68Roe3z8URog	Cognition #304. Plague!, artwork
+QmXHTReWCxac6h3TrpjsnQSz16NqwVUjvhdjVcUMLnHWqb	Cognition #305. Are You Ready?, artwork
+QmdQp9DGmKJq4YrE5PDpNyCoC424nEu6Ws23CGuwnrhRmW	Cognition #306. Welcome, artwork
+QmaaJnPuUw7iZM736S66BsnjCnymrPQ9ESoGnssAhAVNr3	Cognition #307. Original Stolen - Who Knew?, artwork
+QmQgkppJq9fN5Jvk9RqtPAXwBzfdvz1fVaN6johvuZts93	Cognition #308. Why., artwork
+QmfZFWrqWWXDUhjZBJgNDU9LfCkxa8zqG5kMsVuVY9AwEE	Cognition #309. No Painting!, artwork
+QmWcCgNkBRBxm2jCh67borHkB22GGCCqKpAhCKeBi3mQUJ	Cognition #310. But, artwork
+QmZtf5g6kqDJTmaQXwyA23FfDLKpvUzj7CSr4tTdYx3Xej	Cognition #311. Unexpected Experiences, artwork
+QmZxJfj2eXmPcefv3WsikB5YcvENniCvQ87bZH6vZvnfe2	Cognition #312. The Earth Lay In Ashes, artwork
+QmbexsGdVsptwao4biYhh1tAaX4EBQ7b5iVNWPW72EfxPj	Cognition #313. Do It Yourself, artwork
+QmUDvWpZePcMviqQmFyWdzBSukzrjiTSaa4V4yzzGvscwu	Cognition #314. Claim A New Look, artwork
+QmaNVTN6m5mSxQHirNy32dEgeZZzvyGXZV8aXgZbWjZJPG	Cognition #315. Bye Bye Art World, artwork
+QmRgEtdDbnbv4kitzQsFsKcUeD4tuAnnXMBNJawSyWVM75	Cognition #316. Out-Of-This-World, artwork
+QmcFjcCrxzk198WaSFaKTSQBR8GFghuxzj1QEUkagYXBkb	Cognition #317. Boogie-oogie-oogie-oogie, artwork
+QmQPtx2LEz2ZRZGejVxGYb2ZXraZj2aYbXmuio4h4NTC9a	Cognition #318. Simply How Life Feels As It Goes On At Area 51, artwork
+QmetCfYB4th2yiYtmdwZx64mmsvTH8dvr76naexDwsgaVa	Cognition #319. Instaglam, artwork
+QmRSnxZpUaqBpLBWVAZ9Hsfq4TNqJ8wwAin1CKJAXBThyL	Cognition #320. How Did Mack Work?, artwork
+Qme8yqYK7VPyvUv7NsoQiFjAS1cvgsHrk8HsiCMBXv6em6	Cognition #321. Above And Beyond, artwork
+QmNdUHUr2rHA1negQtQRdmmLPKeggaoVbQgwj8qRRhW36r	Cognition #322. Silent Bomb, artwork
+QmcN4PKWqF8fm9Mj6RdEVVvJisLnqaJjrGoVhDayk1pc2c	Cognition #323. Far-Out Visions, artwork
+QmTaRGLgmQ4EsEUDHRw1Bh8XcLnSMcAyj12kaaMHjtr6DC	Cognition #324. Rag & Bone, artwork
+QmcMnNGTKZVSppKQb9gVDKfyF5yBSCSKbL48DatVeGQp8Q	Cognition #325. Start Inspiring Family, artwork
+QmXGToe6EbX3dsn4xSxJqE8HkWsdXqLLjWJR8J8EQyF5yz	Cognition #326. Undercover Where Jesus Walked, artwork
+QmUYfP8TFTYQmNqbrqA32HnC9s95wTce43nYJfUS8Y41eo	Cognition #327. No Pills! No Powder! No Crystal Man! I Need A Drink, artwork
+QmQs2M9tzsUGDNMnE7vemc4psd6Yjxw75KQLh47wYzUmx3	Cognition #328. Emotional Incest, artwork
+QmQXcokbZsPrHrmUmn7N3CBBY218jhhA2VJxvcVvajPRDo	Cognition #329. We Laughed At How Pathetic We Were - And Became Inseparable, artwork
+QmRLsfPXV9BaghBDndQk4nqwp6HapbNXzM5Y4pGZysXX6N	Cognition #330. To Explore The Holy Land, artwork
+QmcFjcKFaURHJGdZVd5oUTUKR7JVCsXaD2e6RadEx8qbG1	Cognition #331. Pecy Laughs, artwork
+QmVvecCiMiSfLU3CjZ3e3KLFS3e7v2yS2ybD8wk6LQaHVd	Cognition #332. The Issue Is Whether Ancient Cultures Will Be Free To Change On Their Own Terms., artwork
+QmdSXQnpxsHoagLJXjtzZZHexreb3XLe6xBRhXPgeFqu93	Cognition #333. Life Is Too Short, artwork
+QmNR9qdEUUXxQie938f9sAik7Z4X7nf7JsRX5UPMcL5V3k	Cognition #334. Root Moon, artwork
+QmdVmGwC5NNU18fGFsWd9JkqFYmgyWNC3y7reiVANB3A1f	Cognition #335. Real People Real Fun Real Desire...., artwork
+QmcwA1wb1LidL5A6xHLCm6gpLMrTi18amXnqNbmmVMkFed	Cognition #336. Our Right To The City, artwork
+QmaZy5KCYa9tr8DXmqVaMqhbi6dHcS92F3T4zqE5mQa8p5	Cognition #337. See Monkeys, artwork
+QmTv954ppN3nZs8ZLNigq5jJ8v2eCQoREuFrYoXMncCju2	Cognition #338. Eternal, artwork
+QmXej5hVAgZsy2FkupdstfdTKvbRxsmUbcfmfoJ8fZ7PcM	Cognition #339. River Of Faith, artwork
+QmUBA5dCzG7Ad71dGDdsEEoNmeBv5Z41ooKSFuxNYUh5Qc	Cognition #340. Yaddew, artwork
+QmXDgFU2SV7ojU8tqwE3RTs6g5GoUgT7UmCa7PVCAssrij	Cognition #341. All Aboard For Revolution Day, artwork
+QmRGfA3m2d3BprnxJQ2ysCTSCgD3iNxY4heXwY5KKk6X3k	Cognition #342. Good Friend, artwork
+QmejekjeopV9e7c2Vu9LFvxriWYSA45BpC6WqHW3ESjfBP	Cognition #343. Spiritual Resurgency, artwork
+QmTsCnW4hkZQF1cYP5SHa75nPd8raLzuPGB2pUgKQQ1ckp	Cognition #344. Vanishing, artwork
+QmTY9VCZ2e87aPFz4JBsEudqYni8sN7dThXtyaAVHxknkh	Cognition #345. Be Selfie, artwork
+QmW1Y4ffTqnJq9wJqpQMZNvuKHBwRgEvjpLxYfiLJnteok	Cognition #346. Eat, artwork
+QmetS8jj8rCraLgrexG3bpxTmYNkJHi7v6cmwx5kJfeQif	Cognition #347. Life Insurance?, artwork
+QmeBs4QXDSJfpgDUM12Jzx5YC2F86zr7vSsdmuthLVc9gi	Cognition #348.  The Future Has Arrived!, artwork
+QmXiAHCDwbC8FmCSGsYEYaGisHpwvxyGHLSeS6nYhUeSfw	Cognition #349. I Want! Progress Of A Dynasty, artwork
+QmZCeTQHsV6WZtbqTT3fcD2hG2HPXZc28cMAwUPvKqWpS1	Cognition #350. Dancing On A Road To Sin, artwork
+QmTa9e3hQXEaVGF5vgv5xdZaVXEHr4byZDv7efcE41GND5	Cognition #351. Aboard The Atomic Ship, artwork
+QmQnFzedJSCScwo1hbxnChsH1FgRojYFkVaZH5S3ufhZnM	Cognition #352. One Person Reinforces The Other... It's A Kind Of Nuclear Energy, artwork
+QmXAo8vYrjvGJPpKM4X6cvDCc4Yip6fcwscnHBGFyMAW9E	Cognition #353. Sculptor On Safari, artwork
+QmXS5NTrhCgZiZt9fVRbp4c93NJfXtQr2LMpc4CcQhnrKX	Cognition #354. 101101FBKD1100Q011, artwork
+QmahK49qLvzSmZTUmNoY8coyfHQa4DEQYvSP6soLhBLNHd	Cognition #355. The Face Changed You Yourself, artwork
+QmdFD74hrsccC4NRQyv8kNsdytjRgT2ijh91PnZNnwERo1	Cognition #356. In Search Of Home, artwork
+QmUXyT3mGWjSPqBrsTj9vG5eC48JoU4LaCLifdw2fkoTMT	Cognition #357. Radiant Mode., artwork
+QmeQx1rMusb1yQoR87GU5mKkGL4gQ8eNmmDK1jVPR7vC7c	Cognition #358. Could You Picture What The World Would Look Like Without Film?, artwork
+QmYtvU38bKWkBLysE57pkWhcAr541EZogUXcqykLad26kw	Cognition #359. Tomorrow, artwork
+QmVgoi73u4s5rPMnkQH7h6jBy5eJvwXjTXWrTxRwGAj6g2	Cognition #360. Its Most Inspiring Behind The Hype, artwork
+QmaWuDCFfWSZNo6uhSqhCSDQHqDVLSR4v2wtnGjYf5btw7	Cognition #361. Colorscape From New York, artwork
+Qmd6ms3FWGff22U18J6tVD1M9dj7oHaB5N41GomXJcA56B	Cognition #362. The Afterlife, artwork
+QmTQd8AV6wbd2fTc978TVsNp1d8nTnHUXxnTKFyqPf1zto	Cognition #363. In A Manure Of Speaking, artwork
+Qmf1DfhUTuJduUtEa8eqXD3jf6G4eruRA2HpVfh1Kwwp9U	Cognition #364. The Making Of A Modernist, artwork
