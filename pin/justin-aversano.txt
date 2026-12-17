@@ -1,7 +1,7 @@
 # Justin Aversano: every IPFS address for my collections. Address, then what it is.
 # Keep a copy and you keep the art online. To pin them all with IPFS on the command line:
 #   curl -s https://images.justinaversano.com/pin/justin-aversano.txt | grep -v '^#' | cut -f1 | xargs -n 20 ipfs pin add
-# 2821 addresses. Updated 17 December 2026.
+# 2822 addresses. Updated 17 December 2026.
 # Not listed: Twin Flames and other pieces hosted by OpenSea, and works stored on Arweave, which keeps files permanently.
 bafybeih6zlqlqkstttzsirklqguy3ak4pohukwspla2igq67awhygldumy	Moments of the Unknown: Paintings #1, token file
 bafybeif3qc6fkuotflwicfo7gx6juz6q3ivsysytuca7p2un4h2a5jkxm4	Moments of the Unknown: Paintings #2, token file
@@ -2455,6 +2455,7 @@ QmQuwxk9pVsB118qTvjnPEo1SUaPs5ZqANBpg2sKmGVUZ4	The Cactus Diaries: Quantum Gems,
 QmfD3xJG7LNGGbLKb8acNndH9pEwxoyp1akpuLjUnChZrQ	Doppelgänger, token files
 QmaYZdNv7WbxmGdkYE1Pdr4cM9mKBbYJoiNCDQXpzcH7ya	Doppelgänger, artwork
 QmXy3voLTFMr59T1r2ehLeUv6kadLpPokreA4dZo6Hfnjf	Every Day is a Gift, artwork
+bafybeiatbllwji67zhc5l4wwoj5smoqxenjcjkq4g5fsn745vh2drxtm6e	Cognition #1–#364, token files
 QmPefbEZvGuoDoK1VtEXkP3C7XRUD8wg2WtbmxK2M449KW	Cognition, image folder
 Qmc9ZLSE4aapNC9VNTt1o3HHgWbXYtHaL8qkn6eu6MQDCr	Cognition #8. Introduction, image
 QmeLrejrpi59JDBhLS239817iCaECqju3ZhnepSmLAe3bU	Cognition #205. Glacial Bay, image
