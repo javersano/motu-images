@@ -30,7 +30,7 @@
     QmUegWjLDQPDfhYZ8NTGJR1XSW8S4s5SjYUW51mJJML8Up: 'Light Beings – Divine Feminine',
   }
   const asked = new URLSearchParams(location.search).get('cid')
-  const CID = WORKS[asked] ? asked : Object.keys(WORKS)[0]
+  const CID = Object.prototype.hasOwnProperty.call(WORKS, asked) ? asked : Object.keys(WORKS)[0]
   document.title = `${WORKS[CID]} by Justin Aversano`
   const GATEWAYS = ['https://ipfs.justinaversano.com', 'https://quantum.mypinata.cloud']
   const art = document.getElementById('art')
