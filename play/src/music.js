@@ -40,7 +40,7 @@ const CSS = `
 .btn[aria-pressed="true"] .ring { background: rgba(255, 255, 255, .7); }
 .btn.waiting .ring { box-shadow: none; outline: 2px dashed var(--ring, #111); outline-offset: -2px; }
 .btn:focus-visible { outline: 2px solid #2b3133; outline-offset: 4px; }
-.name { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(calc(-50% + var(--shift, 0px)));
+.name { position: fixed; left: 0; top: 0; transform: translateX(-50%); z-index: 2;
   font-family: var(--nav-font, inherit); font-size: var(--nav-size, 15px); line-height: 1; color: var(--nav-color, #111);
   white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .btn:hover .name, .btn:focus-visible .name { opacity: 1; }
@@ -70,7 +70,7 @@ function followRing(host, onChange) {
     if (navStyle) {
       host.style.setProperty('--nav-color', navStyle.color)
       host.style.setProperty('--nav-font', navStyle.fontFamily)
-      host.style.setProperty('--nav-size', Math.round(parseFloat(navStyle.fontSize) * 0.85) + 'px')
+      host.style.setProperty('--nav-size', Math.round(parseFloat(navStyle.fontSize) * 0.75) + 'px')
     }
     // label colour: white on the teal or a dark page, dark on a light one
     const bg = [document.body, document.documentElement].map((el) => getComputedStyle(el).backgroundColor)
@@ -101,9 +101,15 @@ function mountRow(host, first) {
   }
   if (first) side.prepend(host)
   else side.append(host)
+  // the hover word sits centred under the pair of icons, in the panel's bottom
+  // margin, clear of the menu; only if the window is too short does it go above
   const centre = () => {
-    const s = side.getBoundingClientRect(), h = host.getBoundingClientRect()
-    host.style.setProperty('--shift', Math.round(s.left + s.width / 2 - (h.left + h.width / 2)) + 'px')
+    const name = host.shadowRoot && host.shadowRoot.querySelector('.name')
+    if (!name) return
+    const s = side.getBoundingClientRect(), h = name.offsetHeight || 16
+    const below = s.bottom + 5
+    name.style.left = Math.round(s.left + s.width / 2) + 'px'
+    name.style.top = Math.round(below + h <= innerHeight - 2 ? below : s.top - 5 - h) + 'px'
   }
   host.addEventListener('pointerenter', centre)
   host.addEventListener('focusin', centre)
@@ -159,12 +165,19 @@ class Music {
 
     this.$('.btn').addEventListener('click', () => (this.on ? this.stop() : this.start()))
     this.$('.btn').addEventListener('mouseenter', () => this.on && this.showCard())
-    this.$('.btn').addEventListener('mouseleave', () => this.hideCardSoon(1500))
+    this.$('.btn').addEventListener('mouseleave', () => this.pinned || this.hideCardSoon(1500))
     this.$('.card').addEventListener('mouseenter', () => this.showCard())
-    this.$('.card').addEventListener('mouseleave', () => this.hideCardSoon(1500))
+    this.$('.card').addEventListener('mouseleave', () => this.pinned || this.hideCardSoon(1500))
+    // The song's card stays until the visitor clicks anywhere else; the music plays on.
+    document.addEventListener('pointerdown', (e) => {
+      if (!e.composedPath().includes(this.host)) { this.pinned = false; this.hideCardSoon(0) }
+    }, true)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { this.pinned = false; this.hideCardSoon(0) }
+    })
     root.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => this.setMode(b.dataset.mode)))
     this.$('.next').addEventListener('click', () => this.next())
-    this.audio.addEventListener('ended', () => this.next())
+    this.audio.addEventListener('ended', () => this.next(false))
     this.audio.addEventListener('timeupdate', () => this.fadeOutNearEnd())
     this.failures = 0
     this.audio.addEventListener('error', () => {
@@ -201,7 +214,7 @@ class Music {
     save({ on: this.on, mode: this.mode, index: this.index, time: this.audio.currentTime || 0 })
   }
 
-  async start(at = 0, resuming = false) {
+  async start(at = 0, resuming = false, announce = !resuming) {
     const t = this.track
     if (this.audio.src !== t.src) { this.audio.src = t.src; this.audio.load() }
     try {
@@ -221,11 +234,12 @@ class Music {
     this.fadeTo(VOLUME)
     this.describe()
     this.remember()
-    if (!resuming) { this.showCard(); this.hideCardSoon(6000) }
+    if (announce) { this.pinned = true; this.showCard() }
   }
 
   stop() {
     this.on = false
+    this.pinned = false
     this.$('.btn').setAttribute('aria-pressed', 'false')
     this.$('.name').textContent = 'Play Music'
     this.fadeTo(0, () => this.audio.pause())
@@ -233,12 +247,12 @@ class Music {
     this.remember()
   }
 
-  next() {
+  next(announce = true) {
     this.index = (this.index + 1) % SETS[this.mode].length
     this.audio.volume = 0
     this.describe()
     this.remember()
-    if (this.on) this.start()
+    if (this.on) this.start(0, false, announce)
   }
 
   setMode(mode) {

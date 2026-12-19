@@ -34,7 +34,7 @@ const CSS = () => `
   box-shadow: inset 0 0 0 2px var(--ring, #111); transition: background .2s; }
 .launch:hover .ring, .launch[aria-expanded="true"] .ring { background: rgba(255, 255, 255, .35); }
 .ring img { width: 20px; height: 20px; display: block; transform: scaleX(-1); }
-.name { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(calc(-50% + var(--shift, 0px)));
+.name { position: fixed; left: 0; top: 0; transform: translateX(-50%); z-index: 2;
   font-family: var(--nav-font, inherit); font-size: var(--nav-size, 15px); line-height: 1; color: var(--nav-color, #111);
   white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .launch:hover .name, .launch:focus-visible .name { opacity: 1; }
@@ -83,7 +83,7 @@ function followRing(host, onChange) {
     if (navStyle) {
       host.style.setProperty('--nav-color', navStyle.color)
       host.style.setProperty('--nav-font', navStyle.fontFamily)
-      host.style.setProperty('--nav-size', Math.round(parseFloat(navStyle.fontSize) * 0.85) + 'px')
+      host.style.setProperty('--nav-size', Math.round(parseFloat(navStyle.fontSize) * 0.75) + 'px')
     }
     // label colour: white on the teal or a dark page, dark on a light one
     const bg = [document.body, document.documentElement].map((el) => getComputedStyle(el).backgroundColor)
@@ -114,9 +114,15 @@ function mountRow(host, first) {
   }
   if (first) side.prepend(host)
   else side.append(host)
+  // the hover word sits centred under the pair of icons, in the panel's bottom
+  // margin, clear of the menu; only if the window is too short does it go above
   const centre = () => {
-    const s = side.getBoundingClientRect(), h = host.getBoundingClientRect()
-    host.style.setProperty('--shift', Math.round(s.left + s.width / 2 - (h.left + h.width / 2)) + 'px')
+    const name = host.shadowRoot && host.shadowRoot.querySelector('.name')
+    if (!name) return
+    const s = side.getBoundingClientRect(), h = name.offsetHeight || 16
+    const below = s.bottom + 5
+    name.style.left = Math.round(s.left + s.width / 2) + 'px'
+    name.style.top = Math.round(below + h <= innerHeight - 2 ? below : s.top - 5 - h) + 'px'
   }
   host.addEventListener('pointerenter', centre)
   host.addEventListener('focusin', centre)
