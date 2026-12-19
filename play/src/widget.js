@@ -16,9 +16,11 @@ const BOOK_PLIES = 20
 const GAMES = 761
 
 const ART = BASE + 'art/'
+// ?set=lens picks the sculptural set (iris king, lens-ring queen, film-canister rook)
+const SET = new URL(import.meta.url).searchParams.get('set') === 'lens' ? 'lens' : 'pieces'
 const ROLES = ['pawn', 'knight', 'bishop', 'rook', 'queen', 'king']
 const MARBLE_PIECES = ROLES.flatMap((r) => ['white', 'black'].map((c) =>
-  `.cg-wrap piece.${r}.${c} { background-image: url("${ART}pieces/${c[0]}${r}.webp"); }`)).join('\n')
+  `.cg-wrap piece.${r}.${c} { background-image: url("${ART}${SET}/${c[0]}${r}.webp"); }`)).join('\n')
 
 const CSS = () => `
 :host { all: initial; }
@@ -123,7 +125,7 @@ class PlayJustin {
     const root = this.host.attachShadow({ mode: 'open' })
     root.innerHTML = `<style>${cgBase}${cgPieces}${MARBLE_PIECES}${CSS()}</style>
       <button class="launch" aria-label="Play chess against Justin" aria-expanded="false">
-        <img alt="" src="${ART}pieces/bknight.webp"><span class="tip">Play Chess</span>
+        <img alt="" src="${ART}${SET}/bknight.webp"><span class="tip">Play Chess</span>
       </button>
       <section class="panel" role="dialog" aria-label="Play chess against Justin" hidden>
         <button class="close" aria-label="Close">×</button>
