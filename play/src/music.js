@@ -102,14 +102,15 @@ function mountRow(host, first) {
   if (first) side.prepend(host)
   else side.append(host)
   // the hover word sits centred under the pair of icons, in the panel's bottom
-  // margin, clear of the menu; only if the window is too short does it go above
+  // margin, clear of the menu; in a window too short for that, just to their right
   const centre = () => {
     const name = host.shadowRoot && host.shadowRoot.querySelector('.name')
     if (!name) return
     const s = side.getBoundingClientRect(), h = name.offsetHeight || 16
-    const below = s.bottom + 5
-    name.style.left = Math.round(s.left + s.width / 2) + 'px'
-    name.style.top = Math.round(below + h <= innerHeight - 2 ? below : s.top - 5 - h) + 'px'
+    const fits = s.bottom + 5 + h <= innerHeight - 2
+    name.style.transform = fits ? 'translateX(-50%)' : 'none'
+    name.style.left = Math.round(fits ? s.left + s.width / 2 : s.right + 8) + 'px'
+    name.style.top = Math.round(fits ? s.bottom + 5 : s.top + (s.height - h) / 2) + 'px'
   }
   host.addEventListener('pointerenter', centre)
   host.addEventListener('focusin', centre)
