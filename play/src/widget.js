@@ -16,9 +16,10 @@ const BOOK_PLIES = 20
 const GAMES = 761
 
 const ART = BASE + 'art/'
-// ?set= picks another set: 'future' (streamlined classic, teal light ring) or
-// 'lens' (iris king, lens-ring queen, film-canister rook). Default: classic marble.
-const SET = { future: 'future', lens: 'lens' }[new URL(import.meta.url).searchParams.get('set')] || 'pieces'
+// The live set is 'future': streamlined classic figures in polished marble with a
+// teal light ring. ?set=classic gives the plain marble set; ?set=lens the
+// sculptural one (iris king, lens-ring queen, film-canister rook).
+const SET = { classic: 'pieces', lens: 'lens', future: 'future' }[new URL(import.meta.url).searchParams.get('set')] || 'future'
 const ROLES = ['pawn', 'knight', 'bishop', 'rook', 'queen', 'king']
 const MARBLE_PIECES = ROLES.flatMap((r) => ['white', 'black'].map((c) =>
   `.cg-wrap piece.${r}.${c} { background-image: url("${ART}${SET}/${c[0]}${r}.webp"); }`)).join('\n')
