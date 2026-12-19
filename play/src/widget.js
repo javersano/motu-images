@@ -15,9 +15,12 @@ const MIN_PROB = 0.02 // moves Maia gives less than this are never played
 const BOOK_PLIES = 20
 const GAMES = 761
 
-const KNIGHT = (cgPieces.match(/piece\.knight\.black\s*\{[^}]*url\((['"]?)(.*?)\1\)/) || [])[2] || ''
+const ART = BASE + 'art/'
+const ROLES = ['pawn', 'knight', 'bishop', 'rook', 'queen', 'king']
+const MARBLE_PIECES = ROLES.flatMap((r) => ['white', 'black'].map((c) =>
+  `.cg-wrap piece.${r}.${c} { background-image: url("${ART}pieces/${c[0]}${r}.webp"); }`)).join('\n')
 
-const CSS = `
+const CSS = () => `
 :host { all: initial; }
 * { box-sizing: border-box; }
 .launch { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000;
@@ -43,9 +46,7 @@ h2 { font: 400 32px/1 "Aversano Hand", Caveat, cursive; margin: 0 28px 4px 0; }
   background: none; font-size: 24px; line-height: 1; color: #5b6466; cursor: pointer; }
 .board { width: 100%; aspect-ratio: 1 / 1; position: relative; border-radius: 6px; overflow: hidden; }
 .board .cg-wrap { width: 100%; height: 100%; }
-cg-board { background-color: #f4f9f9;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%2385ced1' d='M1 0h1v1H1zM3 0h1v1H3zM5 0h1v1H5zM7 0h1v1H7zM0 1h1v1H0zM2 1h1v1H2zM4 1h1v1H4zM6 1h1v1H6zM1 2h1v1H1zM3 2h1v1H3zM5 2h1v1H5zM7 2h1v1H7zM0 3h1v1H0zM2 3h1v1H2zM4 3h1v1H4zM6 3h1v1H6zM1 4h1v1H1zM3 4h1v1H3zM5 4h1v1H5zM7 4h1v1H7zM0 5h1v1H0zM2 5h1v1H2zM4 5h1v1H4zM6 5h1v1H6zM1 6h1v1H1zM3 6h1v1H3zM5 6h1v1H5zM7 6h1v1H7zM0 7h1v1H0zM2 7h1v1H2zM4 7h1v1H4zM6 7h1v1H6z'/%3E%3C/svg%3E");
-  background-size: 100% 100%; }
+cg-board { background: #f4f9f9 url("${ART}board.webp") 0 0 / 100% 100% no-repeat; }
 cg-board square.last-move { background-color: rgba(255, 205, 90, .42); }
 cg-board square.selected { background-color: rgba(43, 49, 51, .22); }
 cg-board square.move-dest { background: radial-gradient(rgba(43, 49, 51, .32) 20%, transparent 22%); }
@@ -120,13 +121,13 @@ class PlayJustin {
     this.host = document.createElement('div')
     this.host.setAttribute('data-play-justin', '')
     const root = this.host.attachShadow({ mode: 'open' })
-    root.innerHTML = `<style>${cgBase}${cgPieces}${CSS}</style>
+    root.innerHTML = `<style>${cgBase}${cgPieces}${MARBLE_PIECES}${CSS()}</style>
       <button class="launch" aria-label="Play chess against Justin" aria-expanded="false">
-        <img alt="" src="${KNIGHT}"><span class="tip">Play me</span>
+        <img alt="" src="${ART}pieces/bknight.webp"><span class="tip">Play Chess</span>
       </button>
       <section class="panel" role="dialog" aria-label="Play chess against Justin" hidden>
         <button class="close" aria-label="Close">×</button>
-        <h2>Play me</h2>
+        <h2>Play Chess</h2>
         <p class="sub">It opens the way I do, learned from my ${GAMES} games on chess.com, then plays like someone at my level.</p>
         <div class="board"></div>
         <p class="status" aria-live="polite"></p>
