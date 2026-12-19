@@ -58,8 +58,9 @@ const CSS = `
 // Same ring as the social circles at the foot of the page (see widget.js).
 function followRing(host) {
   const apply = () => {
-    const social = document.querySelector('a.sqs-svg-icon--wrapper')
-    const m = social && getComputedStyle(social).boxShadow.match(/rgba?\([^)]*\)/)
+    const ringed = [...document.querySelectorAll('a.sqs-svg-icon--wrapper')]
+      .map((a) => getComputedStyle(a).boxShadow).find((b) => b.includes('inset'))
+    const m = ringed && ringed.match(/rgba?\([^)]*\)/)
     host.style.setProperty('--ring', m ? m[0] : '#111')
   }
   apply()
