@@ -28,14 +28,16 @@ const MARBLE_PIECES = ROLES.flatMap((r) => ['white', 'black'].map((c) =>
 const CSS = () => `
 :host { all: initial; display: block; }
 * { box-sizing: border-box; }
-.launch { display: flex; flex-direction: row; align-items: center; gap: 6px; border: 0; padding: 0; margin: 0;
+.launch { position: relative; display: block; border: 0; padding: 0; margin: 0;
   background: none; cursor: pointer; font: inherit; }
-.ring { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center;
+.ring { width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center;
   box-shadow: inset 0 0 0 2px var(--ring, #111); transition: background .2s; }
 .launch:hover .ring, .launch[aria-expanded="true"] .ring { background: rgba(255, 255, 255, .35); }
-.ring img { width: 22px; height: 22px; display: block; transform: scaleX(-1); }   /* facing the words */
-.name { font: 15px/1 "Aversano Hand", Caveat, cursive; color: var(--tip, #fff); white-space: nowrap;
-  text-shadow: 0 0 6px var(--tip-shadow, rgba(0, 0, 0, .2)); }
+.ring img { width: 24px; height: 24px; display: block; transform: scaleX(-1); }
+.name { position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%);
+  font-family: var(--nav-font, inherit); font-size: var(--nav-size, 15px); line-height: 1; color: var(--nav-color, #111);
+  white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.launch:hover .name, .launch:focus-visible .name { opacity: 1; }
 .launch:focus-visible, button:focus-visible { outline: 2px solid #2b3133; outline-offset: 3px; }
 .panel { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2147483000;
   width: auto; max-height: calc(100vh - 24px); overflow: auto;
@@ -75,7 +77,14 @@ function followRing(host, onChange) {
   const apply = () => {
     // ring in the colour of the menu text: black on teal, light in Night mode
     const nav = document.querySelector('#headerWrapper nav a, #headerWrapper a')
-    host.style.setProperty('--ring', nav ? getComputedStyle(nav).color : '#111')
+    const navStyle = nav && getComputedStyle(nav)
+    host.style.setProperty('--ring', navStyle ? navStyle.color : '#111')
+    // the hover words wear the menu's own font, size and colour
+    if (navStyle) {
+      host.style.setProperty('--nav-color', navStyle.color)
+      host.style.setProperty('--nav-font', navStyle.fontFamily)
+      host.style.setProperty('--nav-size', Math.round(parseFloat(navStyle.fontSize) * 0.85) + 'px')
+    }
     // label colour: white on the teal or a dark page, dark on a light one
     const bg = [document.body, document.documentElement].map((el) => getComputedStyle(el).backgroundColor)
       .find((c) => c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) || 'rgb(133, 206, 209)'
@@ -98,7 +107,7 @@ function mountRow(host, first) {
   if (!side) {
     side = document.createElement('div')
     side.id = 'ja-side'
-    side.style.cssText = 'display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:100%;margin:4px auto 0;'
+    side.style.cssText = 'display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;width:max-content;max-width:100%;margin:10px auto 0;'
     const socials = document.querySelector('#headerWrapper .social-links, #header .social-links')
     if (socials) { socials.style.display = 'none'; socials.after(side) }
     else { side.style.cssText += 'position:fixed;left:20px;bottom:20px;z-index:2147483000;margin:0;'; document.body.appendChild(side) }
