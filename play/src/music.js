@@ -24,7 +24,7 @@ const SETS = {
   ],
 }
 
-const PIANO_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+const PIANO_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
   <rect x="3" y="5" width="18" height="14" rx="2" fill="#fff" stroke="#2b3133" stroke-width="1.6"/>
   <path d="M9 5v14M15 5v14" stroke="#2b3133" stroke-width="1.2"/>
   <rect x="7.2" y="5" width="3.4" height="8" fill="#2b3133"/><rect x="13.4" y="5" width="3.4" height="8" fill="#2b3133"/></svg>`
@@ -32,15 +32,15 @@ const PIANO_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden=
 const CSS = `
 :host { all: initial; display: block; }
 * { box-sizing: border-box; }
-.btn { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; padding: 0; margin: 0;
+.btn { display: flex; flex-direction: row; align-items: center; gap: 6px; border: 0; padding: 0; margin: 0;
   background: none; cursor: pointer; font: inherit; }
-.ring { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
+.ring { width: 34px; height: 34px; border-radius: 50%; flex: none; display: grid; place-items: center;
   box-shadow: inset 0 0 0 2px var(--ring, #111); transition: background .2s; }
 .btn:hover .ring { background: rgba(255, 255, 255, .35); }
 .btn[aria-pressed="true"] .ring { background: rgba(255, 255, 255, .7); }
 .btn.waiting .ring { box-shadow: none; outline: 2px dashed var(--ring, #111); outline-offset: -2px; }
 .btn:focus-visible { outline: 2px solid #2b3133; outline-offset: 4px; }
-.name { font: 16px/1 "Aversano Hand", Caveat, cursive; color: var(--tip, #fff); white-space: nowrap;
+.name { font: 15px/1 "Aversano Hand", Caveat, cursive; color: var(--tip, #fff); white-space: nowrap;
   text-shadow: 0 0 6px var(--tip-shadow, rgba(0, 0, 0, .2)); }
 .card { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2147483000; width: auto;
   background: #fff; color: #2b3133; border-radius: 12px; padding: 12px 14px;
@@ -85,7 +85,7 @@ function mountRow(host, first) {
   if (!side) {
     side = document.createElement('div')
     side.id = 'ja-side'
-    side.style.cssText = 'display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:22px;width:max-content;margin:6px auto 0;'
+    side.style.cssText = 'display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;width:max-content;max-width:100%;margin:4px auto 0;'
     const socials = document.querySelector('#headerWrapper .social-links, #header .social-links')
     if (socials) { socials.style.display = 'none'; socials.after(side) }
     else { side.style.cssText += 'position:fixed;left:20px;bottom:20px;z-index:2147483000;margin:0;'; document.body.appendChild(side) }
