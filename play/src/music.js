@@ -32,15 +32,14 @@ const PIANO_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden=
 const CSS = `
 :host { all: initial; }
 * { box-sizing: border-box; }
-.btn { position: fixed; right: 86px; bottom: 26px; z-index: 2147483000; width: 44px; height: 44px;
-  border-radius: 50%; border: 0; padding: 0; background: #fff; cursor: pointer;
-  display: grid; place-items: center; box-shadow: 0 6px 22px rgba(20, 40, 42, .22); }
-.btn::after { content: ""; position: absolute; inset: -3px; border-radius: 50%;
-  border: 2px solid #2b3133; opacity: 0; transition: opacity .3s; }
-.btn[aria-pressed="true"]::after { opacity: 1; }
-.btn.waiting::after { opacity: 1; border-style: dashed; }
+.btn { position: fixed; right: 80px; bottom: 20px; z-index: 2147483000; width: 48px; height: 48px;
+  border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer;
+  display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ring, #111); transition: background .2s; }
+.btn:hover { background: rgba(255, 255, 255, .35); }
+.btn[aria-pressed="true"] { background: rgba(255, 255, 255, .7); }
+.btn.waiting { box-shadow: none; outline: 2px dashed var(--ring, #111); outline-offset: -2px; }
 .btn:focus-visible { outline: 2px solid #2b3133; outline-offset: 4px; }
-.card { position: fixed; right: 86px; bottom: 80px; z-index: 2147483000; width: min(300px, calc(100vw - 24px));
+.card { position: fixed; right: 80px; bottom: 80px; z-index: 2147483000; width: min(300px, calc(100vw - 24px));
   background: #fff; color: #2b3133; border-radius: 12px; padding: 12px 14px;
   box-shadow: 0 12px 36px rgba(20, 40, 42, .24); font: 14px/1.4 proxima-nova, "Helvetica Neue", Arial, sans-serif;
   opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s, transform .25s; }
@@ -53,8 +52,20 @@ const CSS = `
   border: 1px solid #2b3133; border-radius: 999px; padding: 4px 11px; }
 .row button[aria-pressed="true"] { background: #2b3133; color: #fff; }
 .row .next { margin-left: auto; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 4px 2px; }
-@media (prefers-reduced-motion: reduce) { .card, .btn::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .btn { transition: none; } }
 `
+
+// Same ring as the social circles at the foot of the page (see widget.js).
+function followRing(host) {
+  const apply = () => {
+    const social = document.querySelector('a.sqs-svg-icon--wrapper')
+    const m = social && getComputedStyle(social).boxShadow.match(/rgba?\([^)]*\)/)
+    host.style.setProperty('--ring', m ? m[0] : '#111')
+  }
+  apply()
+  const watch = new MutationObserver(apply)
+  for (const el of [document.documentElement, document.body]) watch.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] })
+}
 
 function load() {
   try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} }
@@ -87,6 +98,7 @@ class Music {
       </div>`
     this.$ = (s) => root.querySelector(s)
     document.body.appendChild(this.host)
+    followRing(this.host)
 
     this.$('.btn').addEventListener('click', () => (this.on ? this.stop() : this.start()))
     this.$('.btn').addEventListener('mouseenter', () => this.on && this.showCard())

@@ -20,7 +20,7 @@ const ART = BASE + 'art/'
 // teal light ring. ?set=stone: iconic figures carved in limestone and basalt;
 // ?set=classic: plain marble; ?set=lens: the sculptural set (iris king, lens-ring
 // queen, film-canister rook).
-const SET = { classic: 'pieces', lens: 'lens', future: 'future', stone: 'stone' }[new URL(import.meta.url).searchParams.get('set')] || 'future'
+const SET = { classic: 'pieces', lens: 'lens', future: 'future', stone: 'stone', chic: 'chic' }[new URL(import.meta.url).searchParams.get('set')] || 'future'
 const ROLES = ['pawn', 'knight', 'bishop', 'rook', 'queen', 'king']
 const MARBLE_PIECES = ROLES.flatMap((r) => ['white', 'black'].map((c) =>
   `.cg-wrap piece.${r}.${c} { background-image: url("${ART}${SET}/${c[0]}${r}.webp"); }`)).join('\n')
@@ -29,22 +29,23 @@ const CSS = () => `
 :host { all: initial; }
 * { box-sizing: border-box; }
 .launch { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000;
-  width: 56px; height: 56px; border-radius: 50%; border: 0; padding: 0;
-  background: #fff; box-shadow: 0 6px 22px rgba(20, 40, 42, .22);
-  cursor: pointer; display: grid; place-items: center; }
-.launch img { width: 36px; height: 36px; display: block; }
+  width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0;
+  background: transparent; box-shadow: inset 0 0 0 2px var(--ring, #111);
+  cursor: pointer; display: grid; place-items: center; transition: background .2s; }
+.launch:hover { background: rgba(255, 255, 255, .35); }
+.launch img { width: 30px; height: 30px; display: block; }
 .launch:focus-visible, button:focus-visible { outline: 2px solid #2b3133; outline-offset: 3px; }
-.tip { position: absolute; right: 66px; top: 50%; transform: translateY(-50%);
+.tip { position: absolute; right: 58px; top: 50%; transform: translateY(-50%);
   font: 24px/1 "Aversano Hand", Caveat, cursive; color: #2b3133; white-space: nowrap;
   pointer-events: none; opacity: 0; transition: opacity .2s; }
 .launch:hover .tip, .launch:focus-visible .tip { opacity: 1; }
-.panel { position: fixed; right: 20px; bottom: 88px; z-index: 2147483000;
+.panel { position: fixed; right: 20px; bottom: 80px; z-index: 2147483000;
   width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 104px); overflow: auto;
   background: #fff; color: #2b3133; border-radius: 14px; padding: 16px 16px 14px;
   box-shadow: 0 18px 50px rgba(20, 40, 42, .28);
   font: 14px/1.45 proxima-nova, "Helvetica Neue", Arial, sans-serif; }
 .panel[hidden] { display: none; }
-@media (max-width: 520px) { .panel { left: 12px; right: 12px; width: auto; bottom: 84px; } }
+@media (max-width: 520px) { .panel { left: 12px; right: 12px; width: auto; bottom: 80px; } }
 h2 { font: 400 32px/1 "Aversano Hand", Caveat, cursive; margin: 0 28px 4px 0; }
 .sub { margin: 0 0 12px; color: #5b6466; font-size: 13px; }
 .close { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border: 0;
@@ -70,6 +71,19 @@ cg-board square.check { background: radial-gradient(ellipse at center, rgba(220,
 .btn.quiet:hover { background: none; color: #2b3133; }
 @media (prefers-reduced-motion: reduce) { .tip, .bar i { transition: none; } }
 `
+
+// The corner buttons wear the same ring as the social circles at the foot of
+// the page, in whatever colour the site's Day or Night mode gives them.
+function followRing(host) {
+  const apply = () => {
+    const social = document.querySelector('a.sqs-svg-icon--wrapper')
+    const m = social && getComputedStyle(social).boxShadow.match(/rgba?\([^)]*\)/)
+    host.style.setProperty('--ring', m ? m[0] : '#111')
+  }
+  apply()
+  const watch = new MutationObserver(apply)
+  for (const el of [document.documentElement, document.body]) watch.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] })
+}
 
 function pick(weighted) {
   const total = weighted.reduce((s, [, w]) => s + w, 0)
@@ -146,6 +160,7 @@ class PlayJustin {
       </section>`
     this.$ = (s) => root.querySelector(s)
     document.body.appendChild(this.host)
+    followRing(this.host)
 
     this.engine = new Engine((p) => this.progress(p))
     this.chess = new Chess()
