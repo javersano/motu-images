@@ -1,0 +1,210 @@
+// Piano music for justinaversano.com: off until a visitor taps the piano,
+// quiet, fades between pieces, picks up where it left off on the next page,
+// and steps aside whenever one of Justin's films or sound pieces plays.
+const BASE = new URL('./', import.meta.url).href
+const WM = 'https://upload.wikimedia.org/wikipedia/commons/'
+const VOLUME = 0.35
+const FADE = 2.5 // seconds
+const KEY = 'ja-music'
+
+const SETS = {
+  piano: [
+    { src: WM + '2/2a/Gymnopedie_No._1_%28ISRC_USUAN1100787%29.mp3', title: 'Gymnopédie No. 1', composer: 'Erik Satie', by: 'Kevin MacLeod', license: 'CC BY 3.0' },
+    { src: WM + 'transcoded/b/be/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg/Clair_de_lune_%28Claude_Debussy%29_Suite_bergamasque.ogg.mp3', title: 'Clair de lune', composer: 'Claude Debussy', by: 'Laurens Goedhart', license: 'public domain' },
+    { src: WM + 'transcoded/c/c2/Chopin_-_Nocturne_Op._posth._72_no._1.ogg/Chopin_-_Nocturne_Op._posth._72_no._1.ogg.mp3', title: 'Nocturne in E minor, Op. 72 No. 1', composer: 'Frédéric Chopin', by: 'Musopen', license: 'public domain' },
+    { src: WM + "transcoded/4/48/Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg/Ludwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg.mp3", title: 'Moonlight Sonata, I. Adagio sostenuto', composer: 'Ludwig van Beethoven', by: 'Paul Pitman for Musopen', license: 'public domain' },
+    { src: WM + 'transcoded/5/56/Chopin_-_Nocturne_Op._15_no._1_in_F_major.ogg/Chopin_-_Nocturne_Op._15_no._1_in_F_major.ogg.mp3', title: 'Nocturne in F major, Op. 15 No. 1', composer: 'Frédéric Chopin', by: 'Musopen', license: 'public domain' },
+    { src: WM + 'transcoded/3/31/Schubert%27s_Impromptu_no._3_in_G-flat_major%2C_D.899_-_Chiara_Bertoglio.ogg/Schubert%27s_Impromptu_no._3_in_G-flat_major%2C_D.899_-_Chiara_Bertoglio.ogg.mp3', title: 'Impromptu in G-flat major, D. 899 No. 3', composer: 'Franz Schubert', by: 'Chiara Bertoglio', license: 'CC BY 3.0' },
+    { src: WM + 'transcoded/1/1a/Frederic_Chopin_-_nocturne_no._1_in_b_major%2C_op._62.oga/Frederic_Chopin_-_nocturne_no._1_in_b_major%2C_op._62.oga.mp3', title: 'Nocturne in B major, Op. 62 No. 1', composer: 'Frédéric Chopin', by: 'Olga Gurevich for Musopen', license: 'public domain' },
+  ],
+  '8-bit': [
+    { src: BASE + 'art/music/bach-prelude-c-8bit.mp3', title: 'Prelude in C major, BWV 846', composer: 'Johann Sebastian Bach', by: '8-bit version made for this site' },
+    { src: BASE + 'art/music/chopin-mazurka-6-2-8bit.mp3', title: 'Mazurka in C-sharp minor, Op. 6 No. 2', composer: 'Frédéric Chopin', by: '8-bit version made for this site' },
+    { src: BASE + 'art/music/joplin-maple-leaf-8bit.mp3', title: 'Maple Leaf Rag', composer: 'Scott Joplin', by: '8-bit version made for this site' },
+  ],
+}
+
+const PIANO_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+  <rect x="3" y="5" width="18" height="14" rx="2" fill="#fff" stroke="#2b3133" stroke-width="1.6"/>
+  <path d="M9 5v14M15 5v14" stroke="#2b3133" stroke-width="1.2"/>
+  <rect x="7.2" y="5" width="3.4" height="8" fill="#2b3133"/><rect x="13.4" y="5" width="3.4" height="8" fill="#2b3133"/></svg>`
+
+const CSS = `
+:host { all: initial; }
+* { box-sizing: border-box; }
+.btn { position: fixed; right: 86px; bottom: 26px; z-index: 2147483000; width: 44px; height: 44px;
+  border-radius: 50%; border: 0; padding: 0; background: #fff; cursor: pointer;
+  display: grid; place-items: center; box-shadow: 0 6px 22px rgba(20, 40, 42, .22); }
+.btn::after { content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid #85ced1; opacity: 0; transition: opacity .3s; }
+.btn[aria-pressed="true"]::after { opacity: 1; }
+.btn.waiting::after { opacity: 1; border-style: dashed; }
+.btn:focus-visible { outline: 2px solid #2b3133; outline-offset: 4px; }
+.card { position: fixed; right: 86px; bottom: 80px; z-index: 2147483000; width: min(300px, calc(100vw - 24px));
+  background: #fff; color: #2b3133; border-radius: 12px; padding: 12px 14px;
+  box-shadow: 0 12px 36px rgba(20, 40, 42, .24); font: 14px/1.4 proxima-nova, "Helvetica Neue", Arial, sans-serif;
+  opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.card.show { opacity: 1; transform: none; pointer-events: auto; }
+@media (max-width: 520px) { .card { left: 12px; right: 12px; width: auto; } }
+.title { font: 400 20px/1.15 "Aversano Hand", Caveat, cursive; margin: 0 0 2px; }
+.credit { margin: 0 0 10px; color: #5b6466; font-size: 12.5px; }
+.row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.row button { font: inherit; font-size: 13px; color: #2b3133; background: #fff; cursor: pointer;
+  border: 1px solid #2b3133; border-radius: 999px; padding: 4px 11px; }
+.row button[aria-pressed="true"] { background: #2b3133; color: #fff; }
+.row .next { margin-left: auto; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 4px 2px; }
+@media (prefers-reduced-motion: reduce) { .card, .btn::after { transition: none; } }
+`
+
+function load() {
+  try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} }
+}
+function save(state) {
+  try { localStorage.setItem(KEY, JSON.stringify(state)) } catch {}
+}
+
+class Music {
+  constructor() {
+    const saved = load()
+    this.mode = SETS[saved.mode] ? saved.mode : 'piano'
+    this.index = Number.isInteger(saved.index) ? saved.index % SETS[this.mode].length : 0
+    this.on = false
+    this.audio = new Audio()
+    this.audio.preload = 'none'
+    this.audio.volume = 0
+
+    this.host = document.createElement('div')
+    this.host.setAttribute('data-ja-music', '')
+    const root = this.host.attachShadow({ mode: 'open' })
+    root.innerHTML = `<style>${CSS}</style>
+      <button class="btn" aria-label="Play piano music" aria-pressed="false">${PIANO_ICON}</button>
+      <div class="card" role="status">
+        <p class="title"></p><p class="credit"></p>
+        <div class="row">
+          <button data-mode="piano">Piano</button><button data-mode="8-bit">8-bit</button>
+          <button class="next">Next piece</button>
+        </div>
+      </div>`
+    this.$ = (s) => root.querySelector(s)
+    document.body.appendChild(this.host)
+
+    this.$('.btn').addEventListener('click', () => (this.on ? this.stop() : this.start()))
+    this.$('.btn').addEventListener('mouseenter', () => this.on && this.showCard())
+    this.$('.card').addEventListener('mouseleave', () => this.hideCardSoon(1500))
+    root.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => this.setMode(b.dataset.mode)))
+    this.$('.next').addEventListener('click', () => this.next())
+    this.audio.addEventListener('ended', () => this.next())
+    this.audio.addEventListener('timeupdate', () => this.fadeOutNearEnd())
+    this.failures = 0
+    this.audio.addEventListener('error', () => {
+      if (!this.on || ++this.failures >= SETS[this.mode].length) return
+      setTimeout(() => this.next(), 800)
+    })
+    this.audio.addEventListener('playing', () => { this.failures = 0 })
+
+    // Step aside for Justin's own films and sound pieces.
+    document.addEventListener('play', (e) => {
+      if (e.target !== this.audio && /^(VIDEO|AUDIO)$/.test(e.target.tagName) && this.on) this.stop(true)
+    }, true)
+    window.addEventListener('blur', () => {
+      setTimeout(() => { if (document.activeElement?.tagName === 'IFRAME' && this.on) this.stop(true) }, 0)
+    })
+    const remember = () => save({ on: this.on, mode: this.mode, index: this.index, time: this.audio.currentTime || 0 })
+    window.addEventListener('pagehide', remember)
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && remember())
+    this.markModes()
+
+    // Pick up where the visitor left off on the last page.
+    if (saved.on) this.start(saved.time || 0, true)
+  }
+
+  get track() { return SETS[this.mode][this.index] }
+
+  async start(at = 0, resuming = false) {
+    const t = this.track
+    if (this.audio.src !== t.src) { this.audio.src = t.src; this.audio.load() }
+    try {
+      if (at) this.audio.currentTime = at
+    } catch {}
+    try {
+      await this.audio.play()
+    } catch {
+      // The browser wants a tap first: show the piano waiting.
+      if (resuming) this.$('.btn').classList.add('waiting')
+      return
+    }
+    this.$('.btn').classList.remove('waiting')
+    this.on = true
+    this.$('.btn').setAttribute('aria-pressed', 'true')
+    this.$('.btn').setAttribute('aria-label', 'Stop piano music')
+    this.fadeTo(VOLUME)
+    this.describe()
+    if (!resuming) { this.showCard(); this.hideCardSoon(6000) }
+  }
+
+  stop(forFilm = false) {
+    this.on = false
+    this.$('.btn').setAttribute('aria-pressed', 'false')
+    this.$('.btn').setAttribute('aria-label', 'Play piano music')
+    this.fadeTo(0, () => this.audio.pause())
+    this.hideCardSoon(0)
+    if (forFilm) save({ on: false, mode: this.mode, index: this.index, time: this.audio.currentTime || 0 })
+  }
+
+  next() {
+    this.index = (this.index + 1) % SETS[this.mode].length
+    this.audio.volume = 0
+    if (this.on) this.start()
+    this.describe()
+  }
+
+  setMode(mode) {
+    if (mode === this.mode) return
+    this.mode = mode
+    this.index = 0
+    this.markModes()
+    this.audio.volume = 0
+    this.audio.src = ''
+    this.start()
+  }
+
+  markModes() {
+    this.host.shadowRoot.querySelectorAll('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === this.mode)))
+  }
+
+  describe() {
+    const t = this.track
+    this.$('.title').textContent = `${t.composer}, ${t.title}`
+    this.$('.credit').textContent = t.license ? `Played by ${t.by} (${t.license})` : t.by
+  }
+
+  fadeTo(target, done) {
+    cancelAnimationFrame(this.fading)
+    const from = this.audio.volume
+    const start = performance.now()
+    const step = (now) => {
+      const k = Math.min(1, (now - start) / (FADE * 1000))
+      this.audio.volume = from + (target - from) * k
+      if (k < 1) this.fading = requestAnimationFrame(step)
+      else if (done) done()
+    }
+    this.fading = requestAnimationFrame(step)
+  }
+
+  fadeOutNearEnd() {
+    const left = this.audio.duration - this.audio.currentTime
+    if (this.on && left < FADE + 0.2 && !this.endingFade) {
+      this.endingFade = true
+      this.fadeTo(0)
+    }
+    if (left > FADE + 1) this.endingFade = false
+  }
+
+  showCard() { clearTimeout(this.hideTimer); this.$('.card').classList.add('show') }
+  hideCardSoon(ms) { clearTimeout(this.hideTimer); this.hideTimer = setTimeout(() => this.$('.card').classList.remove('show'), ms) }
+}
+
+if (!document.querySelector('[data-ja-music]')) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => new Music())
+  else new Music()
+}
