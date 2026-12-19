@@ -395,10 +395,21 @@ class PlayJustin {
     const c = this.chess
     if (!c.isGameOver()) return false
     const humanToMove = (c.turn() === 'w') === (this.human === 'white')
-    if (c.isCheckmate()) this.say(humanToMove ? 'Checkmate. Good game.' : 'Checkmate. You beat me.')
+    if (c.isCheckmate()) this.say(humanToMove ? 'Checkmate. Better luck next time.' : 'Checkmate. You beat me. Good game.')
     else if (c.isStalemate()) this.say('Stalemate. I do that a lot.')
     else this.say('A draw.')
+    // Justin's own voice: "Good game" when the visitor wins or draws,
+    // "Better luck next time" when he wins.
+    this.speak(c.isCheckmate() && humanToMove ? 'better-luck-next-time' : 'good-game')
     return true
+  }
+
+  speak(line) {
+    try {
+      const voice = new Audio(`${ART}voice/${line}.mp3`)
+      voice.volume = 0.9
+      voice.play().catch(() => {})
+    } catch {}
   }
 
   progress(p) {
