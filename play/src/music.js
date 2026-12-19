@@ -30,21 +30,23 @@ const PIANO_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden=
   <rect x="7.2" y="5" width="3.4" height="8" fill="#2b3133"/><rect x="13.4" y="5" width="3.4" height="8" fill="#2b3133"/></svg>`
 
 const CSS = `
-:host { all: initial; }
+:host { all: initial; display: block; }
 * { box-sizing: border-box; }
-.btn { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; width: 48px; height: 48px;
-  border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer;
-  display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ring, #111); transition: background .2s; }
-.btn:hover { background: rgba(255, 255, 255, .35); }
-.btn[aria-pressed="true"] { background: rgba(255, 255, 255, .7); }
-.btn.waiting { box-shadow: none; outline: 2px dashed var(--ring, #111); outline-offset: -2px; }
+.btn { display: flex; align-items: center; gap: 12px; border: 0; padding: 0; margin: 0;
+  background: none; cursor: pointer; font: inherit; }
+.ring { width: 48px; height: 48px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 2px var(--ring, #111); transition: background .2s; }
+.btn:hover .ring { background: rgba(255, 255, 255, .35); }
+.btn[aria-pressed="true"] .ring { background: rgba(255, 255, 255, .7); }
+.btn.waiting .ring { box-shadow: none; outline: 2px dashed var(--ring, #111); outline-offset: -2px; }
 .btn:focus-visible { outline: 2px solid #2b3133; outline-offset: 4px; }
-.card { position: fixed; right: 20px; bottom: 80px; z-index: 2147483000; width: min(300px, calc(100vw - 24px));
+.name { font: 22px/1 "Aversano Hand", Caveat, cursive; color: var(--tip, #fff); white-space: nowrap;
+  text-shadow: 0 0 6px var(--tip-shadow, rgba(0, 0, 0, .2)); }
+.card { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2147483000; width: auto;
   background: #fff; color: #2b3133; border-radius: 12px; padding: 12px 14px;
   box-shadow: 0 12px 36px rgba(20, 40, 42, .24); font: 14px/1.4 proxima-nova, "Helvetica Neue", Arial, sans-serif;
   opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s, transform .25s; }
 .card.show { opacity: 1; transform: none; pointer-events: auto; }
-@media (max-width: 520px) { .card { left: 12px; right: 12px; width: auto; } }
 .title { font: 400 20px/1.15 "Aversano Hand", Caveat, cursive; margin: 0 0 2px; }
 .credit { margin: 0 0 10px; color: #5b6466; font-size: 12.5px; }
 .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
@@ -52,7 +54,7 @@ const CSS = `
   border: 1px solid #2b3133; border-radius: 999px; padding: 4px 11px; }
 .row button[aria-pressed="true"] { background: #2b3133; color: #fff; }
 .row .next { margin-left: auto; border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 4px 2px; }
-@media (prefers-reduced-motion: reduce) { .card, .btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .ring { transition: none; } }
 `
 
 // Same ring as the social circles at the foot of the page (see widget.js).
@@ -66,6 +68,37 @@ function followRing(host) {
   apply()
   const watch = new MutationObserver(apply)
   for (const el of [document.documentElement, document.body]) watch.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] })
+}
+
+// Chess and music live in the left panel, in place of its small social icons
+// (the circles at the foot of each page stay). Chess goes first, music below.
+function mountRow(host, first) {
+  let side = document.getElementById('ja-side')
+  if (!side) {
+    side = document.createElement('div')
+    side.id = 'ja-side'
+    side.style.cssText = 'display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:max-content;margin:8px auto 0;'
+    const socials = document.querySelector('#headerWrapper .social-links, #header .social-links')
+    if (socials) { socials.style.display = 'none'; socials.after(side) }
+    else { side.style.cssText += 'position:fixed;left:20px;bottom:20px;z-index:2147483000;margin:0;'; document.body.appendChild(side) }
+  }
+  if (first) side.prepend(host)
+  else side.append(host)
+}
+
+// Open a pop-up beside the left panel, level with its button; a bottom sheet on phones.
+function placeBeside(anchor, popup, width) {
+  const panel = document.getElementById('headerWrapper')
+  const fixedPanel = panel && getComputedStyle(panel).position === 'fixed'
+  if (innerWidth > 768 && fixedPanel) {
+    const r = anchor.getBoundingClientRect()
+    const left = panel.getBoundingClientRect().right + 16
+    Object.assign(popup.style, { left: left + 'px', right: 'auto', width: Math.min(width, innerWidth - left - 16) + 'px' })
+    const h = popup.offsetHeight
+    popup.style.bottom = Math.max(12, Math.min(innerHeight - r.bottom, innerHeight - h - 12)) + 'px'
+  } else {
+    Object.assign(popup.style, { left: '12px', right: '12px', width: 'auto', bottom: '12px' })
+  }
 }
 
 function load() {
@@ -89,7 +122,7 @@ class Music {
     this.host.setAttribute('data-ja-music', '')
     const root = this.host.attachShadow({ mode: 'open' })
     root.innerHTML = `<style>${CSS}</style>
-      <button class="btn" aria-label="Play piano music" aria-pressed="false">${PIANO_ICON}</button>
+      <button class="btn" aria-pressed="false"><span class="ring">${PIANO_ICON}</span><span class="name">Play Music</span></button>
       <div class="card" role="status">
         <p class="title"></p><p class="credit"></p>
         <div class="row">
@@ -98,7 +131,7 @@ class Music {
         </div>
       </div>`
     this.$ = (s) => root.querySelector(s)
-    document.body.appendChild(this.host)
+    mountRow(this.host, false)
     followRing(this.host)
 
     this.$('.btn').addEventListener('click', () => (this.on ? this.stop() : this.start()))
@@ -161,7 +194,7 @@ class Music {
     this.$('.btn').classList.remove('waiting')
     this.on = true
     this.$('.btn').setAttribute('aria-pressed', 'true')
-    this.$('.btn').setAttribute('aria-label', 'Stop piano music')
+    this.$('.name').textContent = 'Stop Music'
     this.fadeTo(VOLUME)
     this.describe()
     this.remember()
@@ -171,7 +204,7 @@ class Music {
   stop() {
     this.on = false
     this.$('.btn').setAttribute('aria-pressed', 'false')
-    this.$('.btn').setAttribute('aria-label', 'Play piano music')
+    this.$('.name').textContent = 'Play Music'
     this.fadeTo(0, () => this.audio.pause())
     this.hideCardSoon(0)
     this.remember()
@@ -228,7 +261,11 @@ class Music {
     if (left > FADE + 1) this.endingFade = false
   }
 
-  showCard() { clearTimeout(this.hideTimer); this.$('.card').classList.add('show') }
+  showCard() {
+    clearTimeout(this.hideTimer)
+    placeBeside(this.$('.ring'), this.$('.card'), 300)
+    this.$('.card').classList.add('show')
+  }
   hideCardSoon(ms) { clearTimeout(this.hideTimer); this.hideTimer = setTimeout(() => this.$('.card').classList.remove('show'), ms) }
 }
 

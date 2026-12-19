@@ -26,27 +26,23 @@ const MARBLE_PIECES = ROLES.flatMap((r) => ['white', 'black'].map((c) =>
   `.cg-wrap piece.${r}.${c} { background-image: url("${ART}${SET}/${c[0]}${r}.webp"); }`)).join('\n')
 
 const CSS = () => `
-:host { all: initial; }
+:host { all: initial; display: block; }
 * { box-sizing: border-box; }
-.launch { position: fixed; right: 80px; bottom: 20px; z-index: 2147483000;
-  width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0;
-  background: transparent; box-shadow: inset 0 0 0 2px var(--ring, #111);
-  cursor: pointer; display: grid; place-items: center; transition: background .2s; }
-.launch:hover { background: rgba(255, 255, 255, .35); }
-.launch img { width: 30px; height: 30px; display: block; }
+.launch { display: flex; align-items: center; gap: 12px; border: 0; padding: 0; margin: 0;
+  background: none; cursor: pointer; font: inherit; }
+.ring { width: 48px; height: 48px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 2px var(--ring, #111); transition: background .2s; }
+.launch:hover .ring, .launch[aria-expanded="true"] .ring { background: rgba(255, 255, 255, .35); }
+.ring img { width: 30px; height: 30px; display: block; transform: scaleX(-1); }   /* facing the words */
+.name { font: 22px/1 "Aversano Hand", Caveat, cursive; color: var(--tip, #fff); white-space: nowrap;
+  text-shadow: 0 0 6px var(--tip-shadow, rgba(0, 0, 0, .2)); }
 .launch:focus-visible, button:focus-visible { outline: 2px solid #2b3133; outline-offset: 3px; }
-.tip { position: absolute; right: 58px; top: 50%; transform: translateY(-50%);
-  font: 24px/1 "Aversano Hand", Caveat, cursive; color: var(--tip, #fff); white-space: nowrap;
-  text-shadow: 0 0 6px var(--tip-shadow, rgba(0, 0, 0, .25));
-  pointer-events: none; opacity: 0; transition: opacity .2s; }
-.launch:hover .tip, .launch:focus-visible .tip { opacity: 1; }
-.panel { position: fixed; right: 20px; bottom: 80px; z-index: 2147483000;
-  width: min(380px, calc(100vw - 24px)); max-height: calc(100vh - 104px); overflow: auto;
+.panel { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2147483000;
+  width: auto; max-height: calc(100vh - 24px); overflow: auto;
   background: #fff; color: #2b3133; border-radius: 14px; padding: 16px 16px 14px;
   box-shadow: 0 18px 50px rgba(20, 40, 42, .28);
   font: 14px/1.45 proxima-nova, "Helvetica Neue", Arial, sans-serif; }
 .panel[hidden] { display: none; }
-@media (max-width: 520px) { .panel { left: 12px; right: 12px; width: auto; bottom: 80px; } }
 h2 { font: 400 32px/1 "Aversano Hand", Caveat, cursive; margin: 0 28px 4px 0; }
 .sub { margin: 0 0 12px; color: #5b6466; font-size: 13px; }
 .close { position: absolute; top: 8px; right: 10px; width: 32px; height: 32px; border: 0;
@@ -70,7 +66,7 @@ cg-board square.check { background: radial-gradient(ellipse at center, rgba(220,
 .btn:hover { background: #2b3133; color: #fff; }
 .btn.quiet { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 6px 4px; margin-left: auto; }
 .btn.quiet:hover { background: none; color: #2b3133; }
-@media (prefers-reduced-motion: reduce) { .tip, .bar i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ring, .bar i { transition: none; } }
 `
 
 // The corner buttons wear the same ring as the social circles at the foot of
@@ -92,6 +88,37 @@ function followRing(host) {
   apply()
   const watch = new MutationObserver(apply)
   for (const el of [document.documentElement, document.body]) watch.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] })
+}
+
+// Chess and music live in the left panel, in place of its small social icons
+// (the circles at the foot of each page stay). Chess goes first, music below.
+function mountRow(host, first) {
+  let side = document.getElementById('ja-side')
+  if (!side) {
+    side = document.createElement('div')
+    side.id = 'ja-side'
+    side.style.cssText = 'display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:max-content;margin:8px auto 0;'
+    const socials = document.querySelector('#headerWrapper .social-links, #header .social-links')
+    if (socials) { socials.style.display = 'none'; socials.after(side) }
+    else { side.style.cssText += 'position:fixed;left:20px;bottom:20px;z-index:2147483000;margin:0;'; document.body.appendChild(side) }
+  }
+  if (first) side.prepend(host)
+  else side.append(host)
+}
+
+// Open a pop-up beside the left panel, level with its button; a bottom sheet on phones.
+function placeBeside(anchor, popup, width) {
+  const panel = document.getElementById('headerWrapper')
+  const fixedPanel = panel && getComputedStyle(panel).position === 'fixed'
+  if (innerWidth > 768 && fixedPanel) {
+    const r = anchor.getBoundingClientRect()
+    const left = panel.getBoundingClientRect().right + 16
+    Object.assign(popup.style, { left: left + 'px', right: 'auto', width: Math.min(width, innerWidth - left - 16) + 'px' })
+    const h = popup.offsetHeight
+    popup.style.bottom = Math.max(12, Math.min(innerHeight - r.bottom, innerHeight - h - 12)) + 'px'
+  } else {
+    Object.assign(popup.style, { left: '12px', right: '12px', width: 'auto', bottom: '12px' })
+  }
 }
 
 function pick(weighted) {
@@ -150,8 +177,8 @@ class PlayJustin {
     this.host.setAttribute('data-play-justin', '')
     const root = this.host.attachShadow({ mode: 'open' })
     root.innerHTML = `<style>${cgBase}${cgPieces}${MARBLE_PIECES}${CSS()}</style>
-      <button class="launch" aria-label="Play chess against Justin" aria-expanded="false">
-        <img alt="" src="${ART}${SET}/bknight.webp"><span class="tip">Play Chess</span>
+      <button class="launch" aria-expanded="false">
+        <span class="ring"><img alt="" src="${ART}${SET}/bknight.webp"></span><span class="name">Play Chess</span>
       </button>
       <section class="panel" role="dialog" aria-label="Play chess against Justin" hidden>
         <button class="close" aria-label="Close">×</button>
@@ -168,8 +195,9 @@ class PlayJustin {
         </div>
       </section>`
     this.$ = (s) => root.querySelector(s)
-    document.body.appendChild(this.host)
+    mountRow(this.host, true)
     followRing(this.host)
+    addEventListener('resize', () => { if (!this.$('.panel').hidden) placeBeside(this.$('.ring'), this.$('.panel'), 380) })
 
     this.engine = new Engine((p) => this.progress(p))
     this.chess = new Chess()
@@ -199,6 +227,7 @@ class PlayJustin {
       this.newGame('white')
       this.engine.start().catch(() => this.say('Sorry, the game didn’t load. Try again later.'))
     }
+    placeBeside(this.$('.ring'), this.$('.panel'), 380)
     requestAnimationFrame(() => this.cg.redrawAll())
     this.$('.close').focus()
   }
