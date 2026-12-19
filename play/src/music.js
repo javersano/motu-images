@@ -74,7 +74,7 @@ function followRing(host, onChange) {
     if (onChange) onChange(dark)
   }
   apply()
-  const watch = new MutationObserver(apply)
+  const watch = new MutationObserver(() => { apply(); setTimeout(apply, 450) })  // again once colour transitions settle
   for (const el of [document.documentElement, document.body]) watch.observe(el, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] })
 }
 
