@@ -32,15 +32,15 @@ const PIANO_ICON = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden=
 const CSS = `
 :host { all: initial; display: block; }
 * { box-sizing: border-box; }
-.btn { display: flex; align-items: center; gap: 12px; border: 0; padding: 0; margin: 0;
+.btn { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 0; padding: 0; margin: 0;
   background: none; cursor: pointer; font: inherit; }
-.ring { width: 48px; height: 48px; border-radius: 50%; flex: none; display: grid; place-items: center;
+.ring { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
   box-shadow: inset 0 0 0 2px var(--ring, #111); transition: background .2s; }
 .btn:hover .ring { background: rgba(255, 255, 255, .35); }
 .btn[aria-pressed="true"] .ring { background: rgba(255, 255, 255, .7); }
 .btn.waiting .ring { box-shadow: none; outline: 2px dashed var(--ring, #111); outline-offset: -2px; }
 .btn:focus-visible { outline: 2px solid #2b3133; outline-offset: 4px; }
-.name { font: 22px/1 "Aversano Hand", Caveat, cursive; color: var(--tip, #fff); white-space: nowrap;
+.name { font: 16px/1 "Aversano Hand", Caveat, cursive; color: var(--tip, #fff); white-space: nowrap;
   text-shadow: 0 0 6px var(--tip-shadow, rgba(0, 0, 0, .2)); }
 .card { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 2147483000; width: auto;
   background: #fff; color: #2b3133; border-radius: 12px; padding: 12px 14px;
@@ -58,12 +58,20 @@ const CSS = `
 `
 
 // Same ring as the social circles at the foot of the page (see widget.js).
-function followRing(host) {
+function followRing(host, onChange) {
   const apply = () => {
-    const ringed = [...document.querySelectorAll('a.sqs-svg-icon--wrapper')]
-      .map((a) => getComputedStyle(a).boxShadow).find((b) => b.includes('inset'))
-    const m = ringed && ringed.match(/rgba?\([^)]*\)/)
-    host.style.setProperty('--ring', m ? m[0] : '#111')
+    // ring in the colour of the menu text: black on teal, light in Night mode
+    const nav = document.querySelector('#headerWrapper nav a, #headerWrapper a')
+    host.style.setProperty('--ring', nav ? getComputedStyle(nav).color : '#111')
+    // label colour: white on the teal or a dark page, dark on a light one
+    const bg = [document.body, document.documentElement].map((el) => getComputedStyle(el).backgroundColor)
+      .find((c) => c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) || 'rgb(133, 206, 209)'
+    const [r, g, b] = (bg.match(/\d+(\.\d+)?/g) || [133, 206, 209]).map(Number)
+    const light = (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.82
+    host.style.setProperty('--tip', light ? '#2b3133' : '#fff')
+    host.style.setProperty('--tip-shadow', light ? 'rgba(255, 255, 255, .4)' : 'rgba(0, 0, 0, .25)')
+    const dark = (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.35
+    if (onChange) onChange(dark)
   }
   apply()
   const watch = new MutationObserver(apply)
@@ -77,7 +85,7 @@ function mountRow(host, first) {
   if (!side) {
     side = document.createElement('div')
     side.id = 'ja-side'
-    side.style.cssText = 'display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:max-content;margin:8px auto 0;'
+    side.style.cssText = 'display:flex;flex-direction:row;align-items:flex-start;justify-content:center;gap:22px;width:max-content;margin:6px auto 0;'
     const socials = document.querySelector('#headerWrapper .social-links, #header .social-links')
     if (socials) { socials.style.display = 'none'; socials.after(side) }
     else { side.style.cssText += 'position:fixed;left:20px;bottom:20px;z-index:2147483000;margin:0;'; document.body.appendChild(side) }
