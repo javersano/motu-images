@@ -68,6 +68,32 @@ cg-board square.check { background: radial-gradient(ellipse at center, rgba(220,
 .btn:hover { background: #2b3133; color: #fff; }
 .btn.quiet { border-color: transparent; text-decoration: underline; text-underline-offset: 3px; padding: 6px 4px; margin-left: auto; }
 .btn.quiet:hover { background: none; color: #2b3133; }
+.fs { position: absolute; top: 8px; right: 46px; width: 32px; height: 32px; border: 0; padding: 7px;
+  background: none; color: #5b6466; cursor: pointer; }
+.fs svg { width: 18px; height: 18px; display: block; }
+.fs .in, .panel.full .fs .out { display: none; }
+.panel.full .fs .in { display: block; }
+.close:hover, .fs:hover { color: #2b3133; }
+/* Full screen: the board as large as the screen allows, the words beside it */
+.panel.full { inset: 0; width: auto; height: 100%; max-height: none; border-radius: 0; box-shadow: none;
+  padding: 32px; display: grid; column-gap: 44px; align-content: center; justify-content: center;
+  --side: min(calc(100vh - 64px), calc(100vw - 64px - 44px - 290px));
+  grid-template-columns: var(--side) 290px; grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas: "board ." "board head" "board foot" "board ."; }
+.panel.full .board { grid-area: board; width: var(--side); height: var(--side); }
+.panel.full .head { grid-area: head; }
+.panel.full .foot { grid-area: foot; }
+.panel.full h2 { font-size: 44px; }
+.panel.full .sub { font-size: 15px; }
+.panel.full .close, .panel.full .fs { top: 14px; }
+.panel.full .close { right: 16px; }
+.panel.full .fs { right: 52px; }
+@media (max-aspect-ratio: 5/4) {
+  .panel.full { padding: 56px 16px 16px; column-gap: 0;
+    --side: min(calc(100vw - 32px), calc(100vh - 290px));
+    grid-template-columns: var(--side); grid-template-rows: auto auto auto;
+    grid-template-areas: "head" "board" "foot"; }
+}
 @media (prefers-reduced-motion: reduce) { .ring, .bar i { transition: none; } }
 `
 
@@ -205,23 +231,38 @@ class PlayJustin {
       </button>
       <section class="panel" role="dialog" aria-label="Play chess against Justin" hidden>
         <button class="close" aria-label="Close">×</button>
-        <h2>Play Chess</h2>
-        <p class="sub">It opens the way I do, learned from my ${GAMES} games on chess.com, then plays like someone at my level.</p>
+        <button class="fs" aria-label="Full screen" title="Full screen">
+          <svg class="out" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6.5V2h4.5M11.5 2H16v4.5M16 11.5V16h-4.5M6.5 16H2v-4.5"/></svg>
+          <svg class="in" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 2v4.5H2M16 6.5h-4.5V2M11.5 16v-4.5H16M2 11.5h4.5V16"/></svg>
+        </button>
+        <div class="head">
+          <h2>Play Chess</h2>
+          <p class="sub">It opens the way I do, learned from my ${GAMES} games on chess.com, then plays like someone at my level.</p>
+        </div>
         <div class="board"></div>
-        <p class="status" aria-live="polite"></p>
-        <div class="bar" hidden><i></i></div>
-        <div class="row">
-          <span class="label">New game as</span>
-          <button class="btn" data-side="white">White</button>
-          <button class="btn" data-side="black">Black</button>
-          <button class="btn quiet" data-copy>Copy moves</button>
+        <div class="foot">
+          <p class="status" aria-live="polite"></p>
+          <div class="bar" hidden><i></i></div>
+          <div class="row">
+            <span class="label">New game as</span>
+            <button class="btn" data-side="white">White</button>
+            <button class="btn" data-side="black">Black</button>
+            <button class="btn quiet" data-copy>Copy moves</button>
+          </div>
         </div>
       </section>`
     this.$ = (s) => root.querySelector(s)
     mountRow(this.host, true)
     // a white knight on a dark page, a black one on teal or white
     followRing(this.host, (dark) => { this.$('.ring img').src = `${ART}${SET}/${dark ? 'w' : 'b'}knight.webp` })
-    addEventListener('resize', () => { if (!this.$('.panel').hidden) placeBeside(this.$('.ring'), this.$('.panel'), 380) })
+    addEventListener('resize', () => {
+      if (this.$('.panel').hidden) return
+      if (this.full) this.cg && requestAnimationFrame(() => this.cg.redrawAll())
+      else placeBeside(this.$('.ring'), this.$('.panel'), 380)
+    })
+    // leaving the browser's full screen (Esc, or its own button) leaves ours too
+    for (const ev of ['fullscreenchange', 'webkitfullscreenchange'])
+      document.addEventListener(ev, () => { if (this.full && !(document.fullscreenElement || document.webkitFullscreenElement)) this.fullScreen(false) })
 
     this.engine = new Engine((p) => this.progress(p))
     this.chess = new Chess()
@@ -231,12 +272,36 @@ class PlayJustin {
 
     this.$('.launch').addEventListener('click', () => this.toggle())
     this.$('.close').addEventListener('click', () => this.toggle(false))
+    this.$('.fs').addEventListener('click', () => this.fullScreen(!this.full))
     root.querySelectorAll('[data-side]').forEach((b) => b.addEventListener('click', () => this.newGame(b.dataset.side)))
     this.$('[data-copy]').addEventListener('click', () => this.copy())
-    root.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.toggle(false) })
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape') this.full ? this.fullScreen(false) : this.toggle(false) })
+  }
+
+  // The whole screen where the browser allows it (computers, iPad); otherwise
+  // the whole window (iPhone).
+  fullScreen(on) {
+    const panel = this.$('.panel')
+    this.full = on
+    panel.classList.toggle('full', on)
+    this.$('.fs').setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen')
+    this.$('.fs').title = on ? 'Exit full screen' : 'Full screen'
+    document.documentElement.style.overflow = on ? 'hidden' : ''
+    const inFs = document.fullscreenElement || document.webkitFullscreenElement
+    if (on) {
+      for (const k of ['left', 'right', 'top', 'bottom', 'width']) panel.style[k] = ''
+      const req = panel.requestFullscreen || panel.webkitRequestFullscreen
+      if (req && !inFs) { try { const p = req.call(panel); if (p && p.catch) p.catch(() => {}) } catch {} }
+    } else {
+      if (inFs) (document.exitFullscreen || document.webkitExitFullscreen).call(document)
+      if (!panel.hidden) placeBeside(this.$('.ring'), panel, 380)
+    }
+    const redraw = () => this.cg && this.cg.redrawAll()
+    requestAnimationFrame(redraw); setTimeout(redraw, 250)
   }
 
   toggle(open = this.$('.panel').hidden) {
+    if (!open && this.full) this.fullScreen(false)
     this.$('.panel').hidden = !open
     this.$('.launch').setAttribute('aria-expanded', String(open))
     if (!open) { this.$('.launch').focus(); return }
