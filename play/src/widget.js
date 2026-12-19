@@ -28,15 +28,16 @@ const MARBLE_PIECES = ROLES.flatMap((r) => ['white', 'black'].map((c) =>
 const CSS = () => `
 :host { all: initial; }
 * { box-sizing: border-box; }
-.launch { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000;
+.launch { position: fixed; right: 80px; bottom: 20px; z-index: 2147483000;
   width: 48px; height: 48px; border-radius: 50%; border: 0; padding: 0;
   background: transparent; box-shadow: inset 0 0 0 2px var(--ring, #111);
   cursor: pointer; display: grid; place-items: center; transition: background .2s; }
 .launch:hover { background: rgba(255, 255, 255, .35); }
 .launch img { width: 30px; height: 30px; display: block; }
 .launch:focus-visible, button:focus-visible { outline: 2px solid #2b3133; outline-offset: 3px; }
-.tip { position: absolute; right: 0; bottom: 60px;
-  font: 24px/1 "Aversano Hand", Caveat, cursive; color: #2b3133; white-space: nowrap;
+.tip { position: absolute; right: 58px; top: 50%; transform: translateY(-50%);
+  font: 24px/1 "Aversano Hand", Caveat, cursive; color: var(--tip, #fff); white-space: nowrap;
+  text-shadow: 0 0 6px var(--tip-shadow, rgba(0, 0, 0, .25));
   pointer-events: none; opacity: 0; transition: opacity .2s; }
 .launch:hover .tip, .launch:focus-visible .tip { opacity: 1; }
 .panel { position: fixed; right: 20px; bottom: 80px; z-index: 2147483000;
@@ -80,6 +81,13 @@ function followRing(host) {
       .map((a) => getComputedStyle(a).boxShadow).find((b) => b.includes('inset'))
     const m = ringed && ringed.match(/rgba?\([^)]*\)/)
     host.style.setProperty('--ring', m ? m[0] : '#111')
+    // label colour: white on the teal or a dark page, dark on a light one
+    const bg = [document.body, document.documentElement].map((el) => getComputedStyle(el).backgroundColor)
+      .find((c) => c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) || 'rgb(133, 206, 209)'
+    const [r, g, b] = (bg.match(/\d+(\.\d+)?/g) || [133, 206, 209]).map(Number)
+    const light = (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.82
+    host.style.setProperty('--tip', light ? '#2b3133' : '#fff')
+    host.style.setProperty('--tip-shadow', light ? 'rgba(255, 255, 255, .4)' : 'rgba(0, 0, 0, .25)')
   }
   apply()
   const watch = new MutationObserver(apply)

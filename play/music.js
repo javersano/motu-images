@@ -4,14 +4,14 @@ const d=new URL("./",import.meta.url).href,o="https://upload.wikimedia.org/wikip
   <rect x="7.2" y="5" width="3.4" height="8" fill="#2b3133"/><rect x="13.4" y="5" width="3.4" height="8" fill="#2b3133"/></svg>`,_=`
 :host { all: initial; }
 * { box-sizing: border-box; }
-.btn { position: fixed; right: 80px; bottom: 20px; z-index: 2147483000; width: 48px; height: 48px;
+.btn { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; width: 48px; height: 48px;
   border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer;
   display: grid; place-items: center; box-shadow: inset 0 0 0 2px var(--ring, #111); transition: background .2s; }
 .btn:hover { background: rgba(255, 255, 255, .35); }
 .btn[aria-pressed="true"] { background: rgba(255, 255, 255, .7); }
 .btn.waiting { box-shadow: none; outline: 2px dashed var(--ring, #111); outline-offset: -2px; }
 .btn:focus-visible { outline: 2px solid #2b3133; outline-offset: 4px; }
-.card { position: fixed; right: 80px; bottom: 80px; z-index: 2147483000; width: min(300px, calc(100vw - 24px));
+.card { position: fixed; right: 20px; bottom: 80px; z-index: 2147483000; width: min(300px, calc(100vw - 24px));
   background: #fff; color: #2b3133; border-radius: 12px; padding: 12px 14px;
   box-shadow: 0 12px 36px rgba(20, 40, 42, .24); font: 14px/1.4 proxima-nova, "Helvetica Neue", Arial, sans-serif;
   opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s, transform .25s; }
