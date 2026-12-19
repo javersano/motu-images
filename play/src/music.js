@@ -34,13 +34,13 @@ const CSS = `
 * { box-sizing: border-box; }
 .btn { position: relative; display: block; border: 0; padding: 0; margin: 0;
   background: none; cursor: pointer; font: inherit; }
-.ring { width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center;
+.ring { width: 30px; height: 30px; border-radius: 50%; flex: none; display: grid; place-items: center;
   box-shadow: inset 0 0 0 2px var(--ring, #111); transition: background .2s; }
 .btn:hover .ring { background: rgba(255, 255, 255, .35); }
 .btn[aria-pressed="true"] .ring { background: rgba(255, 255, 255, .7); }
 .btn.waiting .ring { box-shadow: none; outline: 2px dashed var(--ring, #111); outline-offset: -2px; }
 .btn:focus-visible { outline: 2px solid #2b3133; outline-offset: 4px; }
-.name { position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%);
+.name { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(calc(-50% + var(--shift, 0px)));
   font-family: var(--nav-font, inherit); font-size: var(--nav-size, 15px); line-height: 1; color: var(--nav-color, #111);
   white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .btn:hover .name, .btn:focus-visible .name { opacity: 1; }
@@ -94,13 +94,19 @@ function mountRow(host, first) {
   if (!side) {
     side = document.createElement('div')
     side.id = 'ja-side'
-    side.style.cssText = 'display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;width:max-content;max-width:100%;margin:10px auto 0;'
+    side.style.cssText = 'display:flex;flex-direction:row;align-items:center;justify-content:center;gap:16px;width:max-content;max-width:100%;margin:0 auto;'
     const socials = document.querySelector('#headerWrapper .social-links, #header .social-links')
     if (socials) { socials.style.display = 'none'; socials.after(side) }
     else { side.style.cssText += 'position:fixed;left:20px;bottom:20px;z-index:2147483000;margin:0;'; document.body.appendChild(side) }
   }
   if (first) side.prepend(host)
   else side.append(host)
+  const centre = () => {
+    const s = side.getBoundingClientRect(), h = host.getBoundingClientRect()
+    host.style.setProperty('--shift', Math.round(s.left + s.width / 2 - (h.left + h.width / 2)) + 'px')
+  }
+  host.addEventListener('pointerenter', centre)
+  host.addEventListener('focusin', centre)
 }
 
 // Open a pop-up beside the left panel, level with its button; a bottom sheet on phones.
