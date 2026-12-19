@@ -90,6 +90,8 @@ class Music {
 
     this.$('.btn').addEventListener('click', () => (this.on ? this.stop() : this.start()))
     this.$('.btn').addEventListener('mouseenter', () => this.on && this.showCard())
+    this.$('.btn').addEventListener('mouseleave', () => this.hideCardSoon(1500))
+    this.$('.card').addEventListener('mouseenter', () => this.showCard())
     this.$('.card').addEventListener('mouseleave', () => this.hideCardSoon(1500))
     root.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => this.setMode(b.dataset.mode)))
     this.$('.next').addEventListener('click', () => this.next())
