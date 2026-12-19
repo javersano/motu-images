@@ -36,7 +36,7 @@ const CSS = `
   border-radius: 50%; border: 0; padding: 0; background: #fff; cursor: pointer;
   display: grid; place-items: center; box-shadow: 0 6px 22px rgba(20, 40, 42, .22); }
 .btn::after { content: ""; position: absolute; inset: -3px; border-radius: 50%;
-  border: 2px solid #85ced1; opacity: 0; transition: opacity .3s; }
+  border: 2px solid #2b3133; opacity: 0; transition: opacity .3s; }
 .btn[aria-pressed="true"]::after { opacity: 1; }
 .btn.waiting::after { opacity: 1; border-style: dashed; }
 .btn:focus-visible { outline: 2px solid #2b3133; outline-offset: 4px; }
@@ -104,14 +104,19 @@ class Music {
 
     // Step aside for Justin's own films and sound pieces.
     document.addEventListener('play', (e) => {
-      if (e.target !== this.audio && /^(VIDEO|AUDIO)$/.test(e.target.tagName) && this.on) this.stop(true)
+      if (e.target !== this.audio && /^(VIDEO|AUDIO)$/.test(e.target.tagName) && this.on) this.stop()
     }, true)
     window.addEventListener('blur', () => {
-      setTimeout(() => { if (document.activeElement?.tagName === 'IFRAME' && this.on) this.stop(true) }, 0)
+      setTimeout(() => { if (document.activeElement?.tagName === 'IFRAME' && this.on) this.stop() }, 0)
     })
-    const remember = () => save({ on: this.on, mode: this.mode, index: this.index, time: this.audio.currentTime || 0 })
-    window.addEventListener('pagehide', remember)
-    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && remember())
+    // Saved as it plays, not only on leaving: the next page can open before
+    // a last-moment save reaches it.
+    this.lastSave = 0
+    this.audio.addEventListener('timeupdate', () => {
+      if (performance.now() - this.lastSave > 2000) this.remember()
+    })
+    window.addEventListener('pagehide', () => this.remember())
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' && this.remember())
     this.markModes()
 
     // Pick up where the visitor left off on the last page.
@@ -119,6 +124,11 @@ class Music {
   }
 
   get track() { return SETS[this.mode][this.index] }
+
+  remember() {
+    this.lastSave = performance.now()
+    save({ on: this.on, mode: this.mode, index: this.index, time: this.audio.currentTime || 0 })
+  }
 
   async start(at = 0, resuming = false) {
     const t = this.track
@@ -139,23 +149,25 @@ class Music {
     this.$('.btn').setAttribute('aria-label', 'Stop piano music')
     this.fadeTo(VOLUME)
     this.describe()
+    this.remember()
     if (!resuming) { this.showCard(); this.hideCardSoon(6000) }
   }
 
-  stop(forFilm = false) {
+  stop() {
     this.on = false
     this.$('.btn').setAttribute('aria-pressed', 'false')
     this.$('.btn').setAttribute('aria-label', 'Play piano music')
     this.fadeTo(0, () => this.audio.pause())
     this.hideCardSoon(0)
-    if (forFilm) save({ on: false, mode: this.mode, index: this.index, time: this.audio.currentTime || 0 })
+    this.remember()
   }
 
   next() {
     this.index = (this.index + 1) % SETS[this.mode].length
     this.audio.volume = 0
-    if (this.on) this.start()
     this.describe()
+    this.remember()
+    if (this.on) this.start()
   }
 
   setMode(mode) {
@@ -164,7 +176,8 @@ class Music {
     this.index = 0
     this.markModes()
     this.audio.volume = 0
-    this.audio.src = ''
+    this.describe()
+    this.remember()
     this.start()
   }
 
