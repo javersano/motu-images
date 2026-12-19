@@ -16,8 +16,9 @@ const BOOK_PLIES = 20
 const GAMES = 761
 
 const ART = BASE + 'art/'
-// ?set=lens picks the sculptural set (iris king, lens-ring queen, film-canister rook)
-const SET = new URL(import.meta.url).searchParams.get('set') === 'lens' ? 'lens' : 'pieces'
+// ?set= picks another set: 'future' (streamlined classic, teal light ring) or
+// 'lens' (iris king, lens-ring queen, film-canister rook). Default: classic marble.
+const SET = { future: 'future', lens: 'lens' }[new URL(import.meta.url).searchParams.get('set')] || 'pieces'
 const ROLES = ['pawn', 'knight', 'bishop', 'rook', 'queen', 'king']
 const MARBLE_PIECES = ROLES.flatMap((r) => ['white', 'black'].map((c) =>
   `.cg-wrap piece.${r}.${c} { background-image: url("${ART}${SET}/${c[0]}${r}.webp"); }`)).join('\n')
