@@ -24,7 +24,7 @@ WebAssembly.Memory.prototype = NativeMemory.prototype
 let session = null
 
 // The model's size, for progress when the server reports a compressed length.
-const MODEL_BYTES = 45683801
+const MODEL_BYTES = 24899594
 
 async function download(url) {
   const res = await fetch(url)
@@ -54,7 +54,7 @@ self.onmessage = async (e) => {
       const ORT = self.ort
       ORT.env.wasm.wasmPaths = msg.base + 'ort/'
       ORT.env.wasm.numThreads = 1
-      const model = await download(msg.base + 'maia3.onnx')
+      const model = await download(msg.base + 'maia3-int8.onnx')
       session = await ORT.InferenceSession.create(model, {
         graphOptimizationLevel: 'basic',
       })
