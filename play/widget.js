@@ -284,7 +284,7 @@ piece.fading {
 .launch:hover { background: rgba(255, 255, 255, .35); }
 .launch img { width: 30px; height: 30px; display: block; }
 .launch:focus-visible, button:focus-visible { outline: 2px solid #2b3133; outline-offset: 3px; }
-.tip { position: absolute; right: 58px; top: 50%; transform: translateY(-50%);
+.tip { position: absolute; right: 0; bottom: 60px;
   font: 24px/1 "Aversano Hand", Caveat, cursive; color: #2b3133; white-space: nowrap;
   pointer-events: none; opacity: 0; transition: opacity .2s; }
 .launch:hover .tip, .launch:focus-visible .tip { opacity: 1; }
