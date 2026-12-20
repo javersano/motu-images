@@ -10,81 +10,92 @@
 @font-face { font-family: Pacifico; src: url(pacifico.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Caveat; src: url(caveat.woff2) format("woff2"); font-display: swap; }
 :root { --teal: #85ced1; --ink: #121212; --soft: rgba(18,18,18,.62); }
-html, body { margin: 0; height: 100%; overflow: hidden; background: var(--teal); color: var(--ink);
-  font: 17px/1.35 "Aversano Hand", "Lato", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+html { background: var(--teal); }
+html.eg-locked, html.eg-locked body { overflow: hidden; }
+body { margin: 0; color: var(--ink); font: 17px/1.4 "Aversano Hand", "Lato", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 body, button, a, select, canvas { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3.5 12.5a3 3 0 0 1 3-3h19a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-19a3 3 0 0 1-3-3z' fill='%23f3efe6' stroke='%23141414' stroke-width='1.4'/%3E%3Cpath d='M3.5 12.5a3 3 0 0 1 3-3h19a3 3 0 0 1 3 3v3h-25z' fill='%231c1c1c'/%3E%3Crect x='21' y='11' width='5' height='3' rx='.6' fill='%236b7280'/%3E%3Crect x='21.8' y='11.6' width='1.6' height='1' fill='%23cfd6df'/%3E%3Cg%3E%3Crect x='16' y='16.3' width='1' height='9' fill='%23e5392f'/%3E%3Crect x='17' y='16.3' width='1' height='9' fill='%23f29a1f'/%3E%3Crect x='18' y='16.3' width='1' height='9' fill='%23f5cf2b'/%3E%3Crect x='19' y='16.3' width='1' height='9' fill='%2338a457'/%3E%3Crect x='20' y='16.3' width='1' height='9' fill='%232a6bd6'/%3E%3C/g%3E%3Ccircle cx='10' cy='17.5' r='5.6' fill='%23141414'/%3E%3Ccircle cx='10' cy='17.5' r='3.6' fill='%232b313d'/%3E%3Ccircle cx='10' cy='17.5' r='1.7' fill='%230b0d12'/%3E%3Ccircle cx='8.6' cy='16.1' r='.9' fill='%23ffffff' opacity='.85'/%3E%3Crect x='6' y='25' width='20' height='.9' rx='.45' fill='%23141414' opacity='.55'/%3E%3C/svg%3E") 10 17, auto; }
-#ring { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
 
-.eg-ui { position: fixed; inset: 0; pointer-events: none; display: grid;
-  grid-template-rows: auto 1fr auto; padding: max(18px, env(safe-area-inset-top)) 22px max(18px, env(safe-area-inset-bottom)); }
-.eg-ui a, .eg-ui button, .eg-ui select, .eg-head { pointer-events: auto; }
-
-.eg-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; }
-.eg-title { margin: 0; font-size: 19px; font-weight: 400; line-height: 1.1; }
-.eg-title small { display: block; font-size: 13px; color: var(--soft); margin-top: 3px; }
-.eg-head { margin: 0; text-align: center; font: 400 clamp(30px, 4.4vw, 52px)/1.15 Pacifico, cursive; user-select: none; }
+.eg-hero { display: grid; justify-items: center; text-align: center; padding: 26px 0 8px; }
+.eg-head { margin: 0; font: 400 clamp(34px, 5vw, 52px)/1.15 Pacifico, cursive; user-select: none; }
 .eg-head span { display: inline-block; }
 .eg-head::after { content: ""; display: block; height: 8px; margin: 6px auto 0; width: 100%;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'%3E%3Ccircle cx='4' cy='4' r='2.4' fill='%23f2a7b8'/%3E%3Ccircle cx='12' cy='4' r='2.4' fill='%23f6cf5f'/%3E%3Ccircle cx='20' cy='4' r='2.4' fill='%238ccbe6'/%3E%3Ccircle cx='28' cy='4' r='2.4' fill='%23a5d6a0'/%3E%3Ccircle cx='36' cy='4' r='2.4' fill='%23c2ade3'/%3E%3Ccircle cx='44' cy='4' r='2.4' fill='%23f4a06c'/%3E%3C/svg%3E") 0 50% / 48px 8px round; }
 .eg-singing .eg-head span { animation: hop .42s ease-in-out infinite alternate; }
 .eg-head span:nth-child(3n+1) { animation-delay: -.14s } .eg-head span:nth-child(3n+2) { animation-delay: -.28s }
 @keyframes hop { to { transform: translateY(-7px) rotate(-3deg); } }
-
-.eg-month { justify-self: end; font-size: clamp(26px, 3.2vw, 44px); line-height: 1; color: rgba(18,18,18,.78); transition: opacity .3s; }
-
-.eg-bottom { display: grid; justify-items: center; gap: 10px; text-align: center; }
-.eg-cap { margin: 0; font-size: 16px; max-width: 34em; min-height: 1.35em; }
-.eg-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center; }
+.eg-stage { width: 100%; height: clamp(440px, 74vh, 720px); margin-top: 4px; }
+.eg-stage canvas, .eg-view canvas { display: block; width: 100%; height: 100%; outline: none; }
+.eg-stage canvas { touch-action: pan-y; }
+.eg-view canvas { touch-action: none; }
+.eg-col { width: min(600px, calc(100% - 32px)); margin: 0 auto; }
+.eg-cap { margin: 4px 0 10px; font-size: 16px; }
+.eg-row { display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; margin-bottom: 10px; }
 .eg-t { border: 0; background: none; padding: 2px 0; font: inherit; font-size: 15px; color: var(--ink);
   text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .eg-t:hover { text-decoration-thickness: 2px; }
 .eg-t[hidden] { display: none; }
-.eg-pick { display: flex; gap: 6px; align-items: center; font-size: 15px; }
-.eg-pick select { font: inherit; font-size: 15px; color: var(--ink); background: #fff; border: 1px solid rgba(18,18,18,.25);
-  border-radius: 8px; padding: 4px 8px; }
+.eg-pick { display: inline-flex; gap: 6px; align-items: center; font-size: 15px; margin-bottom: 12px; }
+.eg-pick select { font: inherit; font-size: 15px; color: var(--ink); background: #fff; border: 1px solid rgba(18,18,18,.25); border-radius: 8px; padding: 4px 8px; }
 .eg-letter { display: inline-block; font: 500 22px/1 Caveat, cursive; color: var(--ink); text-decoration: none;
-  background: #fff1f4; border: 2px solid #f2a7b8; border-radius: 999px; padding: 7px 18px 8px;
-  box-shadow: 0 2px 0 #f2a7b8; transition: transform .15s; }
+  background: #fff1f4; border: 2px solid #f2a7b8; border-radius: 999px; padding: 7px 18px 8px; box-shadow: 0 2px 0 #f2a7b8; transition: transform .15s; }
 .eg-letter:hover { transform: translateY(-2px) rotate(-1deg); }
-.eg-hint { margin: 0; font-size: 13px; color: var(--soft); transition: opacity .6s; }
+.eg-hint { margin: 12px 0 0; font-size: 13px; color: var(--soft); transition: opacity .6s; }
 .eg-hint.gone { opacity: 0; }
-.eg-note { position: fixed; right: 12px; bottom: 10px; font-size: 11px; color: var(--soft); pointer-events: none; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 
+.eg-about { margin-top: 36px; text-align: left; }
+.eg-about .eg-dates { font-weight: 700; margin: 0 0 10px; }
+.eg-about p { margin: 0 0 14px; }
+.eg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 12px; margin: 22px auto 80px; }
+.eg-g { border: 0; padding: 0; background: none; aspect-ratio: 1571 / 1920; transition: transform .18s; }
+.eg-g img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+.eg-g:hover { transform: translateY(-3px) rotate(-1.5deg); }
+
+.eg-view { position: fixed; inset: 0; z-index: 40; background: var(--teal); opacity: 0; }
+.eg-view[hidden] { display: none; }
+.eg-exit { position: absolute; top: max(16px, env(safe-area-inset-top)); right: 20px; font-size: 18px; }
+.eg-vcap { position: absolute; left: 0; right: 0; bottom: max(26px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: 16px; pointer-events: none; }
+.eg-vhint { position: absolute; left: 0; right: 0; bottom: max(6px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: 12px; color: var(--soft); pointer-events: none; }
+.eg-note { position: fixed; right: 12px; bottom: 10px; margin: 0; font-size: 11px; color: var(--soft); pointer-events: none; z-index: 41; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 @media (max-width: 700px) {
-  .eg-ui { padding-left: 14px; padding-right: 14px; }
-  .eg-top { grid-template-columns: 1fr; justify-items: center; gap: 4px; }
-  .eg-title { display: none; }
-  .eg-month { justify-self: center; font-size: 22px; order: 2; }
+  .eg-stage { height: 66vh; }
   .eg-cap { font-size: 14px; }
-  .eg-row { gap: 8px 14px; }
-  .eg-letter { font-size: 20px; }
+  .eg-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .eg-note { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .eg-singing .eg-head span { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .eg-singing .eg-head span { animation: none; } .eg-g, .eg-letter { transition: none; } }
 </style>
 </head>
 <body>
-<canvas id="ring" tabindex="0" aria-label="The year of birthday Polaroids, a ring you can turn. Use the arrow keys to move a day, Enter to hear Happy Birthday."></canvas>
-<div class="eg-ui">
-  <div class="eg-top">
-    <p class="eg-title">Every Day is a Gift<small>22 September 2012 to 21 September 2013</small></p>
-    <h1 class="eg-head" title="Happy Birthday!!!"><span>H</span><span>a</span><span>p</span><span>p</span><span>y</span><span>&nbsp;</span><span>B</span><span>i</span><span>r</span><span>t</span><span>h</span><span>d</span><span>a</span><span>y</span><span>!</span><span>!</span><span>!</span></h1>
-    <div class="eg-month" aria-hidden="true"></div>
-  </div>
-  <div></div>
-  <div class="eg-bottom">
+<header class="eg-hero">
+  <h1 class="eg-head" title="Happy Birthday!!!"><span>H</span><span>a</span><span>p</span><span>p</span><span>y</span><span>&nbsp;</span><span>B</span><span>i</span><span>r</span><span>t</span><span>h</span><span>d</span><span>a</span><span>y</span><span>!</span><span>!</span><span>!</span></h1>
+  <div class="eg-stage"><canvas id="ring" tabindex="0" aria-label="Today’s Polaroid. Drag sideways or use the arrow keys to move through the year; Enter opens it full screen."></canvas></div>
+  <div class="eg-col">
     <p class="eg-cap" aria-live="polite"></p>
     <div class="eg-row">
       <button class="eg-t eg-now" type="button" hidden>Today’s Polaroid</button>
       <button class="eg-t eg-play" type="button">Flip through the year</button>
-      <label class="eg-pick">When is your birthday?
-        <select id="eg-m" aria-label="Month"></select><select id="eg-d" aria-label="Day"></select>
-      </label>
+      <button class="eg-t eg-year" type="button" aria-pressed="false">See the whole year</button>
     </div>
-    <a class="eg-letter" href="#" target="_blank" rel="noopener">Write a birthday letter</a>
-    <p class="eg-hint">Drag to turn the year. Tap a Polaroid to bring it forward, then hover or tap it for a song.</p>
+    <label class="eg-pick">When is your birthday?
+      <select id="eg-m" aria-label="Month"></select><select id="eg-d" aria-label="Day"></select>
+    </label>
+    <div><a class="eg-letter" href="#" target="_blank" rel="noopener">Write a birthday letter</a></div>
+    <p class="eg-hint">Drag sideways on the Polaroid to move through the days. Tap one in the grid to open it big.</p>
   </div>
+</header>
+<main class="eg-col">
+  <section class="eg-about">
+    <p class="eg-dates">September 22nd, 2012 – September 21st, 2013</p>
+    <p>Over one year I photographed people on their birthdays, one Polaroid for each day of the calendar. A birthday is the one day that belongs to you alone, and it is also shared with millions of strangers.</p>
+    <p>Each portrait marks the day someone arrived in the world. Together they make a year of people: a reminder that we all begin the same way, that none of us stays forever, and that every day we get is a gift.</p>
+  </section>
+  <section class="eg-grid" aria-label="All 365 Polaroids, 22 September 2012 to 21 September 2013"></section>
+</main>
+<div class="eg-view" hidden role="dialog" aria-label="Every Day is a Gift, one Polaroid at a time">
+  <button class="eg-t eg-exit" type="button">Exit</button>
+  <p class="eg-vcap" aria-live="polite"></p>
+  <p class="eg-vhint">Scroll or swipe to move through the days</p>
 </div>
 <p class="eg-note">Preview · not on the site yet</p>
 <script type="module" src="app.js"></script>
