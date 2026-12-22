@@ -1,0 +1,35 @@
+/* the year in 3D (eg3): today's Polaroid in the middle, the ring of the year round it, the page's controls below */
+#eg:not([hidden]){display:flex;flex-direction:column;align-items:center;text-align:center;--egw:min(100%,520px)}
+#eg .eg-v{display:contents}
+#eg h2,#eg.eg-for h2{width:fit-content;max-width:min(100%,640px);margin:0 auto .1em}
+#eg .eg-stage{order:1;position:relative;width:100%;height:clamp(440px,74vh,720px);display:grid;place-items:center}
+#eg .eg-stage .eg-p{height:66%;width:auto;background:none;transition:opacity .25s}
+#eg .eg-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;opacity:0;touch-action:pan-y}
+#eg.eg3-on .eg-stage canvas{opacity:1}
+#eg.eg3-on .eg-stage .eg-p{visibility:hidden}
+#eg .eg-stage canvas:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+#eg>.eg-lt{order:2;text-align:left;margin-top:.4em}
+#eg>.eg-fr{order:3}
+#eg>.eg-cap{order:4;margin:.3em 0 .5em}
+#eg .eg-k{order:5;justify-content:center;min-height:2.3em;margin:0 0 .5em}
+#eg>.eg-q{order:6;justify-content:center}
+#eg>.eg-a{order:7;justify-content:center}
+#eg>.eg-f{order:8;width:100%;box-sizing:border-box;text-align:left}
+#eg>.eg-hint{order:9;font-size:13px;line-height:1.4;color:var(--mute);margin:1em 0 0;transition:opacity .6s}
+#eg>.eg-hint.gone{opacity:0}
+#eg:not(.eg3-off) .eg-tl,#eg:not(.eg3-off) .eg-sc,#eg:not(.eg3-off) .eg-play,#eg.eg3-off .eg-hint{display:none!important}
+#eg.eg3-off .eg-k{width:var(--egw)}
+#eg .eg-hop{display:inline-block}
+#eg.eg-singing .eg-hop{animation:eghop .42s ease-in-out infinite alternate}
+#eg .eg-hop:nth-child(3n+1){animation-delay:-.14s}#eg .eg-hop:nth-child(3n+2){animation-delay:-.28s}
+@keyframes eghop{to{transform:translateY(-7px) rotate(-3deg)}}
+.eg-view{position:fixed;inset:0;z-index:2147482000;opacity:0;touch-action:none;overscroll-behavior:contain}
+.eg-view[hidden]{display:none}
+.eg-view canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}
+.eg-view .eg-exit{position:absolute;top:max(14px,env(safe-area-inset-top));right:18px;margin:0;padding:8px 4px;border:0;border-radius:4px;background:none;color:inherit;font:inherit;font-size:18px;line-height:1.2;text-decoration:underline;text-underline-offset:3px;cursor:inherit}
+.eg-view .eg-exit:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.eg-view .eg-vcap,.eg-view .eg-vhint{position:absolute;left:12px;right:12px;margin:0;text-align:center;color:inherit;pointer-events:none}
+.eg-view .eg-vcap{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 20px);font-size:16px;line-height:1.35}
+.eg-view .eg-vhint{bottom:max(8px,env(safe-area-inset-bottom));font-size:12px;line-height:1.3;opacity:.62}
+@media (max-width:700px){#eg .eg-stage{height:66vh}#eg .eg-stage .eg-p{width:80%;height:auto}}
+@media (prefers-reduced-motion:reduce){#eg.eg-singing .eg-hop{animation:none}}
