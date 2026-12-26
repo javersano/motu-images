@@ -91,7 +91,7 @@ body.p .look{bottom:calc(env(safe-area-inset-bottom) + 196px)}
 const $=i=>document.getElementById(i),U=2**24,MN="January February March April May June July August September October November December".split(" ");
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* ---------- the year ---------- */
-const SAY={"On the subway":"on the subway","BQE":"on the BQE","East River":"by the East River","Hudson River waterfront":"by the Hudson River","Gallery in Chelsea":"in a Chelsea gallery","Cable car no. 9, San Francisco":"on cable car no. 9, San Francisco","The Bronx":"in the Bronx","Greenlawn Cemetery":"Greenlawn Cemetery"};
+const SAY={"On the subway":"on the subway","BQE":"on the BQE","East River":"by the East River","Hudson River waterfront":"by the Hudson River","Gallery in Chelsea":"in a Chelsea gallery","Cable car no. 9, San Francisco":"on cable car no. 9, San Francisco","The Bronx":"in the Bronx","Woodlawn Cemetery":"Woodlawn Cemetery, the Bronx"};
 const THE=/^(East Village|West Village|Bronx)$/,IN=l=>/ Side$/.test(l)?"on the "+l:l==="Long Island"?"on Long Island":l==="Flatiron"?"in the Flatiron District":THE.test(l)?"in the "+l:"in "+l;
 const DAY=DAYS.days.map((d,i)=>{const n=i+1,t=new Date(2012,8,21+n);return{n,label:d[0],x:d[1],y:d[2],p:d[3],home:d[4],m:t.getMonth(),d:t.getDate(),yr:t.getFullYear(),
   say:d[4]?(d[0]==="Prospect Park"?"at home near Prospect Park":"at home "+IN(d[0])):SAY[d[0]]||(d[3]==="e"?d[0]:d[3]==="s"?"somewhere on "+d[0]:IN(d[0]))}});
