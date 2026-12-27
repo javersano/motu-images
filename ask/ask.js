@@ -166,7 +166,7 @@ function begin() {
   let wave0 = 0
   function go() { if (going) return; going = true; requestAnimationFrame(function f(ms) { if (document.hidden || !seen) { going = false; return } const lively = mood !== 'idle' || player.on || waving(); if (ms - last > (calm ? 1e9 : lively ? 50 : 160)) { last = ms; draw(ms) } requestAnimationFrame(f) }) }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) go() }); addEventListener('resize', () => draw(performance.now()))
-  const hello = () => { draw(1500); go(); if (saved.open && LOG.length && !small()) { open(true); return } if (saved.met) return; store({ met: 1 }); setTimeout(() => { if (!$('talk').hidden) return; wave0 = performance.now() + 5200; $('hey').hidden = false; $('him').classList.add('up'); setTimeout(() => { $('hey').hidden = true; $('him').classList.remove('up') }, 9000) }, 1600) }
+  const hello = () => { draw(1500); go(); if (saved.open && LOG.length && innerWidth >= 1100) { open(true); return } if (saved.met) return; store({ met: 1 }); setTimeout(() => { if (!$('talk').hidden) return; wave0 = performance.now() + 5200; $('hey').hidden = false; $('him').classList.add('up'); setTimeout(() => { $('hey').hidden = true; $('him').classList.remove('up') }, 9000) }, 1600) }
   if (ME.ok) hello(); else ME.ready = hello
   // out of the way while a map or the chess board fills the screen
   setInterval(() => { const full = !!document.querySelector('.ja-mapv.full, :popover-open') || !!document.fullscreenElement; if (full === seen) { seen = !full; host.style.display = full ? 'none' : ''; if (seen) go() } }, 700)
