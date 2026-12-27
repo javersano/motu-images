@@ -222,7 +222,7 @@ const waist=n=>{const a=rest(n-1),b=rest(n);return[a,Math.max(low(),Math.min(a,b
 function way(n,u){const q=GO[n-1];if(!q.len)return{x:DAY[n-1].x,y:DAY[n-1].y};const air=ME.air[q.by[0][0]],h=4*u*(1-u)*(air?.15:q.bend)*q.len;return{x:q.a.x+q.dx*u+(air?0:-q.dy/q.len*h),y:q.a.y+q.dy*u-(air?h:-q.dx/q.len*h)}}
 const soft=u=>u*u*(3-2*u),ride=(n,u)=>{for(const[m,e]of GO[n-1].by)if(u<=e)return m;return"W"};
 /* ---------- one unbroken line through the journey: where he is, how high the camera is and how fast they go all come from it ---------- */
-let LN=null;const TEMPO={W:[118,1500,3400],S:[165,1500,3200],C:[90,2400,3600],A:[130,3200,4600],H:[150,3200,4400],F:[190,3900,5800],B:[140,2600,4600],U:[200,1900,3600],M:[150,2300,4400],D:[175,2000,3900]};
+let LN=null;const TEMPO={W:[118,1500,3900],S:[165,1500,3200],C:[90,2400,3600],A:[130,3200,4600],H:[150,3200,4400],F:[190,3900,5800],B:[140,2600,4600],U:[200,1900,3600],M:[150,2300,4400],D:[175,2000,3900]};
 const ramp=x=>x<=-1?0:x>=1?1:.5+.5*x+Math.sin(Math.PI*x)/(2*Math.PI),WIDE=1250,AHEAD=[[-300,.05],[0,.09],[300,.13],[600,.16],[900,.17],[1200,.15],[1500,.12],[1800,.08],[2100,.05]];
 function line(){const key=W+"x"+H;if(LN&&LN.key===key)return LN;REST.length=0;const S=[0,0],E=[0],D=[0,0],OUT=[0],RZ=[0],CH=[],cutAt=n=>false;
   for(let n=1;n<=N;n++)RZ[n]=rest(n);const most=2.4;for(let n=2;n<=N;n++)if(!cutAt(n))RZ[n]=Math.min(RZ[n],RZ[n-1]+most);for(let n=N-1;n>0;n--)if(!cutAt(n+1))RZ[n]=Math.min(RZ[n],RZ[n+1]+most);
