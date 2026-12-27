@@ -115,6 +115,8 @@ function begin() {
   <button id="hey" type="button" hidden>Hey, ask me about the work</button><button id="him" type="button" aria-expanded="false" aria-controls="talk" aria-label="Talk with paper Justin"><canvas></canvas></button></div>`
   const $ = (id) => root.getElementById(id), all = root.querySelector('.all'), c = $('him').firstChild, g = c.getContext('2d')
   document.body.append(host)
+  // phones: the 2027 / Day / Night switch sits at the top of the page beside Menu, so it never lands on him or on the words
+  const sw = el('style'); sw.textContent = '@media (max-width:640px){.ja-gm{position:absolute!important;top:12px!important;right:12px!important;bottom:auto!important;left:auto!important}body:has(#mobileNav.menu-open) .ja-gm,body:has(#mobileNav.menu-open) .ja-gm button{color:#fff!important;border-color:#fff8!important}}'; document.head.append(sw)
   // his handwriting in the colour mode, plain letters in Day and Night, like the rest of the site
   const dress = () => { const a = document.querySelector('#headerWrapper nav a, #headerWrapper a, nav a') || document.body; host.style.setProperty('--font', getComputedStyle(a).fontFamily); host.style.setProperty('--cur', getComputedStyle(document.body).cursor) }
   dress(); const mo = new MutationObserver(() => setTimeout(dress, 50)); for (const n of [document.documentElement, document.body]) mo.observe(n, { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] }); setTimeout(dress, 2500)
