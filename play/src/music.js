@@ -145,6 +145,8 @@ class Music {
     this.index = Number.isInteger(saved.index) ? saved.index % SETS[this.mode].length : 0
     this.on = false
     this.audio = new Audio()
+    // the piano dips while paper Justin is talking
+    addEventListener('ja-voice', (e) => { if (!this.audio.paused) this.fadeTo(e.detail ? VOLUME * 0.18 : VOLUME) })
     this.audio.preload = 'none'
     this.audio.volume = 0
 
