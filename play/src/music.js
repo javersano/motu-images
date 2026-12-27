@@ -312,3 +312,4 @@ if (!document.querySelector('[data-ja-music]')) {
   else new Music()
 }
 /* the travelling maps on the project pages */if(/^\/(everydayisagift|moments-of-the-unknown|twinflames|smokeandmirrors)\/?$/i.test(location.pathname))import("https://images.justinaversano.com/map/travel.js").catch(()=>{});
+/* paper Justin in the corner: ask him about the work */addEventListener("load",()=>setTimeout(()=>import("https://images.justinaversano.com/ask/ask.js").catch(()=>{}),900));if(document.readyState==="complete")setTimeout(()=>import("https://images.justinaversano.com/ask/ask.js").catch(()=>{}),900);
