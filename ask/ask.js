@@ -2,8 +2,9 @@
 // The thinking happens in an ElevenLabs agent ("Ask Justin") that only talks to this site and has a daily limit.
 // What he can't answer is saved there, and Justin answers it later in his private form.
 import ME from './me.js'
-const AGENT = 'agent_1801mavxyctzf53s26dv39n7k5gc'
-const VOICE = false // spoken answers: tested and ready, turned on once his own voice is in the same ElevenLabs account
+// He lives in Justin's own ElevenLabs account (justin@), where Justin's voice is. If that account runs out for the day, the first one, typed only, steps in.
+const AGENT = 'agent_1401mawt554cf638s2jne5c8h8d9', SPARE = 'agent_1801mavxyctzf53s26dv39n7k5gc'
+const VOICE = true
 const AT = new URL('./', import.meta.url).href, SITE = 'https://www.justinaversano.com', KEY = 'ja-ask', MOST = 30
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, small = () => innerWidth < 700
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
@@ -32,11 +33,11 @@ const TOOLS = {
 }
 
 /* ---------- the line to him ---------- */
-let ws = null, ready = null, turn = null, mood = 'idle', idleT = 0, sound = VOICE && saved.sound !== false
+let ws = null, ready = null, turn = null, mood = 'idle', idleT = 0, spare = false, sound = VOICE && saved.sound !== false
 function hang() { clearTimeout(idleT); const w = ws; ws = ready = null; if (w && w.readyState < 2) w.close() }
 function dial() {
   if (ready) return ready
-  const w = ws = new WebSocket('wss://api.elevenlabs.io/v1/convai/conversation?agent_id=' + AGENT)
+  const w = ws = new WebSocket('wss://api.elevenlabs.io/v1/convai/conversation?agent_id=' + (spare ? SPARE : AGENT))
   return ready = new Promise((ok, no) => {
     const late = setTimeout(() => { no(new Error('late')); w.close() }, 12000)
     w.onopen = () => w.send(JSON.stringify({ type: 'conversation_initiation_client_data', conversation_config_override: { conversation: { text_only: !sound } } }))
@@ -86,8 +87,9 @@ function answer(q, show) {
 const player = { rate: 16000, at: 0, ctx: null, live: new Set(),
   wake() { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume() },
   add(b64) { if (!this.ctx) return; const s = atob(b64), n = s.length >> 1, f = new Float32Array(n); for (let i = 0; i < n; i++) { let v = s.charCodeAt(i * 2) | s.charCodeAt(i * 2 + 1) << 8; if (v > 32767) v -= 65536; f[i] = v / 32768 }
-    const b = this.ctx.createBuffer(1, n, this.rate), src = this.ctx.createBufferSource(); b.copyToChannel(f, 0); src.buffer = b; src.connect(this.ctx.destination); this.at = Math.max(this.at, this.ctx.currentTime + 0.06); src.start(this.at); this.at += b.duration; this.live.add(src); src.onended = () => { this.live.delete(src); if (!this.live.size && !turn) sleepSoon() } },
-  hush() { for (const s of this.live) { try { s.stop() } catch {} } this.live.clear(); this.at = 0 }, get on() { return this.live.size > 0 } }
+    const b = this.ctx.createBuffer(1, n, this.rate), src = this.ctx.createBufferSource(); b.copyToChannel(f, 0); src.buffer = b; src.connect(this.ctx.destination); this.at = Math.max(this.at, this.ctx.currentTime + 0.06); src.start(this.at); this.at += b.duration; if (!this.live.size) this.tell(true); this.live.add(src); src.onended = () => { this.live.delete(src); if (!this.live.size) { this.tell(false); if (!turn) sleepSoon() } } },
+  tell(on) { dispatchEvent(new CustomEvent('ja-voice', { detail: on })) }, // the piano on the page dips while he talks
+  hush() { for (const s of this.live) { try { s.stop() } catch {} } if (this.live.size) this.tell(false); this.live.clear(); this.at = 0 }, get on() { return this.live.size > 0 } }
 const sleepSoon = () => { clearTimeout(idleT); idleT = setTimeout(hang, sound ? 15000 : 90000) } // no line stays open while nobody talks
 
 /* ---------- the corner ---------- */
@@ -97,13 +99,13 @@ const CSS = `:host{all:initial;position:fixed;right:0;bottom:0;z-index:214748000
 #him{position:fixed;right:10px;bottom:0;width:128px;height:150px;border:0;background:none;padding:0;margin:0;transition:transform .45s cubic-bezier(.2,1.3,.4,1)}#him canvas{display:block;width:100%;height:100%;pointer-events:none}#him:hover{transform:translateY(-5px)}#him:focus-visible{outline-offset:-4px}
 #hey{position:fixed;right:122px;bottom:98px;max-width:210px;border:0;margin:0;text-align:left;line-height:1.18;background:var(--paper);padding:9px 16px 10px;font-size:19px;filter:drop-shadow(0 4px 8px #0003);clip-path:polygon(0 6%,49% 0,100% 4%,99% 72%,101% 100%,88% 95%,1% 97%);animation:in .5s cubic-bezier(.2,1.3,.4,1) both}@keyframes in{from{transform:translateY(14px) rotate(3deg);opacity:0}}
 #talk{position:fixed;right:122px;bottom:22px;width:min(420px,calc(100vw - 150px));height:min(590px,calc(100vh - 60px));display:flex;flex-direction:column;background:var(--paper);filter:drop-shadow(0 12px 26px #0004);clip-path:polygon(.6% .4%,50% 0,99.4% .5%,100% 50%,99.2% 99.6%,48% 100%,.4% 99.4%,0 47%);animation:in .35s ease-out both}
-.bar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:15px 20px 8px}.bar b{font-size:25px;line-height:1.1;font-weight:700}.bar small{display:block;font-size:15px;line-height:1.25;font-weight:400;opacity:.78;margin-top:3px;max-width:23em}.bar div{display:flex;gap:14px}
-.plain{border:0;background:none;padding:4px 2px;min-height:40px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.bar{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:0 12px;padding:15px 20px 8px}.bar b{font-size:24px;line-height:1.1;font-weight:700}.bar small{display:block;font-size:15px;line-height:1.25;font-weight:400;opacity:.78;flex:0 0 100%;max-width:100%}.bar div{display:flex;gap:12px;font-size:18px}
+.plain{border:0;background:none;padding:0 2px 6px;min-height:36px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
 #log{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#0003 transparent;overscroll-behavior:contain;padding:6px 20px 12px;display:flex;flex-direction:column;gap:13px}.me,.you{max-width:90%;overflow-wrap:anywhere;white-space:pre-wrap}.me{align-self:flex-start}.you{align-self:flex-end;background:var(--sea);padding:7px 14px 8px;clip-path:polygon(0 5%,100% 0,98.6% 100%,1.4% 95%)}.me a{color:var(--deep);text-underline-offset:3px;cursor:inherit}
 #chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 12px}#chips button{border:2px solid var(--ink);background:none;padding:4px 12px 5px;font-size:18px;min-height:40px;text-align:left;line-height:1.15}#chips button:hover{background:var(--ink);color:#fff}
 #ask{display:flex;gap:10px;margin:0;padding:10px 16px calc(15px + env(safe-area-inset-bottom));border-top:2px solid var(--rule)}#ask input{flex:1;min-width:0;border:0;background:none;height:44px;padding:0 6px;font-size:20px}#ask input:focus-visible{outline-width:2px;outline-offset:0}#ask input::placeholder{color:#555;opacity:1}#send{border:2px solid var(--ink);background:var(--ink);color:#fff;padding:4px 18px;min-height:44px}#send:disabled{opacity:.45}
 @media (max-width:1080px){#him{width:106px;height:124px;right:4px}#hey{right:98px;bottom:80px}#talk{right:104px;width:min(420px,calc(100vw - 124px))}}@media (max-width:699px){#him{width:84px;height:98px;right:2px;transform:translateY(38px)}#him.up,.on #him{transform:none}#him:hover{transform:translateY(38px)}#him.up:hover{transform:none}#hey{right:78px;bottom:52px;font-size:18px;max-width:170px;padding:8px 13px 9px}
-#talk{left:0;right:0;bottom:var(--kb,0px);width:100%;height:min(74vh,600px,calc(var(--vh,100vh) - 96px));clip-path:polygon(0 .7%,30% 0,64% .6%,100% .1%,100% 100%,0 100%)}.on #him{bottom:calc(min(74vh,600px,calc(var(--vh,100vh) - 96px)) + var(--kb,0px) - 5px)}}
+.bar{padding:14px 16px 6px}.bar b{font-size:23px}#talk{left:0;right:0;bottom:var(--kb,0px);width:100%;height:min(74vh,600px,calc(var(--vh,100vh) - 96px));clip-path:polygon(0 .7%,30% 0,64% .6%,100% .1%,100% 100%,0 100%)}.on #him{bottom:calc(min(74vh,600px,calc(var(--vh,100vh) - 96px)) + var(--kb,0px) - 5px)}}
 @media (prefers-reduced-motion:reduce){#him{transition:none}#hey,#talk{animation:none}}`
 const PAGES = { collect: '/available-artwork', contact: '/contact', press: '/press', book: '/shop/tarot', nft: '/nft', 'twin flames': '/twinflames', 'smoke and mirrors': '/smokeandmirrors', atlas: '/atlas', 'every day is a gift': '/everydayisagift', cognition: '/cognition', 'moments of the unknown': '/moments-of-the-unknown' }
 const LINK = /((?:Collect|Contact|Press|Book|NFT|Twin Flames|Smoke and Mirrors|Atlas|Every Day is a Gift|Cognition|Moments of the Unknown) page)/gi
@@ -111,7 +113,7 @@ const FIRST = { '/twinflames': 'What is Twin Flames about?', '/smokeandmirrors':
 
 function begin() {
   const host = el('div'), root = host.attachShadow({ mode: 'open' }); host.setAttribute('data-ja-ask', '')
-  root.innerHTML = `<style>${CSS}</style><div class="all"><section id="talk" hidden aria-label="Talk with the AI version of Justin"><div class="bar"><b>Justin, sort of<small>An AI version of me. Chats are saved so the real me can answer what I can’t.</small></b><div><button class="plain" type="button" id="snd" hidden></button><button class="plain" type="button" id="bye">Close</button></div></div><div id="log" aria-live="polite"></div><div id="chips"></div><form id="ask"><input id="q" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Ask about the work" aria-label="Your question"><button id="send" type="submit">Ask</button></form></section>
+  root.innerHTML = `<style>${CSS}</style><div class="all"><section id="talk" hidden aria-label="Talk with the AI version of Justin"><div class="bar"><b>Justin, sort of</b><div><button class="plain" type="button" id="snd" hidden></button><button class="plain" type="button" id="bye">Close</button></div><small>An AI version of me, voice included. Chats are saved so the real me can answer what I can’t.</small></div><div id="log" aria-live="polite"></div><div id="chips"></div><form id="ask"><input id="q" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="Ask about the work" aria-label="Your question"><button id="send" type="submit">Ask</button></form></section>
   <button id="hey" type="button" hidden>Hey, ask me about the work</button><button id="him" type="button" aria-expanded="false" aria-controls="talk" aria-label="Talk with paper Justin"><canvas></canvas></button></div>`
   const $ = (id) => root.getElementById(id), all = root.querySelector('.all'), c = $('him').firstChild, g = c.getContext('2d')
   document.body.append(host)
@@ -133,7 +135,7 @@ function begin() {
     line('you', q); note(0, q); const b = line('me', '…'); mood = 'think'
     const show = (t) => { if (!t.trim()) return; mood = 'talk'; const L = $('log'), low = L.scrollHeight - L.scrollTop - L.clientHeight < 70; link(t.trim(), b); if (low) L.scrollTop = 1e6 }
     try {
-      let t; try { t = await answer(q, show) } catch (e) { if (e.message === 'closed' && !/limit|quota|allow|origin|exceed/i.test(e.why || '')) { hang(); t = await answer(q, show) } else throw e }
+      let t; try { t = await answer(q, show) } catch (e) { if (e.message === 'closed' && !/limit|quota|allow|origin|exceed/i.test(e.why || '')) { hang(); t = await answer(q, show) } else if (!spare && e.message === 'closed') { hang(); spare = true; sound = false; $('snd').hidden = true; t = await answer(q, show) } else throw e }
       show(t); note(1, t.trim())
     } catch (e) {
       LOG.pop(); store({ log: LOG.slice(-14) }); hang()
