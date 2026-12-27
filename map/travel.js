@@ -3,7 +3,7 @@
 // The maps are pages of their own at images.justinaversano.com/map/<name>/, loaded only when the frame is about to be seen.
 const AT = 'https://images.justinaversano.com', here = location.pathname.replace(/\/+$/, '').toLowerCase()
 const PAGES = {
-  '/everydayisagift': { map: 'everydayisagift', say: 'See where every Polaroid was taken', alt: 'Map of New York with birthday Polaroids where they were taken', before: () => document.querySelector('.sqs-gallery-block-grid')?.closest('.sqs-block') },
+  '/everydayisagift': { map: 'everydayisagift', say: 'Walk the year of birthdays with me', alt: 'Map of New York with birthday Polaroids where they were taken', before: () => document.querySelector('.sqs-gallery-block-grid')?.closest('.sqs-block') },
   '/moments-of-the-unknown': { map: 'momentsoftheunknown', say: 'Travel the 366 days with me', alt: 'World map with a Super 8 still where each day was filmed', after: /^April 8th, 2023/ },
   '/twinflames': { map: 'twinflames', say: 'Travel to all 100 sets of twins with me', alt: 'Map with the portraits of twins where they were photographed', after: /^May 28th, 2017/ },
   '/smokeandmirrors': { map: 'smokeandmirrors', say: 'Travel to all 78 cards with me', alt: 'Black and white map with tarot Polaroids where they were photographed', after: /^August 7th, 2018/ },
