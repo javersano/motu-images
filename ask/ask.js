@@ -3,7 +3,7 @@
 // What he can't answer is saved there, and Justin answers it later in his private form.
 import ME from './me.js'
 const AGENT = 'agent_1801mavxyctzf53s26dv39n7k5gc'
-const VOICE = false || new URLSearchParams(location.search).has('askvoice') // spoken answers, once his own voice is there
+const VOICE = false // spoken answers: tested and ready, turned on once his own voice is in the same ElevenLabs account
 const AT = new URL('./', import.meta.url).href, SITE = 'https://www.justinaversano.com', KEY = 'ja-ask', MOST = 30
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, small = () => innerWidth < 700
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e }
