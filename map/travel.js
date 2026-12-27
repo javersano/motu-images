@@ -11,7 +11,7 @@ const PAGES = {
 const page = PAGES[here]
 const editing = () => { try { return top !== self && /^\/config/.test(top.location.pathname) } catch { return false } }
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e }
-const CSS = `.ja-map{position:relative;box-sizing:border-box;width:calc(100% - 34px);margin:4px 17px 30px;aspect-ratio:16/10;max-height:min(80vh,780px);overflow:hidden;background:#1f434c}
+const CSS = `.ja-map{position:relative;box-sizing:border-box;width:calc(100% - 34px);margin:4px 17px 30px;aspect-ratio:16/10;min-height:430px;max-height:max(430px,min(80vh,780px));overflow:hidden;background:#1f434c}
 .ja-map.bw{background:#0c0c0c}
 .ja-mapv{display:block!important;position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:inherit;overflow:hidden;overscroll-behavior:contain}
 .ja-mapv.full{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:2147482000;background:#1f434c}.bw .ja-mapv.full{background:#0c0c0c}
@@ -21,7 +21,7 @@ const CSS = `.ja-map{position:relative;box-sizing:border-box;width:calc(100% - 3
 .ja-map button span{position:absolute;left:18px;top:14px;right:60px}
 .ja-map button svg{position:absolute;right:16px;top:14px;width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 .ja-map button:hover svg{transform:scale(1.16)}.ja-map button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
-@media (max-width:700px){.ja-map{width:100%;margin:0 0 22px;aspect-ratio:4/5;max-height:none}}
+@media (max-width:700px){.ja-map{width:100%;margin:0 0 22px;aspect-ratio:4/5;min-height:0;max-height:none}}
 @media (prefers-reduced-motion:reduce){.ja-mapv img,.ja-map button svg{transition:none}}`
 
 function put(spot, how) {
