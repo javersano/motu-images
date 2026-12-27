@@ -311,3 +311,4 @@ if (!document.querySelector('[data-ja-music]')) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => new Music())
   else new Music()
 }
+/* the travelling maps on the project pages */if(/^\/(everydayisagift|moments-of-the-unknown|twinflames|smokeandmirrors)\/?$/i.test(location.pathname))import("https://images.justinaversano.com/map/travel.js").catch(()=>{});
