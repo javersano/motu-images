@@ -174,7 +174,7 @@ let PLAN0=null;function sketch(c){const keep=[cx,cy,z,base,bg,bs],q=[],real=bk,f
   try{paint()}finally{const b=bs;[cx,cy,z,base,bg,bs]=keep;PLAN0=b}return{q,i:0,bs:{...PLAN0,names}}}
 // a whole picture of the ground at once, for the first moment of the ride
 function whole(){const p=sketch({x:cx,y:cy,z});for(const c of p.q)if(c[2])bk[c[0]]=c[1];else bk[c[0]](...c[1]);[base,spare]=[spare,base];[bg,bk]=[bk,bg];bs=GB=p.bs;GP=null;FADE=0}
-const SAYS=new Map(),WORDS=new Map();let said=0;
+const SAYS=new Map(),WORDS=new Map();let said=0;document.fonts.load('700 24px Hand').then(()=>{WORDS.clear();want=true}).catch(()=>{});document.fonts.addEventListener('loadingdone',()=>{WORDS.clear();want=true});
 function says(now){const L=GB&&GB.names,e=1-Math.exp(-Math.min(60,now-said)/130),s=k()*R;said=now;if(!L){SAYS.clear();return}for(const[t,o]of L){const c=SAYS.get(t);if(!c)SAYS.set(t,{...o,on:0,fs:+/([0-9.]+)px/.exec(o.font)[1]});else{c.to=o;c.a=o.a}}
   for(const[t,c]of SAYS){const o=L.get(t);c.on+=((o?1:0)-c.on)*e;if(!o&&c.on<.02){SAYS.delete(t);continue}if(o){c.x+=turn(o.x-c.x)*e;c.y+=(o.y-c.y)*e;c.fs+=(+/([0-9.]+)px/.exec(o.font)[1]-c.fs)*e}
     let w=WORDS.get(t);if(!w){const f=c.fs,m=document.createElement('canvas'),q=m.getContext('2d'),font=c.font;q.font=font;const tw=Math.ceil(q.measureText(t).width+f*1.4),th=Math.ceil(f*2.4);m.width=tw;m.height=th;q.font=font;q.textAlign='center';q.textBaseline='middle';q.fillStyle=c.fill;if(c.sh){q.shadowBlur=c.sh;q.shadowColor=c.sc}q.fillText(t,tw/2,th/2);if(c.sh)q.fillText(t,tw/2,th/2);WORDS.set(t,w={m,f})}
