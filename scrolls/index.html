@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Tarot Scrolls handover</title>
+<style>
+@font-face{font-family:Hand;src:url(../map/twinflames/AversanoHand-Bold.woff2) format("woff2");font-display:swap}
+:root{--ink:#161616;--soft:#5d5d5d;--line:#dcdcdc;--teal:#85ced1;--bg:#fff;--bad:#a3271d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:35rem;margin:0 auto;padding:clamp(28px,8vw,72px) 22px 60px}
+h1{font:400 clamp(38px,10vw,58px)/1.02 Hand,cursive;margin:0 0 18px;text-wrap:balance}
+p{margin:0 0 16px;max-width:34rem}
+.meter{margin:32px 0 26px}
+.count{font-variant-numeric:tabular-nums;margin:0 0 8px;font-weight:600}
+.bar{height:14px;border-radius:7px;background:#ededed;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .6s}
+button,.btn{font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;color:var(--ink);background:var(--teal);border:0;border-radius:10px;padding:17px 22px;min-height:54px;width:100%;cursor:pointer;text-align:center;text-decoration:none;display:block;margin:0 0 10px}
+button:hover:not(:disabled),.btn:hover{filter:brightness(.95)}
+button:disabled{background:#ededed;color:#777;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#say{min-height:1.6em;margin:14px 0 0}#say.bad{color:var(--bad)}
+ol{padding-left:1.3em;margin:0 0 16px}li{margin:0 0 6px}
+details{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:15.5px;color:var(--soft)}
+summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:17px}
+details p{margin:12px 0 0}code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+a{color:inherit}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body><main>
+<h1>Tarot Scrolls handover</h1>
+<p>775 of Justin Aversano's Tarot Scrolls were minted from gabba.eth, so only that wallet can update their details. This page passes that right to Justin.</p>
+<p>No scroll moves and nobody's ownership changes. It takes four approvals in your wallet.</p>
+<div class="meter"><p class="count" id="count" aria-live="polite">Reading the blockchain…</p><div class="bar"><i id="bar"></i></div></div>
+<div id="act"><button id="go" disabled>One moment…</button></div>
+<p id="say" role="status" aria-live="polite"></p>
+<details><summary>What your wallet will show</summary>
+<p>Each approval calls <code>proxyAssert</code> on <code>0x8A89793da42192Ec18D71b41B42B93355e6B3fC8</code>. That is the helper contract OpenSea made for gabba.eth in 2021, and only gabba.eth can use it this way. It lets one approval cover about 194 scrolls. Your wallet may not recognize it and may show a warning.</p>
+<p>The value is always 0 ETH. You pay only the network fee, shown before each approval.</p>
+<p>The only thing it does is <code>setCreator</code> on OpenSea's shared contract, naming Justin's wallet, justinaversano.eth: <code>0x799e1fe921d587d7c956e73e95ff6103dc3e7883</code>. After that, gabba.eth can no longer edit those scrolls, and only Justin could hand them back.</p>
+<p>If gabba.eth is on a Ledger, turn on blind signing in its Ethereum app first.</p></details>
+<details><summary>Staying safe</summary><p>This page never asks for a private key or recovery phrase. If anything ever does, close it. If you're unsure about this link, call Justin first.</p></details>
+</main><script>
+"use strict";
+const IX=[695,694,693,692,691,1163,1093,1249,1015,690,773,772,771,770,769,1169,1099,1255,1021,768,747,748,746,745,744,1167,1097,1253,1019,737,146,147,148,149,150,1162,1092,1248,1014,145,1,40,58,54,51,1161,1091,1247,1013,332,124,125,126,127,128,1166,1096,1252,1018,129,429,428,427,426,425,1168,1098,1254,1020,344,713,714,715,716,717,1159,1089,1245,1011,743,571,570,569,568,567,1153,1087,1243,1009,563,518,519,520,522,521,1165,1095,1251,1017,517,459,458,457,456,455,1183,1105,1261,1027,454,539,540,538,537,536,1124,1086,1242,1008,535,685,686,687,688,689,1164,1094,1250,1016,684,626,630,629,628,627,1110,1084,1240,1006,625,331,39,195,0,50,1154,1088,1244,1010,74,467,468,469,470,471,1160,1090,1246,1012,466,501,500,499,498,497,1173,1103,1259,1025,496,729,728,727,726,725,1171,1101,1257,1023,724,648,647,646,645,644,1170,1100,1256,1022,643,485,486,487,488,489,1172,1102,1258,1024,484,534,533,532,531,530,1123,1085,1241,1007,529,793,794,795,796,797,1174,1104,1260,1026,792,697,698,699,700,701,1108,1030,1186,952,696,775,776,777,778,779,1181,1034,1190,956,774,767,766,765,764,763,1177,1038,1194,960,762,638,639,640,641,642,1121,1042,1198,964,637,889,888,887,886,885,1117,1046,1202,968,884,577,576,575,574,573,1151,1050,1206,972,572,588,587,589,586,585,1147,1054,1210,976,584,891,892,893,894,895,1113,1058,1214,980,890,738,739,740,741,742,1135,1062,1218,984,736,461,462,463,464,465,1157,1066,1222,988,460,335,336,337,338,339,1139,1070,1230,996,334,943,1131,1074,1226,992,803,802,801,800,799,1143,1078,1234,1000,798,818,819,820,821,822,1127,1082,1238,1004,817,712,711,710,709,708,1107,1029,1185,951,749,546,545,544,543,542,1180,1033,1189,955,541,506,507,508,509,510,1176,1037,1193,959,505,528,527,526,525,524,1120,1041,1197,963,523,495,494,493,492,491,1116,1045,1201,967,490,707,706,705,704,703,1150,1049,1205,971,702,879,880,881,882,883,1146,1053,1209,975,878,650,651,652,653,654,1112,1057,1213,979,649,583,582,581,580,579,1134,1061,1217,983,578,937,940,941,942,938,1156,1065,1221,987,939,548,549,550,551,552,1138,1069,1229,995,547,877,876,875,874,873,1130,1073,1225,991,872,787,788,789,790,791,1142,1077,1233,999,786,837,838,839,840,841,1126,1081,1237,1003,836,659,660,661,662,663,1109,1031,1187,953,658,558,557,556,555,554,1182,1035,1191,957,553,842,847,846,845,844,1178,1039,1195,961,843,605,606,607,608,609,1122,1043,1199,965,604,904,905,906,907,908,1118,1047,1203,969,903,483,482,481,480,479,1152,1051,1207,973,478,671,672,673,674,675,1148,1055,1211,977,670,761,760,759,758,757,1114,1059,1215,981,756,751,752,753,754,755,1136,1063,1219,985,750,735,734,733,732,731,1158,1067,1223,989,730,871,870,869,868,867,1140,1071,1231,997,866,3,38,57,56,52,1132,1075,1227,993,73,2,228,41,55,53,1144,1079,1235,1001,75,477,476,475,474,473,1128,1083,1239,1005,472,865,864,863,862,861,1106,1028,1184,950,860,453,452,451,450,449,1179,1032,1188,954,447,512,513,514,515,516,1175,1036,1192,958,511,834,833,832,831,830,1119,1040,1196,962,829,853,852,851,850,849,1115,1044,1200,966,848,599,600,601,602,603,1149,1048,1204,970,590,723,722,721,720,719,1145,1052,1208,974,718,785,784,783,782,781,1111,1056,1212,978,780,665,666,667,668,669,1133,1060,1216,982,664,901,900,899,898,897,1155,1064,1220,986,896,677,678,679,680,681,1137,1068,1228,994,676,158,159,160,161,163,1129,1072,1224,990,157,828,827,826,825,824,1141,1076,1232,998,823,859,858,857,856,855,1125,1080,1236,1002,854];
+const RPC="https://ethereum-rpc.publicnode.com",OS="0x495f947276749Ce646f68AC8c248420045cb7b5e",MC="0xcA11bde05977b3631167028862bE2a173976CA11",
+GABBA="0xb3f0cc280d6771ad1888ca6518ef6551556c7e72",JUSTIN="0x799e1fe921d587d7c956e73e95ff6103dc3e7883",HELPER="0x8a89793da42192ec18d71b41b42b93355e6b3fc8",PARTS=4,SIZE=Math.ceil(IX.length/PARTS);
+const $=i=>document.getElementById(i),w=b=>BigInt(b).toString(16).padStart(64,"0"),a=x=>x.slice(2).toLowerCase().padStart(64,"0"),id=n=>BigInt(GABBA)<<96n|BigInt(n)<<40n|1n;
+let left=null,wallet=null,me=null,busy=false;const found=[];
+async function read(method,params){const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw Error(j.error.message);return j.result}
+// Multicall3.aggregate3 around a list of calls that all have the same length
+function many(datas){const n=datas.length;let head="",body="";datas.forEach((d,i)=>{const len=d.length/2,pad=Math.ceil(len/32)*64;head+=w(32*n+i*(128+pad/2));body+=a(OS)+w(0)+w(96)+w(len)+d.padEnd(pad,"0")});return"82ad56cb"+w(32)+w(n)+head+body}
+function bundle(list){const g=many(list.map(n=>"91686f53"+w(id(n))+a(JUSTIN))),len=g.length/2;return"0x3f801f91"+a(MC)+w(1)+w(96)+w(len)+g.padEnd(Math.ceil(len/32)*64,"0")}
+async function who(list){const r=(await read("eth_call",[{to:MC,data:"0x"+many(list.map(n=>"510b5158"+w(id(n))))},"latest"])).slice(2),at=p=>Number(BigInt("0x"+r.slice(p*2,p*2+64))),base=at(0)+32;return list.map((n,i)=>{const e=base+at(base+32*i),d=e+at(e+32);return"0x"+r.slice(d*2+64+24,d*2+128)})}
+async function refresh(){const out=[];for(let i=0;i<IX.length;i+=155)out.push(...await who(IX.slice(i,i+155)));left=IX.filter((n,i)=>out[i]!==JUSTIN);const done=IX.length-left.length;$("count").textContent=done+" of "+IX.length+" handed over";$("bar").style.width=100*done/IX.length+"%"}
+const say=(t,bad)=>{$("say").textContent=t;$("say").className=bad?"bad":""},short=x=>x.slice(0,6)+"…"+x.slice(-4);
+function show(){const b=$("go");if(!b)return;b.disabled=busy;
+ if(left&&!left.length){$("act").textContent="";say("All 775 are with Justin now. Thank you, Jason!");return}
+ if(!me){b.textContent="Connect gabba.eth";return}
+ if(me!==GABBA){b.textContent="Try again with gabba.eth";say("Your wallet is on "+short(me)+". Switch it to gabba.eth ("+short(GABBA)+"), then try again.",1);return}
+ const k=Math.ceil(left.length/SIZE);b.textContent=busy?"Check your wallet…":k>1?"Approve the next "+Math.min(SIZE,left.length)+" scrolls":"Approve the last "+left.length+" scrolls"}
+function noWallet(){const u=location.host+location.pathname;$("act").innerHTML='<a class="btn" href="https://metamask.app.link/dapp/'+u+'">Open in MetaMask</a><button id="cp">Copy this link</button>';$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);say("Copied. Paste it into the browser inside your wallet app.")}catch(e){say(location.href)}};say("No wallet here yet. Open this page in the browser that has gabba.eth, or inside your wallet app.")}
+function choose(){const box=$("act");box.innerHTML="";found.forEach(p=>{const b=document.createElement("button");b.textContent="Use "+p.info.name;b.onclick=()=>{box.innerHTML='<button id="go"></button>';$("go").onclick=step;connect(p.provider)};box.append(b)})}
+async function connect(p){wallet=p;busy=true;show();try{if(me&&me!==GABBA)await wallet.request({method:"wallet_requestPermissions",params:[{eth_accounts:{}}]}).catch(()=>{});
+ const ac=(await wallet.request({method:"eth_requestAccounts"})).map(x=>x.toLowerCase());me=ac.includes(GABBA)?GABBA:ac[0]||null;
+ if(me===GABBA&&await wallet.request({method:"eth_chainId"})!=="0x1")await wallet.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x1"}]});
+ if(!wallet._hs&&wallet.on){wallet._hs=1;wallet.on("accountsChanged",x=>{x=x.map(y=>y.toLowerCase());me=x.includes(GABBA)?GABBA:x[0]||null;say("");show()})}
+ say(me===GABBA?"Connected to gabba.eth.":"")}catch(e){me=null;say(e&&e.code===4001?"You closed the request. Nothing happened.":"Your wallet didn't connect: "+(e.message||e),1)}busy=false;show()}
+async function step(){if(busy)return;if(!me||me!==GABBA){if(!wallet){if(found.length>1)return choose();const p=found[0]?found[0].provider:window.ethereum;if(!p)return noWallet();return connect(p)}return connect(wallet)}
+ busy=true;show();try{await refresh();if(!left.length){busy=false;return show()}
+  const list=left.slice(0,SIZE),tx={from:GABBA,to:HELPER,value:"0x0",data:bundle(list)};say("Testing this step before you approve it…");
+  const gas=BigInt(await read("eth_estimateGas",[tx])),price=BigInt(await read("eth_gasPrice",[])),fee=Number(gas*price)/1e18;tx.gas="0x"+(gas*115n/100n).toString(16);
+  say("The test passed. Approve it in your wallet. The fee is about "+fee.toPrecision(2)+" ETH.");
+  const h=await wallet.request({method:"eth_sendTransaction",params:[tx]});say("Sent. Waiting for the blockchain, usually under a minute…");
+  let r=null;for(let i=0;i<150&&!r;i++){await new Promise(z=>setTimeout(z,4000));r=await read("eth_getTransactionReceipt",[h]).catch(()=>null)}
+  if(!r)say("It's taking longer than usual. Reload this page in a few minutes: it picks up where you left off.");
+  else if(r.status!=="0x1")say("That one didn't go through, and nothing was handed over. Try again, or tell Justin.",1);
+  else{await refresh();say(left.length?"That part is done.":"")}
+ }catch(e){say(e&&e.code===4001?"You declined it. Nothing happened.":"That didn't work, and nothing was handed over: "+String(e.message||e).slice(0,140),1)}busy=false;show()}
+addEventListener("eip6963:announceProvider",e=>{if(!found.some(p=>p.info.uuid===e.detail.info.uuid))found.push(e.detail)});dispatchEvent(new Event("eip6963:requestProvider"));
+$("go").onclick=step;
+(async()=>{try{const u=await read("eth_call",[{to:HELPER,data:"0x4f8632ba"},"latest"]);if("0x"+u.slice(-40)!==GABBA)throw Error("helper check failed");await refresh();show()}catch(e){$("count").textContent="Couldn't read the blockchain";$("go").textContent="Reload";$("go").disabled=false;$("go").onclick=()=>location.reload();say("Check your connection and reload.",1)}})();
+</script></body></html>
