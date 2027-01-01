@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Twin Flames switch</title>
+<style>
+@font-face{font-family:Hand;src:url(../map/twinflames/AversanoHand-Bold.woff2) format("woff2");font-display:swap}
+:root{--ink:#161616;--soft:#5d5d5d;--line:#dcdcdc;--teal:#85ced1;--bg:#fff;--bad:#a3271d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:35rem;margin:0 auto;padding:clamp(28px,8vw,72px) 22px 60px}
+h1{font:400 clamp(38px,10vw,58px)/1.02 Hand,cursive;margin:0 0 18px;text-wrap:balance}
+p{margin:0 0 16px;max-width:34rem}
+figure{margin:28px 0 0}
+figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ededed}
+figcaption{margin:12px 0 0;font-weight:600}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:10px 18px;margin:12px 0 0}
+dl div{min-width:0}dt{font-size:14px;color:var(--soft)}dd{margin:0}
+.meter{margin:32px 0 26px}
+.count{font-variant-numeric:tabular-nums;margin:0 0 8px;font-weight:600}
+.bar{height:14px;border-radius:7px;background:#ededed;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .6s}
+button,.btn{font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;color:var(--ink);background:var(--teal);border:0;border-radius:10px;padding:17px 22px;min-height:54px;width:100%;cursor:pointer;text-align:center;text-decoration:none;display:block;margin:0 0 10px}
+.btn.quiet,button.quiet{background:#fff;box-shadow:inset 0 0 0 2px var(--teal)}
+button:hover:not(:disabled),.btn:hover{filter:brightness(.95)}
+button:disabled{background:#ededed;color:#777;cursor:default;box-shadow:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#say{min-height:1.6em;margin:14px 0 0}#say.bad{color:var(--bad)}
+details{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:15.5px;color:var(--soft)}
+summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:17px}
+details p{margin:12px 0 0}details button{margin-top:16px}code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+a{color:inherit}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body><main>
+<h1>Twin Flames switch</h1>
+<p>This points 99 Twin Flames NFTs at the high-res photos and traits on your own Pinata, in place of OpenSea's copies. Nobody's NFT moves, and owners don't have to do anything.</p>
+<p>Do #15 first. twinflames.eth holds it, so you can see how it looks before you switch the other 98.</p>
+<figure id="fig"><img id="pic" alt=""><figcaption id="nm">Loading #15 from your Pinata…</figcaption><dl id="tr"></dl></figure>
+<div class="meter"><p class="count" id="count" aria-live="polite">Reading the blockchain…</p><div class="bar"><i id="bar"></i></div></div>
+<a class="btn quiet" id="os" hidden target="_blank" rel="noopener">See #15 on OpenSea</a>
+<div id="act"><button id="go" disabled>One moment…</button></div>
+<p id="say" role="status" aria-live="polite"></p>
+<details><summary>What your wallet will show</summary>
+<p>You sign with justinaversano.eth. Each approval calls <code>proxyAssert</code> on <code>0x7588d418aF03c7B27e100fB1A4d84b35386E65fE</code>. That is the helper contract OpenSea made for your wallet, and only your wallet can use it this way. Your wallet app may not recognize it and may show a warning.</p>
+<p>The value is always 0 ETH. You pay only the network fee, shown before each approval.</p>
+<p>The only thing it does is <code>setURI</code> on OpenSea's shared contract, which sets the address each NFT reads its photo and traits from. It doesn't lock anything, so you can change them again later.</p>
+<p>If justinaversano.eth is on a Ledger, turn on blind signing in its Ethereum app first.</p></details>
+<details id="back" hidden><summary>Put them back</summary><p>This returns every NFT you've switched to the way it was, reading from OpenSea again. It takes one approval.</p><button class="quiet" id="undo">Undo the switch</button></details>
+<details><summary>Staying safe</summary><p>This page never asks for a private key or recovery phrase. If anything ever does, close it.</p></details>
+</main><script>
+"use strict";
+// n-th Twin Flame minted on OpenSea's contract -> its place in the token numbers; #49 lives on another contract
+const NUMS=[];for(let n=1;n<=100;n++)if(n!==49)NUMS.push(n);
+const IX=[0];for(let i=10;i<=108;i++)if(i!==57)IX.push(i);
+const RPC="https://ethereum-rpc.publicnode.com",OS="0x495f947276749Ce646f68AC8c248420045cb7b5e",MC="0xcA11bde05977b3631167028862bE2a173976CA11",
+ME="0x799e1fe921d587d7c956e73e95ff6103dc3e7883",HELPER="0x7588d418af03c7b27e100fb1a4d84b35386e65fe",
+TRAITS="bafybeield2yedhtcnlzcrzzc4xjc6uufkjc6mzqseuz5npbwanfcsas2ki",GATE="https://ipfs.justinaversano.com/ipfs/",FIRST=15;
+const $=i=>document.getElementById(i),w=b=>BigInt(b).toString(16).padStart(64,"0"),a=x=>x.slice(2).toLowerCase().padStart(64,"0"),
+id=n=>BigInt(ME)<<96n|BigInt(IX[NUMS.indexOf(n)])<<40n|1n,want=n=>"ipfs://"+TRAITS+"/"+n+".json";
+let left=null,wallet=null,me=null,busy=false;const found=[];
+async function read(method,params){const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw Error(j.error.message);return j.result}
+// Multicall3.aggregate3: every call must succeed, or none of them happen
+function many(datas){let head="",body="",off=32*datas.length;for(const d of datas){const len=d.length/2,pad=Math.ceil(len/32)*32;head+=w(off);body+=a(OS)+w(0)+w(96)+w(len)+d.padEnd(pad*2,"0");off+=128+pad}return"82ad56cb"+w(32)+w(datas.length)+head+body}
+function bundle(datas){const g=many(datas),len=g.length/2;return"0x3f801f91"+a(MC)+w(1)+w(96)+w(len)+g.padEnd(Math.ceil(len/32)*64,"0")}
+function setUri(n,s){const h=[...s].map(c=>c.charCodeAt(0).toString(16).padStart(2,"0")).join("");return"862440e2"+w(id(n))+w(64)+w(s.length)+h.padEnd(Math.ceil(s.length/32)*64,"0")}
+async function uris(list){const r=(await read("eth_call",[{to:MC,data:"0x"+many(list.map(n=>"0e89341c"+w(id(n))))},"latest"])).slice(2),at=p=>Number(BigInt("0x"+r.slice(p*2,p*2+64))),base=at(0)+32;
+ return list.map((n,i)=>{const d=base+at(base+32*i),s=d+at(d+32)+32,len=at(s+32);let t="";for(let k=0;k<len;k++)t+=String.fromCharCode(parseInt(r.substr((s+64+k)*2,2),16));return t})}
+async function refresh(){const u=await uris(NUMS);left=NUMS.filter((n,i)=>u[i]!==want(n));const done=99-left.length;$("count").textContent=done+" of 99 switched";$("bar").style.width=100*done/99+"%";$("os").hidden=left.includes(FIRST);$("back").hidden=!done}
+const say=(t,bad)=>{$("say").textContent=t;$("say").className=bad?"bad":""},short=x=>x.slice(0,6)+"…"+x.slice(-4),next=()=>left.includes(FIRST)?[FIRST]:left;
+function show(){const b=$("go");$("undo").disabled=busy||me!==ME;if(!b)return;b.disabled=busy;
+ if(left&&!left.length){b.hidden=true;if(!busy)say("All 99 are switched. OpenSea can take a while to catch up.");return}b.hidden=false;
+ if(!me){b.textContent="Connect justinaversano.eth";return}
+ if(me!==ME){b.textContent="Try again with justinaversano.eth";say("Your wallet is on "+short(me)+". Switch it to justinaversano.eth ("+short(ME)+"), then try again.",1);return}
+ b.textContent=busy?"Check your wallet…":left.includes(FIRST)?"Switch #15 first":"Switch the other "+left.length}
+function noWallet(){const u=location.host+location.pathname;$("act").innerHTML='<a class="btn" href="https://metamask.app.link/dapp/'+u+'">Open in MetaMask</a><button id="cp">Copy this link</button>';$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);say("Copied. Paste it into the browser inside your wallet app.")}catch(e){say(location.href)}};say("No wallet here yet. Open this page in the browser that has justinaversano.eth, or inside your wallet app.")}
+function choose(){const box=$("act");box.innerHTML="";found.forEach(p=>{const b=document.createElement("button");b.textContent="Use "+p.info.name;b.onclick=()=>{box.innerHTML='<button id="go"></button>';$("go").onclick=step;connect(p.provider)};box.append(b)})}
+async function connect(p){wallet=p;busy=true;show();try{if(me&&me!==ME)await wallet.request({method:"wallet_requestPermissions",params:[{eth_accounts:{}}]}).catch(()=>{});
+ const ac=(await wallet.request({method:"eth_requestAccounts"})).map(x=>x.toLowerCase());me=ac.includes(ME)?ME:ac[0]||null;
+ if(me===ME&&await wallet.request({method:"eth_chainId"})!=="0x1")await wallet.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x1"}]});
+ if(!wallet._hs&&wallet.on){wallet._hs=1;wallet.on("accountsChanged",x=>{x=x.map(y=>y.toLowerCase());me=x.includes(ME)?ME:x[0]||null;say("");show()})}
+ say(me===ME?"Connected to justinaversano.eth.":"")}catch(e){me=null;say(e&&e.code===4001?"You closed the request. Nothing happened.":"Your wallet didn't connect: "+(e.message||e),1)}busy=false;show()}
+async function send(datas,good){busy=true;show();try{const tx={from:ME,to:HELPER,value:"0x0",data:bundle(datas)};say("Testing this step before you approve it…");
+  const gas=BigInt(await read("eth_estimateGas",[tx])),price=BigInt(await read("eth_gasPrice",[])),fee=Number(gas*price)/1e18;tx.gas="0x"+(gas*115n/100n).toString(16);
+  say("The test passed. Approve it in your wallet. The fee is about "+fee.toPrecision(2)+" ETH.");
+  const h=await wallet.request({method:"eth_sendTransaction",params:[tx]});say("Sent. Waiting for the blockchain, usually under a minute…");
+  let r=null;for(let i=0;i<150&&!r;i++){await new Promise(z=>setTimeout(z,4000));r=await read("eth_getTransactionReceipt",[h]).catch(()=>null)}
+  if(!r)say("It's taking longer than usual. Reload this page in a few minutes: it picks up where you left off.");
+  else if(r.status!=="0x1")say("That one didn't go through, and nothing changed. Try again.",1);
+  else{await refresh();say(good)}
+ }catch(e){say(e&&e.code===4001?"You declined it. Nothing happened.":"That didn't work, and nothing changed: "+String(e.message||e).slice(0,140),1)}busy=false;show()}
+async function step(){if(busy)return;if(me!==ME){if(!wallet){if(found.length>1)return choose();const p=found[0]?found[0].provider:window.ethereum;if(!p)return noWallet();return connect(p)}return connect(wallet)}
+ busy=true;show();try{await refresh()}catch(e){busy=false;say("Couldn't read the blockchain. Try again.",1);return show()}busy=false;if(!left.length)return show();
+ const list=next();await send(list.map(n=>setUri(n,want(n))),list.length===1&&list[0]===FIRST?"#15 is switched. Look at it on OpenSea before you do the rest. If it still shows the old picture, use Refresh metadata there and give it a few minutes.":"")}
+$("undo").onclick=async()=>{if(busy||me!==ME)return;await refresh();const list=NUMS.filter(n=>!left.includes(n));if(list.length)await send(list.map(n=>setUri(n,"")),"They're back the way they were.")};
+addEventListener("eip6963:announceProvider",e=>{if(!found.some(p=>p.info.uuid===e.detail.info.uuid))found.push(e.detail)});dispatchEvent(new Event("eip6963:requestProvider"));
+$("go").onclick=step;$("os").href="https://opensea.io/item/ethereum/"+OS.toLowerCase()+"/"+id(FIRST);
+(async()=>{try{const j=await(await fetch(GATE+TRAITS+"/"+FIRST+".json")).json();$("nm").textContent=j.name;$("pic").alt=j.name;$("pic").src=j.image.replace("ipfs://",GATE);
+ for(const t of j.attributes){const d=document.createElement("div"),k=document.createElement("dt"),v=document.createElement("dd");k.textContent=t.trait_type;v.textContent=t.value;d.append(k,v);$("tr").append(d)}}catch(e){$("nm").textContent="Couldn't load #15 from Pinata. Reload before you switch anything."}})();
+(async()=>{try{const u=await read("eth_call",[{to:HELPER,data:"0x4f8632ba"},"latest"]);if("0x"+u.slice(-40)!==ME)throw Error("helper check failed");await refresh();show()}catch(e){$("count").textContent="Couldn't read the blockchain";$("go").textContent="Reload";$("go").disabled=false;$("go").onclick=()=>location.reload();say("Check your connection and reload.",1)}})();
+</script></body></html>
