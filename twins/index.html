@@ -95,9 +95,12 @@ $("undo").onclick=async()=>{if(busy||me!==ME)return;await refresh();const list=D
 addEventListener("eip6963:announceProvider",e=>{if(!found.some(p=>p.info.uuid===e.detail.info.uuid))found.push(e.detail)});dispatchEvent(new Event("eip6963:requestProvider"));
 $("go").onclick=step;
 for(const [n,name,was,now] of FIX){const li=document.createElement("li"),b=document.createElement("b"),s=document.createElement("span");b.textContent="#"+n+" "+name+(now?": "+now:"");s.textContent="was "+was;li.append(b,s);$("list").append(li)}
-// nothing can be signed until every corrected file is really on Pinata and says the right thing
-async function check(){try{for(const [n,name,,now] of FIX){const j=await(await fetch(GATE+FIXED+"/"+n+".json",{cache:"no-store"})).json();if(j.name!=="Twin Flames #"+n+". "+name||(now&&!j.attributes.some(t=>t.trait_type==="Twins"&&t.value===now)))throw Error("#"+n+" differs")}
- ready=true;$("pin").textContent="All "+DO.length+" corrected files are on your Pinata.";show()}catch(e){$("pin").textContent="The corrected folder isn't on your Pinata yet, so nothing can be signed.";$("pin").className="soft bad";setTimeout(check,20000)}}
+// nothing can be signed until every corrected file is really on Pinata and says the right thing.
+// Your own gateway can keep saying "not here" for a while after an upload, so Pinata's main gateway counts too: the address is the file's fingerprint, so both serve the same file
+const seen=new Set();
+async function file(n){for(const g of [GATE,"https://gateway.pinata.cloud/ipfs/"]){try{const r=await fetch(g+FIXED+"/"+n+".json",{cache:"no-store"});if(r.ok)return await r.json()}catch(e){}}throw Error("#"+n+" isn't there yet")}
+async function check(){try{for(const [n,name,,now] of FIX){if(seen.has(n))continue;const j=await file(n);if(j.name!=="Twin Flames #"+n+". "+name||(now&&!j.attributes.some(t=>t.trait_type==="Twins"&&t.value===now)))throw Error("#"+n+" differs");seen.add(n);$("pin").textContent="Checking your Pinata: "+seen.size+" of "+DO.length+" files found…";$("pin").className="soft"}
+ ready=true;$("pin").textContent="All "+DO.length+" corrected files are on your Pinata.";show()}catch(e){if(!seen.size){$("pin").textContent="The corrected folder isn't on your Pinata yet, so nothing can be signed.";$("pin").className="soft bad"}setTimeout(check,15000)}}
 check();
 (async()=>{try{const u=await read("eth_call",[{to:HELPER,data:"0x4f8632ba"},"latest"]);if("0x"+u.slice(-40)!==ME)throw Error("helper check failed");await refresh();show()}catch(e){$("count").textContent="Couldn't read the blockchain";$("go").textContent="Reload";$("go").disabled=false;$("go").onclick=()=>location.reload();say("Check your connection and reload.",1)}})();
 </script></body></html>
