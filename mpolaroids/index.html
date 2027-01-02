@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Moments Polaroids</title>
+<style>
+@font-face{font-family:Hand;src:url(../map/twinflames/AversanoHand-Bold.woff2) format("woff2");font-display:swap}
+:root{--ink:#161616;--soft:#5d5d5d;--line:#dcdcdc;--teal:#85ced1;--bg:#fff;--bad:#a3271d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:35rem;margin:0 auto;padding:clamp(28px,8vw,72px) 22px 60px}
+h1{font:400 clamp(38px,10vw,58px)/1.02 Hand,cursive;margin:0 0 18px;text-wrap:balance}
+p{margin:0 0 16px;max-width:34rem}
+figure{margin:28px 0 0}
+figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ededed}
+figcaption{margin:12px 0 0;font-weight:600}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:10px 18px;margin:12px 0 0}
+dl div{min-width:0}dt{font-size:14px;color:var(--soft)}dd{margin:0}
+.meter{margin:32px 0 26px}
+.count{font-variant-numeric:tabular-nums;margin:0 0 8px;font-weight:600}
+.bar{height:14px;border-radius:7px;background:#ededed;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .6s}
+button,.btn{font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;color:var(--ink);background:var(--teal);border:0;border-radius:10px;padding:17px 22px;min-height:54px;width:100%;cursor:pointer;text-align:center;text-decoration:none;display:block;margin:0 0 10px}
+.btn.quiet,button.quiet{background:#fff;box-shadow:inset 0 0 0 2px var(--teal)}
+button:hover:not(:disabled),.btn:hover{filter:brightness(.95)}
+button:disabled{background:#ededed;color:#777;cursor:default;box-shadow:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#say{min-height:1.6em;margin:14px 0 0}#say.bad{color:var(--bad)}
+ul{list-style:none;margin:26px 0;padding:0}li{padding:12px 0;border-top:1px solid var(--line)}li b{display:block;font-weight:600}li span{color:var(--soft);font-size:15.5px}.soft{color:var(--soft)}.soft.bad{color:var(--bad)}
+details{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:15.5px;color:var(--soft)}
+summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:17px}
+details p{margin:12px 0 0}details button{margin-top:16px}code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+a{color:inherit}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.two figure{margin:0}.two img{aspect-ratio:2107/1173}.two figcaption{font-size:16px;margin-top:8px}li.ok b::after{content:" \2713"}
+</style></head><body><main>
+<h1>Moments Polaroids</h1>
+<p>This gives all 366 Moments of the Unknown Polaroids the same traits as their films: Month, Continent, Country, City, State and Special. The pictures stay the same, nobody's NFT moves, and owners don't have to do anything.</p>
+<ul id="list"><li><b>1. Let your helper in</b><span>So 183 changes fit in one approval.</span></li><li><b>2. Switch the first 183</b><span>About 0.0025 ETH at tonight's price.</span></li><li><b>3. Switch the last 183</b><span>About the same. Your helper gives its access back at the end.</span></li></ul>
+<p id="pin" class="soft">Checking your Pinata…</p>
+<div class="meter"><p class="count" id="count" aria-live="polite">Reading the blockchain…</p><div class="bar"><i id="bar"></i></div></div>
+<div id="act"><button id="go" disabled>One moment…</button></div>
+<p id="say" role="status" aria-live="polite"></p>
+<details><summary>What your wallet will show</summary>
+<p>You sign everything with justinaversano.eth. Step 1 is <code>setRole</code> on the Polaroids contract, <code>0xadfa888bceb4c1f356d8a75ffa2027a61c91b1d5</code>.</p>
+<p>Steps 2 and 3 call <code>proxyAssert</code> on <code>0x7588d418aF03c7B27e100fB1A4d84b35386E65fE</code>, the helper contract you used for Twin Flames and the cyanotypes. It only accepts your wallet. Your wallet app may show a warning because it doesn't recognize it.</p>
+<p>The value is always 0 ETH. You pay only the network fee, shown before each approval. Nothing is locked, so the traits can be changed again later.</p></details>
+<details><summary>Staying safe</summary><p>This page never asks for a private key or recovery phrase. If anything ever does, close it.</p></details>
+</main><script>
+"use strict";
+const RPC="https://ethereum-rpc.publicnode.com",PL="0xadfa888bceb4c1f356d8a75ffa2027a61c91b1d5",MC="0xcA11bde05977b3631167028862bE2a173976CA11",
+ME="0x799e1fe921d587d7c956e73e95ff6103dc3e7883",HELPER="0x7588d418af03c7b27e100fb1a4d84b35386e65fe",
+FILES="bafybeieo2veqssmpoq3bjpepfqpdhxgjtltnn7lwmi4iiddfug6f6zd4ze",GATES=["https://ipfs.justinaversano.com/ipfs/","https://gateway.pinata.cloud/ipfs/"],
+ADMIN="a49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775",WHO={[ME]:"justinaversano.eth"},ALL=366,HALF=183;
+const $=i=>document.getElementById(i),w=b=>BigInt(b).toString(16).padStart(64,"0"),a=x=>x.slice(2).toLowerCase().padStart(64,"0"),short=x=>x.slice(0,6)+"…"+x.slice(-4),
+hex=t=>[...new TextEncoder().encode(t)].map(c=>c.toString(16).padStart(2,"0")).join(""),by=h=>w(h.length/2)+h.padEnd(Math.ceil(h.length/64)*64,"0"),want=i=>"ipfs://"+FILES+"/"+i,span=(x,y)=>Array.from({length:y-x+1},(_,i)=>x+i);
+let filesOk=false,st=null,wallet=null,me=null,busy=false;const found=[];
+async function read(method,params){const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw Error(j.error.message);return j.result}
+// Multicall3.aggregate3: every call must succeed, or none of them happen
+function many(list){const e=list.map(c=>a(PL)+w(0)+w(96)+by(c));let off=32*e.length,h="";for(const x of e){h+=w(off);off+=x.length/2}return"82ad56cb"+w(32)+w(e.length)+h+e.join("")}
+const bundle=list=>"0x3f801f91"+a(MC)+w(1)+w(96)+by(many(list)),setUri=i=>"57f7789e"+w(i)+w(64)+by(hex(want(i)));
+const STEPS=[
+ {by:ME,btn:"Step 1: let your helper in",tx:{from:ME,to:PL,value:"0x0",data:"0xd4bf502a"+ADMIN+w(96)+w(1)+w(1)+a(HELPER)},done:s=>s.helper||s.n===ALL},
+ {by:ME,btn:"Step 2: switch the first 183",tx:{from:ME,to:HELPER,value:"0x0",data:bundle(span(1,HALF).map(setUri))},done:s=>s.a===HALF},
+ // the helper gives its access back at the end of this step
+ {by:ME,btn:"Step 3: switch the last 183",tx:{from:ME,to:HELPER,value:"0x0",data:bundle([...span(HALF+1,ALL).map(setUri),"8bb9c5bf"+ADMIN])},done:s=>s.b===ALL-HALF}];
+async function uris(list){const r=(await read("eth_call",[{to:MC,data:"0x"+many(list.map(n=>"0e89341c"+w(n)))},"latest"])).slice(2),at=p=>Number(BigInt("0x"+r.slice(p*2,p*2+64))),base=at(0)+32;
+ return list.map((n,i)=>{const d=base+at(base+32*i),s=d+at(d+32)+32,len=at(s+32);let t="";for(let k=0;k<len;k++)t+=String.fromCharCode(parseInt(r.substr((s+64+k)*2,2),16));return t})}
+async function state(){const [u1,u2,h,o]=await Promise.all([uris(span(1,HALF)),uris(span(HALF+1,ALL)),read("eth_call",[{to:PL,data:"0x91d14854"+ADMIN+a(HELPER)},"latest"]),read("eth_call",[{to:PL,data:"0x8da5cb5b"},"latest"])]);
+ const x=u1.filter((u,i)=>u===want(i+1)).length,y=u2.filter((u,i)=>u===want(HALF+1+i)).length;return{a:x,b:y,n:x+y,helper:BigInt(h)===1n,ok:"0x"+o.slice(-40)===ME}}
+const next=()=>STEPS.findIndex(x=>!x.done(st));
+async function refresh(){st=await state();$("count").textContent=st.n+" of "+ALL+" switched";$("bar").style.width=100*st.n/ALL+"%";[...$("list").children].forEach((li,i)=>li.classList.toggle("ok",STEPS[i].done(st)))}
+const say=(t,bad)=>{$("say").textContent=t;$("say").className=bad?"bad":""};
+function show(){const b=$("go");if(!b||!st)return;const i=next();b.disabled=busy||!filesOk||!st.ok;
+ if(i<0){b.hidden=true;if(!busy)say("All 366 are switched. OpenSea needs a refresh to show it.");return}b.hidden=false;
+ if(!st.ok){b.textContent="Stopped";say("This contract isn't owned by justinaversano.eth, so nothing can be signed. Tell Claude.",1);return}
+ const need=STEPS[i].by;if(busy){b.textContent="Check your wallet…";return}
+ if(!me){b.textContent="Connect "+WHO[need];return}
+ if(me!==need){b.textContent="Switch to "+WHO[need];say("Your wallet is on "+short(me)+". This needs "+WHO[need]+" ("+short(need)+").",1);return}
+ b.textContent=STEPS[i].btn}
+function noWallet(){const u=location.host+location.pathname;$("act").innerHTML='<a class="btn" href="https://metamask.app.link/dapp/'+u+'">Open in MetaMask</a><button id="cp">Copy this link</button>';$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);say("Copied. Paste it into the browser inside your wallet app.")}catch(e){say(location.href)}};say("No wallet here yet. Open this page in the browser that has your wallets, or inside your wallet app.")}
+function choose(){const box=$("act");box.innerHTML="";found.forEach(p=>{const b=document.createElement("button");b.textContent="Use "+p.info.name;b.onclick=()=>{box.innerHTML='<button id="go"></button>';$("go").onclick=step;connect(p.provider)};box.append(b)})}
+async function connect(p){wallet=p;const need=STEPS[Math.max(next(),0)].by;busy=true;show();try{if(me&&me!==need)await wallet.request({method:"wallet_requestPermissions",params:[{eth_accounts:{}}]}).catch(()=>{});
+ const pick=x=>{x=x.map(y=>y.toLowerCase());const n=STEPS[Math.max(next(),0)].by;return x.includes(n)?n:x[0]||null};me=pick(await wallet.request({method:"eth_requestAccounts"}));
+ if(me===need&&await wallet.request({method:"eth_chainId"})!=="0x1")await wallet.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x1"}]});
+ if(!wallet._hs&&wallet.on){wallet._hs=1;wallet.on("accountsChanged",x=>{me=pick(x);say("");show()})}
+ say(me===need?"Connected to "+WHO[need]+".":"")}catch(e){me=null;say(e&&e.code===4001?"You closed the request. Nothing happened.":"Your wallet didn't connect: "+(e.message||e),1)}busy=false;show()}
+async function send(tx0){busy=true;show();try{const tx={...tx0};say("Testing this step before you approve it…");
+  const gas=BigInt(await read("eth_estimateGas",[tx])),price=BigInt(await read("eth_gasPrice",[])),fee=Number(gas*price)/1e18;tx.gas="0x"+(gas*115n/100n).toString(16);
+  say("The test passed. Approve it in your wallet. The fee is about "+fee.toPrecision(2)+" ETH.");
+  const h=await wallet.request({method:"eth_sendTransaction",params:[tx]});say("Sent. Waiting for the blockchain, usually under a minute…");
+  let r=null;for(let i=0;i<150&&!r;i++){await new Promise(z=>setTimeout(z,4000));r=await read("eth_getTransactionReceipt",[h]).catch(()=>null)}
+  if(!r)say("It's taking longer than usual. Reload this page in a few minutes: it picks up where you left off.");
+  else if(r.status!=="0x1")say("That one didn't go through, and nothing changed. Try again.",1);
+  else{await refresh();say("")}
+ }catch(e){say(e&&e.code===4001?"You declined it. Nothing happened.":"That didn't work, and nothing changed: "+String(e.message||e).slice(0,140),1)}busy=false;show()}
+async function step(){if(busy||!filesOk||!st)return;busy=true;show();try{await refresh()}catch(e){busy=false;say("Couldn't read the blockchain. Try again.",1);return show()}busy=false;const i=next();if(i<0||!st.ok)return show();
+ if(me!==STEPS[i].by){if(!wallet){if(found.length>1)return choose();const p=found[0]?found[0].provider:window.ethereum;if(!p)return noWallet();return connect(p)}return connect(wallet)}
+ await send(STEPS[i].tx)}
+addEventListener("eip6963:announceProvider",e=>{if(!found.some(p=>p.info.uuid===e.detail.info.uuid))found.push(e.detail)});dispatchEvent(new Event("eip6963:requestProvider"));
+$("go").onclick=step;
+async function get(path,o){let bad=null;for(const g of GATES){try{const r=await fetch(g+path,{cache:"no-store",...o});if(r.ok)return r;bad=r.status}catch(e){}}throw Error(bad===404||bad===403?"missing":"busy")}
+// nothing can be signed until the folder is really on Pinata. Its address is its fingerprint, so a few files prove the rest
+async function check(){let fail=null;try{for(const n of [1,114,183,200,341,366]){const j=await(await get(FILES+"/"+n)).json();if(!j.attributes||!j.attributes.some(t=>t.trait_type==="Month"))throw Error("differs")}}catch(e){fail=e.message}
+ if(!fail){filesOk=true;$("pin").textContent="The trait folder is on your Pinata.";return show()}
+ $("pin").textContent=fail==="missing"?"The trait folder isn't on your Pinata yet, so nothing can be signed.":fail==="differs"?"A file on your Pinata doesn't match, so nothing can be signed.":"Pinata is slow to answer. Trying again…";$("pin").className=fail==="busy"?"soft":"soft bad";setTimeout(check,8000)}
+// #preview looks at the page without asking Pinata, and leaves signing locked
+if(location.hash!=="#preview")check();else $("pin").textContent="Preview only. Signing is locked.";
+(async()=>{try{const u=await read("eth_call",[{to:HELPER,data:"0x4f8632ba"},"latest"]);if("0x"+u.slice(-40)!==ME)throw Error("helper check failed");await refresh();show()}catch(e){$("count").textContent="Couldn't read the blockchain";$("go").textContent="Reload";$("go").disabled=false;$("go").onclick=()=>location.reload();say("Check your connection and reload.",1)}})();
+</script></body></html>
