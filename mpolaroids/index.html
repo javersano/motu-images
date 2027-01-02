@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Moments Polaroids</title>
+<meta name="robots" content="noindex,nofollow"><title>Moments of the Unknown traits</title>
 <style>
 @font-face{font-family:Hand;src:url(../map/twinflames/AversanoHand-Bold.woff2) format("woff2");font-display:swap}
 :root{--ink:#161616;--soft:#5d5d5d;--line:#dcdcdc;--teal:#85ced1;--bg:#fff;--bad:#a3271d}
@@ -32,46 +32,49 @@ a{color:inherit}[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.two figure{margin:0}.two img{aspect-ratio:2107/1173}.two figcaption{font-size:16px;margin-top:8px}li.ok b::after{content:" \2713"}
 </style></head><body><main>
-<h1>Moments Polaroids</h1>
-<p>This gives all 366 Moments of the Unknown Polaroids the same traits as their films: Month, Continent, Country, City, State and Special. The pictures stay the same, nobody's NFT moves, and owners don't have to do anything.</p>
-<ul id="list"><li><b>1. Let your helper in</b><span>So 183 changes fit in one approval.</span></li><li><b>2. Switch the first 183</b><span>About 0.0025 ETH at tonight's price.</span></li><li><b>3. Switch the last 183</b><span>About the same. Your helper gives its access back at the end.</span></li></ul>
+<h1>Moments of the Unknown</h1>
+<p>This fixes the place names on 17 films, and gives all 366 Polaroids the same traits as their films. The films, pictures and captions stay the same, nobody's NFT moves, and owners don't have to do anything.</p>
+<ul id="list"><li><b>1. Let your helper into the films</b><span>So many changes fit in one approval.</span></li><li><b>2. Let your helper into the Polaroids</b><span>The same step on the other contract.</span></li><li><b>3. Fix the 17 films and switch 183 Polaroids</b><span>About 0.003 ETH at tonight's price.</span></li><li><b>4. Switch the last 183 Polaroids</b><span>About the same. By the end your helper has given its access back on both.</span></li></ul>
+<details><summary>What changes on the films</summary><p>Massachussets to Massachusetts (1), Niagra Falls to Niagara Falls (1), Capetown to Cape Town (4), Drakes Passage to Drake Passage (4), Madanapalli to Madanapalle (4), Baluwapti Deupur to Baluwapati Deupur (1). Joshua Tree gets its missing state, California, and March 7th in New York gets New York.</p></details>
 <p id="pin" class="soft">Checking your Pinata…</p>
 <div class="meter"><p class="count" id="count" aria-live="polite">Reading the blockchain…</p><div class="bar"><i id="bar"></i></div></div>
 <div id="act"><button id="go" disabled>One moment…</button></div>
 <p id="say" role="status" aria-live="polite"></p>
 <details><summary>What your wallet will show</summary>
-<p>You sign everything with justinaversano.eth. Step 1 is <code>setRole</code> on the Polaroids contract, <code>0xadfa888bceb4c1f356d8a75ffa2027a61c91b1d5</code>.</p>
-<p>Steps 2 and 3 call <code>proxyAssert</code> on <code>0x7588d418aF03c7B27e100fB1A4d84b35386E65fE</code>, the helper contract you used for Twin Flames and the cyanotypes. It only accepts your wallet. Your wallet app may show a warning because it doesn't recognize it.</p>
+<p>You sign everything with justinaversano.eth. Steps 1 and 2 are <code>setRole</code> on the films contract, <code>0xc2b9c77c9fe1a94a8d815eec0aec274f89fe70ef</code>, and the Polaroids contract, <code>0xadfa888bceb4c1f356d8a75ffa2027a61c91b1d5</code>.</p>
+<p>Steps 3 and 4 call <code>proxyAssert</code> on <code>0x7588d418aF03c7B27e100fB1A4d84b35386E65fE</code>, the helper contract you used for Twin Flames and the cyanotypes. It only accepts your wallet. Your wallet app may show a warning because it doesn't recognize it.</p>
 <p>The value is always 0 ETH. You pay only the network fee, shown before each approval. Nothing is locked, so the traits can be changed again later.</p></details>
 <details><summary>Staying safe</summary><p>This page never asks for a private key or recovery phrase. If anything ever does, close it.</p></details>
 </main><script>
 "use strict";
 const RPC="https://ethereum-rpc.publicnode.com",PL="0xadfa888bceb4c1f356d8a75ffa2027a61c91b1d5",MC="0xcA11bde05977b3631167028862bE2a173976CA11",
 ME="0x799e1fe921d587d7c956e73e95ff6103dc3e7883",HELPER="0x7588d418af03c7b27e100fb1a4d84b35386e65fe",
-FILES="bafybeieo2veqssmpoq3bjpepfqpdhxgjtltnn7lwmi4iiddfug6f6zd4ze",GATES=["https://ipfs.justinaversano.com/ipfs/","https://gateway.pinata.cloud/ipfs/"],
+FILES="bafybeif625km2i34naudelez67sge5c3gekwit4zermtff3nwt2xo6fpme",FC="0xc2b9c77c9fe1a94a8d815eec0aec274f89fe70ef",FILMS="bafybeihpzmgwwcmigd6n45mz4qanps3xfacxqggw7s4pfvdqk7wlakejxi",FIX=[65,114,120,225,244,247,248,249,286,287,292,293,335,340,341,342,343],GATES=["https://ipfs.justinaversano.com/ipfs/","https://gateway.pinata.cloud/ipfs/"],
 ADMIN="a49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775",WHO={[ME]:"justinaversano.eth"},ALL=366,HALF=183;
 const $=i=>document.getElementById(i),w=b=>BigInt(b).toString(16).padStart(64,"0"),a=x=>x.slice(2).toLowerCase().padStart(64,"0"),short=x=>x.slice(0,6)+"…"+x.slice(-4),
 hex=t=>[...new TextEncoder().encode(t)].map(c=>c.toString(16).padStart(2,"0")).join(""),by=h=>w(h.length/2)+h.padEnd(Math.ceil(h.length/64)*64,"0"),want=i=>"ipfs://"+FILES+"/"+i,span=(x,y)=>Array.from({length:y-x+1},(_,i)=>x+i);
 let filesOk=false,st=null,wallet=null,me=null,busy=false;const found=[];
 async function read(method,params){const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw Error(j.error.message);return j.result}
 // Multicall3.aggregate3: every call must succeed, or none of them happen
-function many(list){const e=list.map(c=>a(PL)+w(0)+w(96)+by(c));let off=32*e.length,h="";for(const x of e){h+=w(off);off+=x.length/2}return"82ad56cb"+w(32)+w(e.length)+h+e.join("")}
-const bundle=list=>"0x3f801f91"+a(MC)+w(1)+w(96)+by(many(list)),setUri=i=>"57f7789e"+w(i)+w(64)+by(hex(want(i)));
+function many(list){const e=list.map(([to,c])=>a(to)+w(0)+w(96)+by(c));let off=32*e.length,h="";for(const x of e){h+=w(off);off+=x.length/2}return"82ad56cb"+w(32)+w(e.length)+h+e.join("")}
+const bundle=list=>"0x3f801f91"+a(MC)+w(1)+w(96)+by(many(list)),setUri=i=>[PL,"57f7789e"+w(i)+w(64)+by(hex(want(i)))],wantFilm=i=>"ipfs://"+FILMS+"/"+i,setFilm=i=>[FC,"d31af484"+w(i)+w(64)+by(hex(wantFilm(i)))],
+letIn=to=>({from:ME,to,value:"0x0",data:"0xd4bf502a"+ADMIN+w(96)+w(1)+w(1)+a(HELPER)}),giveBack=to=>[to,"8bb9c5bf"+ADMIN],isIn=to=>read("eth_call",[{to,data:"0x91d14854"+ADMIN+a(HELPER)},"latest"]),owner=to=>read("eth_call",[{to,data:"0x8da5cb5b"},"latest"]);
 const STEPS=[
- {by:ME,btn:"Step 1: let your helper in",tx:{from:ME,to:PL,value:"0x0",data:"0xd4bf502a"+ADMIN+w(96)+w(1)+w(1)+a(HELPER)},done:s=>s.helper||s.n===ALL},
- {by:ME,btn:"Step 2: switch the first 183",tx:{from:ME,to:HELPER,value:"0x0",data:bundle(span(1,HALF).map(setUri))},done:s=>s.a===HALF},
- // the helper gives its access back at the end of this step
- {by:ME,btn:"Step 3: switch the last 183",tx:{from:ME,to:HELPER,value:"0x0",data:bundle([...span(HALF+1,ALL).map(setUri),"8bb9c5bf"+ADMIN])},done:s=>s.b===ALL-HALF}];
-async function uris(list){const r=(await read("eth_call",[{to:MC,data:"0x"+many(list.map(n=>"0e89341c"+w(n)))},"latest"])).slice(2),at=p=>Number(BigInt("0x"+r.slice(p*2,p*2+64))),base=at(0)+32;
+ {by:ME,btn:"Step 1: let your helper into the films",tx:letIn(FC),done:s=>s.inFilms||s.f===FIX.length},
+ {by:ME,btn:"Step 2: let your helper into the Polaroids",tx:letIn(PL),done:s=>s.inPol||s.n===ALL},
+ // the helper gives its access back as soon as its work on each contract is finished
+ {by:ME,btn:"Step 3: fix the films, switch 183 Polaroids",tx:{from:ME,to:HELPER,value:"0x0",data:bundle([...FIX.map(setFilm),giveBack(FC),...span(1,HALF).map(setUri)])},done:s=>s.a===HALF&&s.f===FIX.length},
+ {by:ME,btn:"Step 4: switch the last 183 Polaroids",tx:{from:ME,to:HELPER,value:"0x0",data:bundle([...span(HALF+1,ALL).map(setUri),giveBack(PL)])},done:s=>s.b===ALL-HALF}];
+async function uris(list,to=PL,sel="0e89341c"){const r=(await read("eth_call",[{to:MC,data:"0x"+many(list.map(n=>[to,sel+w(n)]))},"latest"])).slice(2),at=p=>Number(BigInt("0x"+r.slice(p*2,p*2+64))),base=at(0)+32;
  return list.map((n,i)=>{const d=base+at(base+32*i),s=d+at(d+32)+32,len=at(s+32);let t="";for(let k=0;k<len;k++)t+=String.fromCharCode(parseInt(r.substr((s+64+k)*2,2),16));return t})}
-async function state(){const [u1,u2,h,o]=await Promise.all([uris(span(1,HALF)),uris(span(HALF+1,ALL)),read("eth_call",[{to:PL,data:"0x91d14854"+ADMIN+a(HELPER)},"latest"]),read("eth_call",[{to:PL,data:"0x8da5cb5b"},"latest"])]);
- const x=u1.filter((u,i)=>u===want(i+1)).length,y=u2.filter((u,i)=>u===want(HALF+1+i)).length;return{a:x,b:y,n:x+y,helper:BigInt(h)===1n,ok:"0x"+o.slice(-40)===ME}}
+async function state(){const [u1,u2,uf,h1,h2,o1,o2]=await Promise.all([uris(span(1,HALF)),uris(span(HALF+1,ALL)),uris(FIX,FC,"c87b56dd"),isIn(FC),isIn(PL),owner(FC),owner(PL)]);
+ const x=u1.filter((u,i)=>u===want(i+1)).length,y=u2.filter((u,i)=>u===want(HALF+1+i)).length,z=uf.filter((u,i)=>u===wantFilm(FIX[i])).length;return{a:x,b:y,n:x+y,f:z,inFilms:BigInt(h1)===1n,inPol:BigInt(h2)===1n,ok:[o1,o2].every(o=>"0x"+o.slice(-40)===ME)}}
 const next=()=>STEPS.findIndex(x=>!x.done(st));
-async function refresh(){st=await state();$("count").textContent=st.n+" of "+ALL+" switched";$("bar").style.width=100*st.n/ALL+"%";[...$("list").children].forEach((li,i)=>li.classList.toggle("ok",STEPS[i].done(st)))}
+async function refresh(){st=await state();$("count").textContent=st.f+" of "+FIX.length+" films fixed, "+st.n+" of "+ALL+" Polaroids switched";$("bar").style.width=100*(st.n+st.f)/(ALL+FIX.length)+"%";[...$("list").children].forEach((li,i)=>li.classList.toggle("ok",STEPS[i].done(st)))}
 const say=(t,bad)=>{$("say").textContent=t;$("say").className=bad?"bad":""};
 function show(){const b=$("go");if(!b||!st)return;const i=next();b.disabled=busy||!filesOk||!st.ok;
- if(i<0){b.hidden=true;if(!busy)say("All 366 are switched. OpenSea needs a refresh to show it.");return}b.hidden=false;
- if(!st.ok){b.textContent="Stopped";say("This contract isn't owned by justinaversano.eth, so nothing can be signed. Tell Claude.",1);return}
+ if(i<0){b.hidden=true;if(!busy)say("All done. OpenSea needs a refresh to show it.");return}b.hidden=false;
+ if(!st.ok){b.textContent="Stopped";say("One of these contracts isn't owned by justinaversano.eth, so nothing can be signed. Tell Claude.",1);return}
  const need=STEPS[i].by;if(busy){b.textContent="Check your wallet…";return}
  if(!me){b.textContent="Connect "+WHO[need];return}
  if(me!==need){b.textContent="Switch to "+WHO[need];say("Your wallet is on "+short(me)+". This needs "+WHO[need]+" ("+short(need)+").",1);return}
@@ -99,9 +102,9 @@ addEventListener("eip6963:announceProvider",e=>{if(!found.some(p=>p.info.uuid===
 $("go").onclick=step;
 async function get(path,o){let bad=null;for(const g of GATES){try{const r=await fetch(g+path,{cache:"no-store",...o});if(r.ok)return r;bad=r.status}catch(e){}}throw Error(bad===404||bad===403?"missing":"busy")}
 // nothing can be signed until the folder is really on Pinata. Its address is its fingerprint, so a few files prove the rest
-async function check(){let fail=null;try{for(const n of [1,114,183,200,341,366]){const j=await(await get(FILES+"/"+n)).json();if(!j.attributes||!j.attributes.some(t=>t.trait_type==="Month"))throw Error("differs")}}catch(e){fail=e.message}
- if(!fail){filesOk=true;$("pin").textContent="The trait folder is on your Pinata.";return show()}
- $("pin").textContent=fail==="missing"?"The trait folder isn't on your Pinata yet, so nothing can be signed.":fail==="differs"?"A file on your Pinata doesn't match, so nothing can be signed.":"Pinata is slow to answer. Trying again…";$("pin").className=fail==="busy"?"soft":"soft bad";setTimeout(check,8000)}
+async function check(){let fail=null;try{for(const p of [FILMS+"/114",FILMS+"/343",...[1,114,183,200,341,366].map(n=>FILES+"/"+n)]){const j=await(await get(p)).json();if(!j.attributes||!j.attributes.some(t=>t.trait_type==="Month"))throw Error("differs")}}catch(e){fail=e.message}
+ if(!fail){filesOk=true;$("pin").textContent="Both folders are on your Pinata.";return show()}
+ $("pin").textContent=fail==="missing"?"Both folders need to be on your Pinata first, so nothing can be signed yet.":fail==="differs"?"A file on your Pinata doesn't match, so nothing can be signed.":"Pinata is slow to answer. Trying again…";$("pin").className=fail==="busy"?"soft":"soft bad";setTimeout(check,8000)}
 // #preview looks at the page without asking Pinata, and leaves signing locked
 if(location.hash!=="#preview")check();else $("pin").textContent="Preview only. Signing is locked.";
 (async()=>{try{const u=await read("eth_call",[{to:HELPER,data:"0x4f8632ba"},"latest"]);if("0x"+u.slice(-40)!==ME)throw Error("helper check failed");await refresh();show()}catch(e){$("count").textContent="Couldn't read the blockchain";$("go").textContent="Reload";$("go").disabled=false;$("go").onclick=()=>location.reload();say("Check your connection and reload.",1)}})();
