@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Cyanotypes, Accelerate Art and Thank You Notes</title>
+<style>
+@font-face{font-family:Hand;src:url(../map/twinflames/AversanoHand-Bold.woff2) format("woff2");font-display:swap}
+:root{--ink:#161616;--soft:#5d5d5d;--line:#dcdcdc;--teal:#85ced1;--bg:#fff;--bad:#a3271d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:35rem;margin:0 auto;padding:clamp(28px,8vw,72px) 22px 60px}
+h1{font:400 clamp(38px,10vw,58px)/1.02 Hand,cursive;margin:0 0 18px;text-wrap:balance}
+p{margin:0 0 16px;max-width:34rem}
+figure{margin:28px 0 0}
+figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ededed}
+figcaption{margin:12px 0 0;font-weight:600}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:10px 18px;margin:12px 0 0}
+dl div{min-width:0}dt{font-size:14px;color:var(--soft)}dd{margin:0}
+.meter{margin:32px 0 26px}
+.count{font-variant-numeric:tabular-nums;margin:0 0 8px;font-weight:600}
+.bar{height:14px;border-radius:7px;background:#ededed;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .6s}
+button,.btn{font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;color:var(--ink);background:var(--teal);border:0;border-radius:10px;padding:17px 22px;min-height:54px;width:100%;cursor:pointer;text-align:center;text-decoration:none;display:block;margin:0 0 10px}
+.btn.quiet,button.quiet{background:#fff;box-shadow:inset 0 0 0 2px var(--teal)}
+button:hover:not(:disabled),.btn:hover{filter:brightness(.95)}
+button:disabled{background:#ededed;color:#777;cursor:default;box-shadow:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#say{min-height:1.6em;margin:14px 0 0}#say.bad{color:var(--bad)}
+ul{list-style:none;margin:26px 0;padding:0}li{padding:12px 0;border-top:1px solid var(--line)}li b{display:block;font-weight:600}li span{color:var(--soft);font-size:15.5px}.soft{color:var(--soft)}.soft.bad{color:var(--bad)}
+details{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:15.5px;color:var(--soft)}
+summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:17px}
+details p{margin:12px 0 0}details button{margin-top:16px}code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+a{color:inherit}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body><main>
+<h1>Cyanotypes, Accelerate Art, Thank You Notes</h1>
+<p>This points 24 NFTs at the photos and traits on your own Pinata, in one approval. Nobody's NFT moves, and owners don't have to do anything.</p>
+<ul id="list"></ul>
+<p id="pin" class="soft">Checking your Pinata…</p>
+<div class="meter"><p class="count" id="count" aria-live="polite">Reading the blockchain…</p><div class="bar"><i id="bar"></i></div></div>
+<div id="act"><button id="go" disabled>One moment…</button></div>
+<p id="say" role="status" aria-live="polite"></p>
+<details><summary>What your wallet will show</summary>
+<p>You sign with justinaversano.eth. Each approval calls <code>proxyAssert</code> on <code>0x7588d418aF03c7B27e100fB1A4d84b35386E65fE</code>. That is the helper contract OpenSea made for your wallet, and only your wallet can use it this way. Your wallet app may not recognize it and may show a warning.</p>
+<p>The value is always 0 ETH. You pay only the network fee, shown before each approval.</p>
+<p>The only thing it does is <code>setURI</code> on OpenSea's shared contract, which sets the address each NFT reads its photo and traits from. It doesn't lock anything, so you can change them again later.</p>
+<p>If justinaversano.eth is on a Ledger, turn on blind signing in its Ethereum app first.</p></details>
+<details id="back" hidden><summary>Put them back</summary><p>This returns every NFT you've switched here to the way it was, reading from OpenSea again. It takes one approval.</p><button class="quiet" id="undo">Undo the switch</button></details>
+<details><summary>Staying safe</summary><p>This page never asks for a private key or recovery phrase. If anything ever does, close it.</p></details>
+</main><script>
+"use strict";
+// [place in the token numbers, file name, name, medium]
+const LIST=[[109, "thank-you-1", "Thank you - 561786 (Read Description)", "Photography"], [110, "thank-you-2", "Thank you - BD7EA7 (Read Description)", "Photography"], [111, "thank-you-3", "Thank You - 29833E (Read Description)", "Photography"], [112, "thank-you-4", "Thank You - 273C25 (Read Description)", "Photography"], [113, "thank-you-5", "Thank You - SBYAB (Read Description)", "Photography"], [114, "thank-you-6", "Thank You - Z3PO (Read Description)", "Photography"], [115, "thank-you-7", "Thank You - CA20B5 (Read Description)", "Photography"], [116, "thank-you-8", "Thank You - Erikkk (Read Description)", "Photography"], [117, "thank-you-9", "Thank You - StealthyMcBoat (Read Description)", "Photography"], [118, "thank-you-10", "Thank You - Ak47 (Read Description)", "Photography"], [119, "cyanotype-1", "Blue Ludine & Leonelle Pierre", "Cyanotype"], [120, "cyanotype-2", "Blue Ivory & Shelter Serra", "Cyanotype"], [121, "cyanotype-3", "Blue Fatima Qoyllor Biaz & Chaska Victoria Perez", "Cyanotype"], [122, "cyanotype-4", "Blue Eric J. & Michael North", "Cyanotype"], [123, "cyanotype-5", "Blue Joseph & Joel Harold", "Cyanotype"], [124, "cyanotype-6", "Blue Craig & Carey Smith", "Cyanotype"], [125, "cyanotype-7", "Blue Kui & Chiru Murage", "Cyanotype"], [126, "cyanotype-8", "Blue Jasmine & Jaynessa Rose", "Cyanotype"], [127, "cyanotype-9", "Blue Marcia & Millie Biggs", "Cyanotype"], [128, "cyanotype-10", "Blue Mark & Simon Myburgh", "Cyanotype"], [129, "accelerate-1", "Black and White Elephant", "Photography"], [130, "accelerate-2", "Blue Elephant", "Cyanotype"], [131, "accelerate-3", "Orange Elephant", "Silkscreen"], [132, "accelerate-4", "Orange Elephant Skin", "Silkscreen"]],DO=LIST.map(x=>x[0]),FILE=Object.fromEntries(LIST.map(x=>[x[0],x[1]]));
+const RPC="https://ethereum-rpc.publicnode.com",OS="0x495f947276749Ce646f68AC8c248420045cb7b5e",MC="0xcA11bde05977b3631167028862bE2a173976CA11",
+ME="0x799e1fe921d587d7c956e73e95ff6103dc3e7883",HELPER="0x7588d418af03c7b27e100fb1a4d84b35386e65fe",
+TRAITS="bafybeift5tpgiixyalltaftsfco6lys5mrdkoi4ai73jjnxlnpvdpovd6m",PHOTOS="bafybeic4vu5nwq2ddi6xqzxcr6sskwqlgpmm4mfynozhwybclnc35jqzza",GATE="https://gateway.pinata.cloud/ipfs/";
+const $=i=>document.getElementById(i),w=b=>BigInt(b).toString(16).padStart(64,"0"),a=x=>x.slice(2).toLowerCase().padStart(64,"0"),
+id=n=>BigInt(ME)<<96n|BigInt(n)<<40n|1n,old=n=>"",want=n=>"ipfs://"+TRAITS+"/"+FILE[n]+".json";
+let ready=false,left=null,wallet=null,me=null,busy=false;const found=[];
+async function read(method,params){const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw Error(j.error.message);return j.result}
+// Multicall3.aggregate3: every call must succeed, or none of them happen
+function many(datas){let head="",body="",off=32*datas.length;for(const d of datas){const len=d.length/2,pad=Math.ceil(len/32)*32;head+=w(off);body+=a(OS)+w(0)+w(96)+w(len)+d.padEnd(pad*2,"0");off+=128+pad}return"82ad56cb"+w(32)+w(datas.length)+head+body}
+function bundle(datas){const g=many(datas),len=g.length/2;return"0x3f801f91"+a(MC)+w(1)+w(96)+w(len)+g.padEnd(Math.ceil(len/32)*64,"0")}
+function setUri(n,s){const h=[...s].map(c=>c.charCodeAt(0).toString(16).padStart(2,"0")).join("");return"862440e2"+w(id(n))+w(64)+w(s.length)+h.padEnd(Math.ceil(s.length/32)*64,"0")}
+async function uris(list){const r=(await read("eth_call",[{to:MC,data:"0x"+many(list.map(n=>"0e89341c"+w(id(n))))},"latest"])).slice(2),at=p=>Number(BigInt("0x"+r.slice(p*2,p*2+64))),base=at(0)+32;
+ return list.map((n,i)=>{const d=base+at(base+32*i),s=d+at(d+32)+32,len=at(s+32);let t="";for(let k=0;k<len;k++)t+=String.fromCharCode(parseInt(r.substr((s+64+k)*2,2),16));return t})}
+async function refresh(){const u=await uris(DO);left=DO.filter((n,i)=>u[i]!==want(n));const done=DO.length-left.length;$("count").textContent=done+" of "+DO.length+" switched";$("bar").style.width=100*done/DO.length+"%";$("back").hidden=!done}
+const say=(t,bad)=>{$("say").textContent=t;$("say").className=bad?"bad":""},short=x=>x.slice(0,6)+"…"+x.slice(-4);
+function show(){const b=$("go");$("undo").disabled=busy||me!==ME;if(!b)return;b.disabled=busy||!ready;
+ if(left&&!left.length){b.hidden=true;if(!busy)say("All switched. Rarible and Raster need a refresh to show it.");return}b.hidden=false;
+ if(!me){b.textContent="Connect justinaversano.eth";return}
+ if(me!==ME){b.textContent="Try again with justinaversano.eth";say("Your wallet is on "+short(me)+". Switch it to justinaversano.eth ("+short(ME)+"), then try again.",1);return}
+ b.textContent=busy?"Check your wallet…":"Switch "+left.length+" NFTs"}
+function noWallet(){const u=location.host+location.pathname;$("act").innerHTML='<a class="btn" href="https://metamask.app.link/dapp/'+u+'">Open in MetaMask</a><button id="cp">Copy this link</button>';$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);say("Copied. Paste it into the browser inside your wallet app.")}catch(e){say(location.href)}};say("No wallet here yet. Open this page in the browser that has justinaversano.eth, or inside your wallet app.")}
+function choose(){const box=$("act");box.innerHTML="";found.forEach(p=>{const b=document.createElement("button");b.textContent="Use "+p.info.name;b.onclick=()=>{box.innerHTML='<button id="go"></button>';$("go").onclick=step;connect(p.provider)};box.append(b)})}
+async function connect(p){wallet=p;busy=true;show();try{if(me&&me!==ME)await wallet.request({method:"wallet_requestPermissions",params:[{eth_accounts:{}}]}).catch(()=>{});
+ const ac=(await wallet.request({method:"eth_requestAccounts"})).map(x=>x.toLowerCase());me=ac.includes(ME)?ME:ac[0]||null;
+ if(me===ME&&await wallet.request({method:"eth_chainId"})!=="0x1")await wallet.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x1"}]});
+ if(!wallet._hs&&wallet.on){wallet._hs=1;wallet.on("accountsChanged",x=>{x=x.map(y=>y.toLowerCase());me=x.includes(ME)?ME:x[0]||null;say("");show()})}
+ say(me===ME?"Connected to justinaversano.eth.":"")}catch(e){me=null;say(e&&e.code===4001?"You closed the request. Nothing happened.":"Your wallet didn't connect: "+(e.message||e),1)}busy=false;show()}
+async function send(datas,good){busy=true;show();try{const tx={from:ME,to:HELPER,value:"0x0",data:bundle(datas)};say("Testing this step before you approve it…");
+  const gas=BigInt(await read("eth_estimateGas",[tx])),price=BigInt(await read("eth_gasPrice",[])),fee=Number(gas*price)/1e18;tx.gas="0x"+(gas*115n/100n).toString(16);
+  say("The test passed. Approve it in your wallet. The fee is about "+fee.toPrecision(2)+" ETH.");
+  const h=await wallet.request({method:"eth_sendTransaction",params:[tx]});say("Sent. Waiting for the blockchain, usually under a minute…");
+  let r=null;for(let i=0;i<150&&!r;i++){await new Promise(z=>setTimeout(z,4000));r=await read("eth_getTransactionReceipt",[h]).catch(()=>null)}
+  if(!r)say("It's taking longer than usual. Reload this page in a few minutes: it picks up where you left off.");
+  else if(r.status!=="0x1")say("That one didn't go through, and nothing changed. Try again.",1);
+  else{await refresh();say(good)}
+ }catch(e){say(e&&e.code===4001?"You declined it. Nothing happened.":"That didn't work, and nothing changed: "+String(e.message||e).slice(0,140),1)}busy=false;show()}
+async function step(){if(busy||!ready)return;if(me!==ME){if(!wallet){if(found.length>1)return choose();const p=found[0]?found[0].provider:window.ethereum;if(!p)return noWallet();return connect(p)}return connect(wallet)}
+ busy=true;show();try{await refresh()}catch(e){busy=false;say("Couldn't read the blockchain. Try again.",1);return show()}busy=false;if(!left.length)return show();
+ await send(left.map(n=>setUri(n,want(n))),"")}
+$("undo").onclick=async()=>{if(busy||me!==ME)return;await refresh();const list=DO.filter(n=>!left.includes(n));if(list.length)await send(list.map(n=>setUri(n,old(n))),"They're back the way they were.")};
+addEventListener("eip6963:announceProvider",e=>{if(!found.some(p=>p.info.uuid===e.detail.info.uuid))found.push(e.detail)});dispatchEvent(new Event("eip6963:requestProvider"));
+$("go").onclick=step;
+for(const [t,s] of [["Cyanotypes, 10","The same photo files as now, from your Pinata. New traits: Medium, Twins, State, Country, Year."],["Accelerate Art, 4","Blue Elephant gets the big scan, the other three keep their files. New traits: Medium, Paper, Year."],["Thank You Notes, 10","The full-size photo of the book. New trait: Medium."]]){const li=document.createElement("li"),b=document.createElement("b"),q=document.createElement("span");b.textContent=t;q.textContent=s;li.append(b,q);$("list").append(li)}
+// nothing can be signed until every trait file and photo is really on Pinata. Only Pinata's main gateway is asked:
+// the custom one remembers "not here" for a while. The address is the file's fingerprint, so both serve the same file
+const seen=new Set(),ALL=39;
+async function check(){try{for(const [n,f,name,medium] of LIST){if(seen.has(f))continue;const r=await fetch(GATE+TRAITS+"/"+f+".json",{cache:"no-store"});if(!r.ok)throw Error("traits");const j=await r.json();
+  if(j.name!==name||!j.image.startsWith("ipfs://"+PHOTOS+"/")||!j.attributes.some(t=>t.trait_type==="Medium"&&t.value===medium))throw Error(f+" differs");
+  const k=j.image.split("/").pop();if(!seen.has(k)){const h=await fetch(GATE+PHOTOS+"/"+k,{method:"HEAD",cache:"no-store"});if(!h.ok)throw Error("photos");seen.add(k)}
+  seen.add(f);$("pin").textContent="Checking your Pinata: "+seen.size+" of "+ALL+" files found…";$("pin").className="soft"}
+ ready=true;$("pin").textContent="All 24 trait files and 15 photos are on your Pinata.";show()}catch(e){const m=String(e.message);$("pin").textContent=m==="photos"?"The traits are on your Pinata, but the photos folder isn't there yet, so nothing can be signed.":"The traits folder isn't on your Pinata yet, so nothing can be signed.";$("pin").className="soft bad";setTimeout(check,15000)}}
+// #preview looks at the page without asking Pinata, and leaves signing locked
+if(location.hash!=="#preview")check();
+(async()=>{try{const u=await read("eth_call",[{to:HELPER,data:"0x4f8632ba"},"latest"]);if("0x"+u.slice(-40)!==ME)throw Error("helper check failed");await refresh();show()}catch(e){$("count").textContent="Couldn't read the blockchain";$("go").textContent="Reload";$("go").disabled=false;$("go").onclick=()=>location.reload();say("Check your connection and reload.",1)}})();
+</script></body></html>
