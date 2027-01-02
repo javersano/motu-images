@@ -33,11 +33,11 @@ const TOOLS = {
 }
 
 /* ---------- the line to him ---------- */
-let ws = null, ready = null, turn = null, mood = 'idle', idleT = 0, spare = false, sound = VOICE && saved.sound !== false
+let ws = null, ready = null, turn = null, mood = 'idle', idleT = 0, born = 0, spare = false, sound = VOICE && saved.sound !== false
 function hang() { clearTimeout(idleT); const w = ws; ws = ready = null; if (w && w.readyState < 2) w.close() }
 function dial() {
   if (ready) return ready
-  const w = ws = new WebSocket('wss://api.elevenlabs.io/v1/convai/conversation?agent_id=' + (spare ? SPARE : AGENT))
+  born = Date.now(); const w = ws = new WebSocket('wss://api.elevenlabs.io/v1/convai/conversation?agent_id=' + (spare ? SPARE : AGENT))
   return ready = new Promise((ok, no) => {
     const late = setTimeout(() => { no(new Error('late')); w.close() }, 12000)
     w.onopen = () => w.send(JSON.stringify({ type: 'conversation_initiation_client_data', conversation_config_override: { conversation: { text_only: !sound } } }))
@@ -91,6 +91,9 @@ const player = { rate: 16000, at: 0, ctx: null, live: new Set(),
   tell(on) { dispatchEvent(new CustomEvent('ja-voice', { detail: on })) }, // the piano on the page dips while he talks
   hush() { for (const s of this.live) { try { s.stop() } catch {} } if (this.live.size) this.tell(false); this.live.clear(); this.at = 0 }, get on() { return this.live.size > 0 } }
 const sleepSoon = () => { clearTimeout(idleT); idleT = setTimeout(hang, sound ? 15000 : 90000) } // no line stays open while nobody talks
+// a locked phone or another tab can freeze that timer, so hang up right then. ElevenLabs itself cuts any line at 5 minutes
+addEventListener('visibilitychange', () => { if (document.hidden && !turn && !player.on) hang() }); addEventListener('pagehide', hang)
+const fresh = () => { if (ws && !turn && Date.now() - born > 235000) hang() } // an old line is swapped between questions, never mid-answer
 
 /* ---------- the corner ---------- */
 const CSS = `:host{all:initial;position:fixed;right:0;bottom:0;z-index:2147480000;color-scheme:light;--ink:#111;--paper:#fffdf6;--sea:#85ced1;--deep:#1f6f78;--rule:#b9d3e6}
@@ -135,7 +138,7 @@ function begin() {
     line('you', q); note(0, q); const b = line('me', '…'); mood = 'think'
     const show = (t) => { if (!t.trim()) return; mood = 'talk'; const L = $('log'), low = L.scrollHeight - L.scrollTop - L.clientHeight < 70; link(t.trim(), b); if (low) L.scrollTop = 1e6 }
     try {
-      let t; try { t = await answer(q, show) } catch (e) { if (e.message === 'closed' && !/limit|quota|allow|origin|exceed/i.test(e.why || '')) { hang(); t = await answer(q, show) } else if (!spare && e.message === 'closed') { hang(); spare = true; sound = false; $('snd').hidden = true; t = await answer(q, show) } else throw e }
+      fresh(); let t; try { t = await answer(q, show) } catch (e) { if (e.message === 'closed' && !/limit|quota|allow|origin|exceed/i.test(e.why || '')) { hang(); t = await answer(q, show) } else if (!spare && e.message === 'closed') { hang(); spare = true; sound = false; $('snd').hidden = true; t = await answer(q, show) } else throw e }
       show(t); note(1, t.trim())
     } catch (e) {
       LOG.pop(); store({ log: LOG.slice(-14) }); hang()
