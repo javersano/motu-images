@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Light Beings</title>
+<style>
+@font-face{font-family:Hand;src:url(../map/twinflames/AversanoHand-Bold.woff2) format("woff2");font-display:swap}
+:root{--ink:#161616;--soft:#5d5d5d;--line:#dcdcdc;--teal:#85ced1;--bg:#fff;--bad:#a3271d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:35rem;margin:0 auto;padding:clamp(28px,8vw,72px) 22px 60px}
+h1{font:400 clamp(38px,10vw,58px)/1.02 Hand,cursive;margin:0 0 18px;text-wrap:balance}
+p{margin:0 0 16px;max-width:34rem}
+figure{margin:28px 0 0}
+figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#ededed}
+figcaption{margin:12px 0 0;font-weight:600}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:10px 18px;margin:12px 0 0}
+dl div{min-width:0}dt{font-size:14px;color:var(--soft)}dd{margin:0}
+.meter{margin:32px 0 26px}
+.count{font-variant-numeric:tabular-nums;margin:0 0 8px;font-weight:600}
+.bar{height:14px;border-radius:7px;background:#ededed;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .6s}
+button,.btn{font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;color:var(--ink);background:var(--teal);border:0;border-radius:10px;padding:17px 22px;min-height:54px;width:100%;cursor:pointer;text-align:center;text-decoration:none;display:block;margin:0 0 10px}
+.btn.quiet,button.quiet{background:#fff;box-shadow:inset 0 0 0 2px var(--teal)}
+button:hover:not(:disabled),.btn:hover{filter:brightness(.95)}
+button:disabled{background:#ededed;color:#777;cursor:default;box-shadow:none}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#say{min-height:1.6em;margin:14px 0 0}#say.bad{color:var(--bad)}
+ul{list-style:none;margin:26px 0;padding:0}li{padding:12px 0;border-top:1px solid var(--line)}li b{display:block;font-weight:600}li span{color:var(--soft);font-size:15.5px}.soft{color:var(--soft)}.soft.bad{color:var(--bad)}
+details{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;font-size:15.5px;color:var(--soft)}
+summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:17px}
+details p{margin:12px 0 0}details button{margin-top:16px}code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+a{color:inherit}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.two figure{margin:0}.two img{aspect-ratio:2107/1173}.two figcaption{font-size:16px;margin-top:8px}li.ok b::after{content:" \2713"}
+</style></head><body><main>
+<h1>Light Beings</h1>
+<p>This gives both pieces their right names, brings back their missing preview pictures, and moves everything to your own Pinata. It also takes the contract away from the old Quantum wallet and gives it to you.</p>
+<div class="two"><figure><img src="divine-feminine.jpg" alt="Divine Feminine kneeling in the desert at sunset"><figcaption>Divine Feminine</figcaption></figure><figure><img src="divine-masculine.jpg" alt="Divine Masculine kneeling in the desert among palm trees"><figcaption>Divine Masculine</figcaption></figure></div>
+<p>Divine Feminine stays the same NFT, #1. Divine Masculine #0 is destroyed for good and comes back as #2 in the same approval, with the same art. That part can't be undone.</p>
+<ul id="list"><li><b>1. Let your helper in</b><span>Signed by the old Quantum wallet.</span></li><li><b>2. Hand the contract to you</b><span>Signed by the old Quantum wallet.</span></li><li><b>3. Fix both pieces</b><span>Signed by justinaversano.eth. It all happens together, or not at all.</span></li></ul>
+<p id="pin" class="soft">Checking your Pinata…</p>
+<div class="meter"><p class="count" id="count" aria-live="polite">Reading the blockchain…</p><div class="bar"><i id="bar"></i></div></div>
+<div id="act"><button id="go" disabled>One moment…</button></div>
+<p id="say" role="status" aria-live="polite"></p>
+<details><summary>What your wallets will show</summary>
+<p>Steps 1 and 2 go to the Light Beings contract, <code>0x2a307326fdf380593bdf5bb338ccf48caee49889</code>: <code>grantRole</code> and <code>transferOwnership</code>.</p>
+<p>Step 3 calls <code>proxyAssert</code> on <code>0x7588d418aF03c7B27e100fB1A4d84b35386E65fE</code>, the helper contract you used for Twin Flames and the cyanotypes. It only accepts your wallet. Your wallet app may show a warning because it doesn't recognize it.</p>
+<p>The value is always 0 ETH. You pay only the network fee, shown before each approval. If you stop after step 1 or 2, come back here: it picks up where you left off.</p></details>
+<details><summary>Staying safe</summary><p>This page never asks for a private key or recovery phrase. If anything ever does, close it.</p></details>
+</main><script>
+"use strict";
+const RPC="https://ethereum-rpc.publicnode.com",LB="0x2a307326fdf380593bdf5bb338ccf48caee49889",MC="0xcA11bde05977b3631167028862bE2a173976CA11",
+OLD="0xc5c721caa3cad959818e891b533a34c37946e9bf",ME="0x799e1fe921d587d7c956e73e95ff6103dc3e7883",HELPER="0x7588d418af03c7b27e100fb1a4d84b35386e65fe",
+ART="bafybeigk7gzixsucipce7vjll4dcv6tz5j726e5xab3uq3mk4cr3adu754",FILES="bafybeiarunjbw5zivtlcptzafplledmqvbsa4xbzore2viowhbqznji4zq",GATES=["https://ipfs.justinaversano.com/ipfs/","https://gateway.pinata.cloud/ipfs/"],
+ADMIN="0".repeat(64),MINTER="9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",MANAGER="241ecf16d79d0f8dbfb92cbc07fe17840425976cf0667f022fe9877caa831b08",
+WHO={[OLD]:"the old Quantum wallet",[ME]:"justinaversano.eth"};
+const $=i=>document.getElementById(i),w=b=>BigInt(b).toString(16).padStart(64,"0"),a=x=>x.slice(2).toLowerCase().padStart(64,"0"),short=x=>x.slice(0,6)+"…"+x.slice(-4),
+hex=t=>[...new TextEncoder().encode(t)].map(c=>c.toString(16).padStart(2,"0")).join(""),by=h=>w(h.length/2)+h.padEnd(Math.ceil(h.length/64)*64,"0");
+let filesOk=false,st=null,wallet=null,me=null,busy=false;const found=[];
+async function read(method,params){const r=await fetch(RPC,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method,params})});const j=await r.json();if(j.error)throw Error(j.error.message);return j.result}
+const call=d=>read("eth_call",[{to:LB,data:"0x"+d},"latest"]),soft=d=>call(d).catch(e=>{if(/revert|execution/i.test(e.message))return null;throw e});
+const role=(r,x)=>call("91d14854"+r+a(x)).then(v=>BigInt(v)===1n),addr=v=>v&&"0x"+v.slice(-40),text=v=>{if(!v)return"";v=v.slice(2);const n=parseInt(v.slice(64,128),16);return new TextDecoder().decode(Uint8Array.from((v.slice(128,128+n*2).match(/../g)||[]).map(x=>parseInt(x,16))))};
+const grant=(r,x)=>"2f2ff15d"+r+a(x),revoke=(r,x)=>"d547741f"+r+a(x),drop=(r,x)=>"36568abe"+r+a(x);
+function mint(u){const b=by(hex(u));return"8d75533f"+a(ME)+w(96)+w(96+b.length/2)+b+w(0)}
+// The last step, all or nothing. Multicall3.aggregate3 through your own OpenSea helper.
+const MOVE=[grant(MINTER,HELPER),grant(MANAGER,HELPER),
+ "fc7d8649"+w(0),                       // take away Divine Masculine #0
+ mint("ipfs://"+FILES+"/1"),            // new #2 to justinaversano.eth; this also gives #1 its new file
+ "c3d6ee7f"+w(32)+by(hex(FILES)),       // #2 reads from the same folder
+ grant(ADMIN,ME),grant(MINTER,ME),grant(MANAGER,ME),
+ revoke(ADMIN,OLD),revoke(MINTER,OLD),revoke(MANAGER,OLD),
+ drop(MINTER,HELPER),drop(MANAGER,HELPER),drop(ADMIN,HELPER)];
+function bundle(list){const e=list.map(c=>a(LB)+w(0)+w(96)+by(c));let off=32*e.length,h="";for(const x of e){h+=w(off);off+=x.length/2}return"0x3f801f91"+a(MC)+w(1)+w(96)+by("82ad56cb"+w(32)+w(e.length)+h+e.join(""))}
+const STEPS=[
+ {by:OLD,btn:"Step 1: let your helper in",tx:{from:OLD,to:LB,value:"0x0",data:"0x"+grant(ADMIN,HELPER)},done:s=>s.helper||s.fin},
+ {by:OLD,btn:"Step 2: hand the contract to you",tx:{from:OLD,to:LB,value:"0x0",data:"0xf2fde38b"+a(ME)},done:s=>s.owner===ME},
+ {by:ME,btn:"Step 3: fix both pieces",tx:{from:ME,to:HELPER,value:"0x0",data:bundle(MOVE)},done:s=>s.fin}];
+async function state(){const [helper,owner,u1,u2,o0,o1,sup]=await Promise.all([role(ADMIN,HELPER),call("8da5cb5b").then(addr),soft("c87b56dd"+w(1)).then(text),soft("c87b56dd"+w(2)).then(text),soft("6352211e"+w(0)).then(addr),soft("6352211e"+w(1)).then(addr),call("18160ddd").then(v=>Number(BigInt(v)))]);
+ const fin=u1==="ipfs://"+FILES+"/1"&&u2==="ipfs://"+FILES+"/2";return{helper,owner,fin,ok:fin||(o0===ME&&o1===ME&&sup===2)}}
+const next=()=>STEPS.findIndex(x=>!x.done(st));
+async function refresh(){st=await state();const n=STEPS.filter(x=>x.done(st)).length;$("count").textContent=n+" of 3 steps done";$("bar").style.width=100*n/3+"%";[...$("list").children].forEach((li,i)=>li.classList.toggle("ok",STEPS[i].done(st)))}
+const say=(t,bad)=>{$("say").textContent=t;$("say").className=bad?"bad":""};
+function show(){const b=$("go");if(!b||!st)return;const i=next();b.disabled=busy||!filesOk||!st.ok;
+ if(i<0){b.hidden=true;if(!busy)say("All done. Both pieces have their new names and their own files.");return}b.hidden=false;
+ if(!st.ok){b.textContent="Stopped";say("The two pieces aren't where this page expects them, so nothing can be signed. Tell Claude.",1);return}
+ const need=STEPS[i].by;if(busy){b.textContent="Check your wallet…";return}
+ if(!me){b.textContent="Connect "+WHO[need];return}
+ if(me!==need){b.textContent="Switch to "+WHO[need];say("Your wallet is on "+(WHO[me]||short(me))+". This step needs "+WHO[need]+" ("+short(need)+").",1);return}
+ b.textContent=STEPS[i].btn}
+function noWallet(){const u=location.host+location.pathname;$("act").innerHTML='<a class="btn" href="https://metamask.app.link/dapp/'+u+'">Open in MetaMask</a><button id="cp">Copy this link</button>';$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(location.href);say("Copied. Paste it into the browser inside your wallet app.")}catch(e){say(location.href)}};say("No wallet here yet. Open this page in the browser that has your wallets, or inside your wallet app.")}
+function choose(){const box=$("act");box.innerHTML="";found.forEach(p=>{const b=document.createElement("button");b.textContent="Use "+p.info.name;b.onclick=()=>{box.innerHTML='<button id="go"></button>';$("go").onclick=step;connect(p.provider)};box.append(b)})}
+async function connect(p){wallet=p;const need=STEPS[Math.max(next(),0)].by;busy=true;show();try{if(me&&me!==need)await wallet.request({method:"wallet_requestPermissions",params:[{eth_accounts:{}}]}).catch(()=>{});
+ const pick=x=>{x=x.map(y=>y.toLowerCase());const n=STEPS[Math.max(next(),0)].by;return x.includes(n)?n:x[0]||null};me=pick(await wallet.request({method:"eth_requestAccounts"}));
+ if(me===need&&await wallet.request({method:"eth_chainId"})!=="0x1")await wallet.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x1"}]});
+ if(!wallet._hs&&wallet.on){wallet._hs=1;wallet.on("accountsChanged",x=>{me=pick(x);say("");show()})}
+ say(me===need?"Connected to "+WHO[need]+".":"")}catch(e){me=null;say(e&&e.code===4001?"You closed the request. Nothing happened.":"Your wallet didn't connect: "+(e.message||e),1)}busy=false;show()}
+async function send(tx0){busy=true;show();try{const tx={...tx0};say("Testing this step before you approve it…");
+  const gas=BigInt(await read("eth_estimateGas",[tx])),price=BigInt(await read("eth_gasPrice",[])),fee=Number(gas*price)/1e18;tx.gas="0x"+(gas*115n/100n).toString(16);
+  say("The test passed. Approve it in your wallet. The fee is about "+fee.toPrecision(2)+" ETH.");
+  const h=await wallet.request({method:"eth_sendTransaction",params:[tx]});say("Sent. Waiting for the blockchain, usually under a minute…");
+  let r=null;for(let i=0;i<150&&!r;i++){await new Promise(z=>setTimeout(z,4000));r=await read("eth_getTransactionReceipt",[h]).catch(()=>null)}
+  if(!r)say("It's taking longer than usual. Reload this page in a few minutes: it picks up where you left off.");
+  else if(r.status!=="0x1")say("That one didn't go through, and nothing changed. Try again.",1);
+  else{await refresh();say("")}
+ }catch(e){say(e&&e.code===4001?"You declined it. Nothing happened.":"That didn't work, and nothing changed: "+String(e.message||e).slice(0,140),1)}busy=false;show()}
+async function step(){if(busy||!filesOk||!st)return;busy=true;show();try{await refresh()}catch(e){busy=false;say("Couldn't read the blockchain. Try again.",1);return show()}busy=false;const i=next();if(i<0||!st.ok)return show();
+ if(me!==STEPS[i].by){if(!wallet){if(found.length>1)return choose();const p=found[0]?found[0].provider:window.ethereum;if(!p)return noWallet();return connect(p)}return connect(wallet)}
+ await send(STEPS[i].tx)}
+addEventListener("eip6963:announceProvider",e=>{if(!found.some(p=>p.info.uuid===e.detail.info.uuid))found.push(e.detail)});dispatchEvent(new Event("eip6963:requestProvider"));
+$("go").onclick=step;
+async function get(path,o){let bad=null;for(const g of GATES){try{const r=await fetch(g+path,{cache:"no-store",...o});if(r.ok)return r;bad=r.status}catch(e){}}throw Error(bad===404||bad===403?"missing":"busy")}
+// nothing can be signed until both files and all four artwork files are really on Pinata
+async function check(){let fail=null;try{for(const [n,name,f] of [[1,"Divine Feminine","divine-feminine"],[2,"Divine Masculine","divine-masculine"]]){const j=await(await get(FILES+"/"+n)).json();
+  if(j.name!==name||j.image!=="ipfs://"+ART+"/"+f+".png"||j.animation_url!=="ipfs://"+ART+"/"+f+".html")throw Error("differs");await get(ART+"/"+f+".png",{method:"HEAD"});await get(ART+"/"+f+".html",{method:"HEAD"})}}catch(e){fail=e.message}
+ if(!fail){filesOk=true;$("pin").textContent="Both folders are on your Pinata.";return show()}
+ $("pin").textContent=fail==="missing"?"The two folders aren't on your Pinata yet, so nothing can be signed.":fail==="differs"?"A file on your Pinata doesn't match, so nothing can be signed.":"Pinata is slow to answer. Trying again…";$("pin").className=fail==="busy"?"soft":"soft bad";setTimeout(check,8000)}
+// #preview looks at the page without asking Pinata, and leaves signing locked
+if(location.hash!=="#preview")check();else $("pin").textContent="Preview only. Signing is locked.";
+(async()=>{try{const u=await read("eth_call",[{to:HELPER,data:"0x4f8632ba"},"latest"]);if("0x"+u.slice(-40)!==ME)throw Error("helper check failed");await refresh();show()}catch(e){$("count").textContent="Couldn't read the blockchain";$("go").textContent="Reload";$("go").disabled=false;$("go").onclick=()=>location.reload();say("Check your connection and reload.",1)}})();
+</script></body></html>
